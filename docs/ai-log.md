@@ -1,0 +1,45 @@
+# PA1 AI use log
+
+- **Date** 19 December 2026
+- **Tool** OpenAI ChatGPT (including Codex for repository work)
+- **Assignment** Problem Definition and Related Work
+
+## Inputs and key prompts
+
+I supplied the PA1 instructions, my October pre-defence report and my supervisor's follow-up comments. These are the main requests I used, in their original languages.
+
+**Report drafting**
+
+> Please keep your report concise, no more than 10 pages.
+>
+> Напиши всю работу так, будто её писала я сама.
+
+**Scope selection after supervisor feedback**
+
+> Выделить веб-версию как предлагаемый MVP
+
+**Review against the assessment criteria**
+
+> внимательно проверь все ли подходит по требованиям
+
+**Repository preparation**
+
+I selected the missing project charter, `docs/ai-log.md` and Git tag `pa1` in the review and requested the following action.
+
+> сделай это
+
+## Where I used AI
+
+| Part of the work | Assistance |
+| --- | --- |
+| Report, sections 1–2 | Draft and edit the English text, summarise the prototype and organise the survey findings. Distinguish the 50 submissions from the 30 responses to the core questions. |
+| Report, sections 3–5 | Analyse publications, check references, organise comparison tables and explain technical alternatives. |
+| Report, section 6 | Propose the ten-week web MVP, work estimates, comparison baseline and measurable test targets. |
+| Report preparation and review | Format the Word report, check the length, review the PDF against the PA1 brief and suggest corrections. |
+| Repository | Draft the [project charter](project-charter.md) and this log, inspect the existing project documentation and assist with preparing the PA1 version. |
+
+## Evidence and limitations
+
+The survey counts, Peer Advisor examples and browser prototype checks come from my earlier project work. The proposed backend, agent and usability checks are future work. AI-generated text does not establish that interviews took place, that a client approved the scope or that the proposed tests passed.
+
+One correction identified during review concerns Khamechian and Petering, reference [3] in the PA1 report. The paper describes two planning problems and three mathematical models ([DOI](https://doi.org/10.1016/j.cie.2021.107855)).
