@@ -2,7 +2,9 @@
 
 Diploma project by **Medina Nurbek**, Software Engineering, Astana IT University (AITU). The proposed platform combines confirmed student records, reproducible academic calculations, degree audits, constraint-checked course plans and preparation for selected master's programmes.
 
-**Current status — 20 October 2026:** published analysis, design and an interactive browser prototype. The prototype runs locally with synthetic data and scripted responses. Production backend, live AI, transcript parsing and installable Android/iOS applications are planned. Supervisor review of the published baseline remains pending.
+**PA2 update.** [Run the local advising proof of concept](services/backend/poc/README.md) with synthetic data. The experiment covers GPA and prerequisite checks. [Captured results](services/backend/poc/measured.json) include one routing error.
+
+**Historical baseline — 20 October 2026:** published analysis, design and an interactive browser prototype. The prototype runs locally with synthetic data and scripted responses. Production backend, live AI, transcript parsing and installable Android/iOS applications are planned. Supervisor review of the published baseline remains pending.
 
 - [Project documentation](docs/README.md)
 - [Architecture and diagrams](#architecture)

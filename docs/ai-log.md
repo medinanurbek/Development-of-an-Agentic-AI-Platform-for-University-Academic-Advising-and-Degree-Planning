@@ -77,3 +77,9 @@ Tool used: OpenAI ChatGPT with Codex. Student prompt:
 > давай теперь так же качественно сделаем Architecture Decisions (ADR)
 
 AI assistance covered reviewing the PA2 brief and earlier architecture, comparing alternatives, consulting FastAPI, PostgreSQL and OWASP sources, drafting ADR-0002 through ADR-0005, formatting both Word versions and checking cross-references. The records are proposals. Neither supervisor approval nor application performance is inferred.
+
+## PA2 proof of concept
+
+> давай теперь так же качественно сделаем Proof of Concept (PoC)
+
+AI assistance covered implementation, prompt refinement, tests, local model execution, browser checks and report preparation. One of seven development questions was misclassified. The trace preserves that result. The experiment uses fictional records and does not establish full acceptance.

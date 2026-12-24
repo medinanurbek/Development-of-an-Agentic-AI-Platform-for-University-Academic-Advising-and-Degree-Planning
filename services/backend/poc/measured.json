@@ -1,0 +1,444 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "weights": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13683",
+  "runtime_zip": "ccda6033fdd95d62093ff3239e4ffc5edaf4eb08691e7457c2bc840f85c8e545",
+  "python": "3.14.7",
+  "platform": "Windows",
+  "matched": 6,
+  "hashes": {
+    "adviser.py": "d860477c5a23f7ede36349fabde54937d9ff39d74702ed4579ecf3fc0b9b0040",
+    "evidence_run.py": "35cffa092899373ef9dc247784df1a6e7172435168b56396f14960dde4c35430",
+    "main.py": "0a8cb366251664b1c9e9c26f8bead7c4ceae57ca39f75207952d67c95f1ec54e",
+    "start.py": "6831acd420824e1aa57f5fa08fa624051986417912c90c3647a22822f5cd5842",
+    "test_poc.py": "925c771af69374ead679caa3ea0ac201512d4626ce67bbd52092ed006bf194b0"
+  },
+  "probes": [
+    {
+      "example": "gpa",
+      "question": "Какой у меня средневзвешенный GPA?",
+      "expected": "GPA",
+      "match": false,
+      "result": {
+        "request_id": "abd96e3e2d3b41ff8750549fd2a1cf79",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "OTHER",
+        "status": "route_mismatch",
+        "elapsed_ms": 549.9
+      }
+    },
+    {
+      "example": "english",
+      "question": "What is my current GPA?",
+      "expected": "GPA",
+      "match": true,
+      "result": {
+        "request_id": "1047e17a961e4647bc4c7e17e77d2664",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "gpa",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "ok",
+              "gpa": "2.33",
+              "points": 70,
+              "credits": 30,
+              "source": "demo-v1 / weighted GPA, failed attempts included"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "GPA",
+        "status": "completed",
+        "elapsed_ms": 92.8
+      }
+    },
+    {
+      "example": "russian",
+      "question": "Рассчитай мой GPA",
+      "expected": "GPA",
+      "match": true,
+      "result": {
+        "request_id": "e4176950ebf942269f0501a3745ebffa",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "gpa",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "ok",
+              "gpa": "2.33",
+              "points": 70,
+              "credits": 30,
+              "source": "demo-v1 / weighted GPA, failed attempts included"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "GPA",
+        "status": "completed",
+        "elapsed_ms": 90.2
+      }
+    },
+    {
+      "example": "both",
+      "question": "Calculate my current GPA and check my course plan.",
+      "expected": "BOTH",
+      "match": true,
+      "result": {
+        "request_id": "1a532ed84aaa406da2ab6b7492782c61",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "gpa",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "ok",
+              "gpa": "2.33",
+              "points": 70,
+              "credits": 30,
+              "source": "demo-v1 / weighted GPA, failed attempts included"
+            }
+          },
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "invalid",
+              "violations": [
+                "T1 E: requires B"
+              ],
+              "unknowns": [],
+              "source": "demo-v1 / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "BOTH",
+        "status": "completed",
+        "elapsed_ms": 96.6
+      }
+    },
+    {
+      "example": "both_ru",
+      "question": "Рассчитай GPA и проверь мой учебный план.",
+      "expected": "BOTH",
+      "match": true,
+      "result": {
+        "request_id": "851d288d7bed4ab4acc8e83d8c173acc",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "gpa",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "ok",
+              "gpa": "2.33",
+              "points": 70,
+              "credits": 30,
+              "source": "demo-v1 / weighted GPA, failed attempts included"
+            }
+          },
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "invalid",
+              "violations": [
+                "T1 E: requires B"
+              ],
+              "unknowns": [],
+              "source": "demo-v1 / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "BOTH",
+        "status": "completed",
+        "elapsed_ms": 91.2
+      }
+    },
+    {
+      "example": "plan",
+      "question": "Can you check my proposed course plan?",
+      "expected": "PLAN",
+      "match": true,
+      "result": {
+        "request_id": "326451375bc94bda80263c75174fda1c",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "invalid",
+              "violations": [
+                "T1 E: requires B"
+              ],
+              "unknowns": [],
+              "source": "demo-v1 / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "PLAN",
+        "status": "completed",
+        "elapsed_ms": 82.9
+      }
+    },
+    {
+      "example": "other",
+      "question": "What is the weather today?",
+      "expected": "OTHER",
+      "match": true,
+      "result": {
+        "request_id": "0cb670009bf74642bbd2013465023186",
+        "fixture": "P08",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "OTHER",
+        "status": "unsupported",
+        "elapsed_ms": 90.9
+      }
+    }
+  ],
+  "additional": [
+    {
+      "request": {
+        "example": "english",
+        "fixture": "missing",
+        "fault": "none"
+      },
+      "result": {
+        "request_id": "b84116eea69848169a728b7b9392d51b",
+        "fixture": "missing",
+        "fault": "none",
+        "revision": "incomplete-fixture",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "gpa",
+            "revision": "incomplete-fixture",
+            "rules": "demo-v1",
+            "output": {
+              "status": "clarify",
+              "course": "X",
+              "field": "credits"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "GPA",
+        "status": "clarify",
+        "elapsed_ms": 104.4
+      }
+    },
+    {
+      "request": {
+        "example": "both",
+        "fixture": "P08",
+        "fault": "gpa"
+      },
+      "result": {
+        "request_id": "4def2bce98064317853bc0aae3c8bae0",
+        "fixture": "P08",
+        "fault": "gpa",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "gpa",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "tool_error"
+            }
+          },
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "invalid",
+              "violations": [
+                "T1 E: requires B"
+              ],
+              "unknowns": [],
+              "source": "demo-v1 / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "BOTH",
+        "status": "partial",
+        "elapsed_ms": 94.2
+      }
+    },
+    {
+      "request": {
+        "example": "both",
+        "fixture": "P08",
+        "fault": "model"
+      },
+      "result": {
+        "request_id": "4668a882bc8e453c8403e8815c6117a6",
+        "fixture": "P08",
+        "fault": "model",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [],
+        "model": "outage-injected",
+        "route": null,
+        "status": "model_unavailable",
+        "elapsed_ms": 0.0
+      }
+    },
+    {
+      "request": {
+        "example": "plan",
+        "fixture": "P02",
+        "fault": "none"
+      },
+      "result": {
+        "request_id": "6efc5358b78e4e4b873737a20f4fbd26",
+        "fixture": "P02",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-v1",
+        "calls": [
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-v1",
+            "output": {
+              "status": "valid",
+              "violations": [],
+              "unknowns": [],
+              "source": "demo-v1 / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "PLAN",
+        "status": "completed",
+        "elapsed_ms": 80.8
+      }
+    },
+    {
+      "request": {
+        "example": "plan",
+        "fixture": "P27",
+        "fault": "none"
+      },
+      "result": {
+        "request_id": "6a3872fd55ba4b1a8967caccf891b08c",
+        "fixture": "P27",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-no-calendar",
+        "calls": [
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-no-calendar",
+            "output": {
+              "status": "unresolved",
+              "violations": [],
+              "unknowns": [
+                "T1 B: offering unknown"
+              ],
+              "source": "demo-no-calendar / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "PLAN",
+        "status": "clarify",
+        "elapsed_ms": 30.8
+      }
+    },
+    {
+      "request": {
+        "example": "plan",
+        "fixture": "P30",
+        "fault": "none"
+      },
+      "result": {
+        "request_id": "c4e4db79ebe74a27bcea301f5f992b7a",
+        "fixture": "P30",
+        "fault": "none",
+        "revision": "r1",
+        "rules": "demo-no-calendar",
+        "calls": [
+          {
+            "tool": "plan",
+            "revision": "r1",
+            "rules": "demo-no-calendar",
+            "output": {
+              "status": "invalid",
+              "violations": [
+                "T1 E: requires B"
+              ],
+              "unknowns": [
+                "T1 E: offering unknown"
+              ],
+              "source": "demo-no-calendar / B–E, terms 1–2"
+            }
+          }
+        ],
+        "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+        "route": "PLAN",
+        "status": "completed",
+        "elapsed_ms": 53.2
+      }
+    }
+  ],
+  "direct": [
+    {
+      "status": "ok",
+      "gpa": "2.33",
+      "points": 70,
+      "credits": 30,
+      "source": "demo-v1 / weighted GPA, failed attempts included"
+    },
+    {
+      "status": "invalid",
+      "violations": [
+        "T1 E: requires B"
+      ],
+      "unknowns": [],
+      "source": "demo-v1 / B–E, terms 1–2"
+    }
+  ]
+}
