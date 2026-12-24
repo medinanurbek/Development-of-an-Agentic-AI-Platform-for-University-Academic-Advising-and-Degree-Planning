@@ -83,3 +83,9 @@ AI assistance covered reviewing the PA2 brief and earlier architecture, comparin
 > давай теперь так же качественно сделаем Proof of Concept (PoC)
 
 AI assistance covered implementation, prompt refinement, tests, local model execution, browser checks and report preparation. One of seven development questions was misclassified. The trace preserves that result. The experiment uses fictional records and does not establish full acceptance.
+
+## PA2 project plan
+
+> Давай теперь так же качественно сделаем 8. Project Plan.
+
+AI assistance covered drafting the schedule from the PA2 backlog, checking estimates and dependencies, and preparing the full and condensed Word sections. Hours are planned effort. Review and acceptance remain unconfirmed.

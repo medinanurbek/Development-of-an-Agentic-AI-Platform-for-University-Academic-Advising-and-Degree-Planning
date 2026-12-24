@@ -15,4 +15,6 @@ This package specifies the ten-week, single-intake web application in the [PA1 c
 
 11. [Proof of concept](../../services/backend/poc/README.md) covers part of FR-12 and FR-13 with [recorded traces](../../services/backend/poc/measured.json).
 
+12. [Project plan](project-plan.md) maps 19 mandatory stories to weekly hours, dependencies and review evidence.
+
 To check the links, priorities, dependencies and effort totals, run `node scripts/check-pa2.cjs` at the repository root. To regenerate the matrix after editing the Markdown tables, run `node scripts/check-pa2.cjs --write` and review the diff. Test execution records belong in separate result files. A successful documentation check makes no claim about the application.
