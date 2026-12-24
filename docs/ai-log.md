@@ -89,3 +89,9 @@ AI assistance covered implementation, prompt refinement, tests, local model exec
 > Давай теперь так же качественно сделаем 8. Project Plan.
 
 AI assistance covered drafting the schedule from the PA2 backlog, checking estimates and dependencies, and preparing the full and condensed Word sections. Hours are planned effort. Review and acceptance remain unconfirmed.
+
+## PA2 risk register
+
+> Давай теперь так же качественно сделаем 9. Risk Register.
+
+AI assisted with risk identification, illustrative probabilities and cost assumptions, calculations and formatting. The estimates require review and do not represent observed incidents or approved spending.

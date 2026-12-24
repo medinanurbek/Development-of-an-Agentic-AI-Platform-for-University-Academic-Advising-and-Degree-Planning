@@ -17,4 +17,6 @@ This package specifies the ten-week, single-intake web application in the [PA1 c
 
 12. [Project plan](project-plan.md) maps 19 mandatory stories to weekly hours, dependencies and review evidence.
 
+13. [Risk register](risk-register.md) records ten planning estimates, financial exposure, responses and review evidence.
+
 To check the links, priorities, dependencies and effort totals, run `node scripts/check-pa2.cjs` at the repository root. To regenerate the matrix after editing the Markdown tables, run `node scripts/check-pa2.cjs --write` and review the diff. Test execution records belong in separate result files. A successful documentation check makes no claim about the application.
