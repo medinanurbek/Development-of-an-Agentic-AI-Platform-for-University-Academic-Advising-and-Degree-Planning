@@ -95,3 +95,9 @@ AI assistance covered drafting the schedule from the PA2 backlog, checking estim
 > Давай теперь так же качественно сделаем 9. Risk Register.
 
 AI assisted with risk identification, illustrative probabilities and cost assumptions, calculations and formatting. The estimates require review and do not represent observed incidents or approved spending.
+
+## PA2 management evidence
+
+> Давай теперь так же качественно сделаем 10. Project Management Evidence.
+
+AI assisted with the Forma browser prototype, browser tests, the evaluation protocol, checking board status and Git history, and preparing the evidence summary. The 24 December snapshot does not certify publication or supervisor review.

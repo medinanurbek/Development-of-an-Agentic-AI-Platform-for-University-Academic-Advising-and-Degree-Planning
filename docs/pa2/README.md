@@ -19,4 +19,6 @@ This package specifies the ten-week, single-intake web application in the [PA1 c
 
 13. [Risk register](risk-register.md) records ten planning estimates, financial exposure, responses and review evidence.
 
+14. [Management evidence](management-evidence.md) connects the board to commits, the [Forma prototype](../../apps/pa2-ux/index.html) and [verification plan](verification-plan.md).
+
 To check the links, priorities, dependencies and effort totals, run `node scripts/check-pa2.cjs` at the repository root. To regenerate the matrix after editing the Markdown tables, run `node scripts/check-pa2.cjs --write` and review the diff. Test execution records belong in separate result files. A successful documentation check makes no claim about the application.
