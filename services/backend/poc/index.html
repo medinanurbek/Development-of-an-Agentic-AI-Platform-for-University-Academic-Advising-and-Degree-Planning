@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advising lab | PA2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f50;background:#f3f8fe;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:4vw 22px}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c7daed;padding-bottom:14px;color:#165caa;font-weight:650}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.2;margin:32px 0 8px}
+p{margin:4px 0 18px;color:#435f7d}article{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+section{background:white;border:1px solid #d2e1f1;border-radius:16px;padding:24px;min-width:0}
+h2{font-size:21px;margin:0 0 16px}label,summary{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,button{padding:11px;border-radius:8px;background:white;border:1px solid #b9cee4;color:inherit;font:inherit;max-width:100%;cursor:pointer}
+select{width:100%}button{font-weight:600;color:#165caa;flex:1;font-size:14px}button:hover{background:#eaf4ff}
+#run{background:#075fc7;color:white;width:100%;margin:18px 0 10px;font-size:16px}#run:hover{background:#004ba3}
+aside{background:#edf6ff;border-left:3px solid #3d91ec;padding:12px 16px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 monospace;color:#36516d}summary{cursor:pointer;color:#1357a4;display:list-item}
+@media(max-width:760px){article{grid-template-columns:1fr}section{padding:16px}main{padding:22px 14px}}
+</style>
+<main><header><span>AITU &nbsp; / &nbsp; Academic advising lab</span><span>PA2 &nbsp; · &nbsp; Synthetic data only</span></header>
+<h1>Check a study plan and GPA</h1><p>Qwen selects the action locally. Python checks the academic rules. Compare the result with a direct calculation.</p>
+<article><section><h2>1 &nbsp; Choose a scenario</h2>
+<label for="question">Question sent to the model</label><select id="question"></select>
+<label for="fixture">Academic record and plan</label><select id="fixture"></select>
+<aside id="inputs"></aside>
+<details><summary>View the rules</summary>A passing grade is at least 1.00. All attempts count for GPA. B has no prerequisite. C requires A or B, D requires C and E requires A and B. Prerequisites must be passed before the term. Each planned course costs 5 credits. The limit is 10 per term. B–E are offered in both terms unless the calendar is missing.</details>
+<label for="fault">Simulate a failure in the adviser</label><select id="fault"><option value="none">No failure</option><option value="model">Model unavailable</option><option value="gpa">GPA tool unavailable</option><option value="plan">Plan tool unavailable</option></select>
+<button id="run" disabled>Run adviser</button><footer><button id="calc">Direct GPA</button><button id="check">Direct plan check</button></footer></section>
+<section><h2>2 &nbsp; Inspect the result</h2><div aria-live="polite" id="out"></div><details id="details" hidden><summary>View JSON trace</summary><pre id="trace"></pre></details></section></article>
+<p style="margin-top:20px;font-size:14px">Medina Nurbek &nbsp; · &nbsp; Software Engineering &nbsp; / &nbsp; Demonstration only. These rules are fictional.</p></main>
+<script>
+const $=id=>document.getElementById(id), q=$('question'), f=$('fixture'), fault=$('fault'), out=$('out')
+function line(text,tag='p'){const n=document.createElement(tag);n.textContent=text;out.append(n)}
+function tool(t,x){
+ let s=t.toUpperCase()+' · '+x.status
+ if(x.gpa)s+='\n'+x.points+' points ÷ '+x.credits+' credits = '+x.gpa
+ if(x.field)s+='\nProvide '+x.field+' for '+x.course+'.'
+ if(x.violations)s+='\n'+[...x.violations,...x.unknowns].join('\n')
+ if(x.status==='tool_error')s+='\nInjected failure. No value returned.'
+ line(s,'aside')
+}
+async function init(){
+ const c=await (await fetch('/catalog')).json()
+ for(const [k,v] of Object.entries(c.questions))q.add(new Option(v,k))
+ q.value='both'
+ for(const [k,v] of Object.entries({P08:'Missing prerequisite',P02:'Valid plan',P27:'Unknown calendar',P30:'Violation and unknown calendar',missing:'Missing credits for X'}))f.add(new Option(k+' · '+v,k))
+ function refresh(){
+ const a=c.fixtures[f.value]
+ $('inputs').textContent=a.attempts.map(([k,w,g])=>k+'  '+(w??'?')+' × '+g).join('   /   ')+'\n'+a.terms.map((v,i)=>'Term '+(i+1)+' — '+v.join(', ')).join('     ')+'\nCalendar '+(a.calendar?'available':'unknown')
+ out.replaceChildren();line('Run the adviser to see which tools it selects. Direct checks bypass the model and simulated failures.');$('details').hidden=true
+ }
+ q.onchange=f.onchange=fault.onchange=refresh;refresh()
+ async function run(path){
+ const agent=path==='advice', data={fixture:f.value}
+ if(agent)Object.assign(data,{example:q.value,fault:fault.value})
+ const lock=b=>document.querySelectorAll('button,select').forEach(n=>n.disabled=b)
+ lock(true);out.replaceChildren();line('Running…');$('details').hidden=true
+ try{
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error()
+ const a=await r.json();out.replaceChildren()
+ if(agent){
+ line((a.route??'No route')+' · '+a.status,'strong');line(a.model+' · '+a.elapsed_ms+' ms')
+ for(const t of a.calls)tool(t.tool,t.output)
+ if(!a.calls.length)line(({route_mismatch:'The model label conflicts with the question. No tools ran. Use a direct check.',unsupported:'Outside the scope of this adviser.',model_unavailable:'Model unavailable. Direct checks remain available.'})[a.status]||'Route rejected.')
+ }else tool(path==='calculations'?'Direct GPA':'Direct plan',a)
+ $('trace').textContent=JSON.stringify({request:data,response:a},null,2);$('details').hidden=false
+ }catch{out.replaceChildren();line('Could not reach the demo API. Check the local server.')}finally{lock(false)}
+ }
+ $('run').disabled=false;$('run').onclick=()=>run('advice');$('calc').onclick=()=>run('calculations');$('check').onclick=()=>run('plans/check')
+}
+init().catch(()=>line('Start the local server to load the examples.'))
+</script></html>
