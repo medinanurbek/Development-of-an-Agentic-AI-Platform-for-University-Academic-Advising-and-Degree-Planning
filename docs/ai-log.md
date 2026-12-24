@@ -53,3 +53,11 @@ Tool used: OpenAI ChatGPT with Codex. Key requests from the student:
 > давай в полном обьеме качественно сделай **Requirements Specification и Product Backlog**
 
 AI assistance covered comparing the brief with the PA1 charter, drafting requirements and backlog stories, proposing estimates and acceptance thresholds, drafting synthetic test cases, generating the traceability matrix, preparing the Word section and checking coverage. The fixtures and estimates are proposals for review. They do not establish implementation, participant outcomes or approval of institutional rules.
+
+## PA2 standards check
+
+Tool used: OpenAI ChatGPT with Codex. Student prompt:
+
+> давай теперь так же качественно и в полном объеме сделаем Standards Check
+
+The student reported the supervisor’s reference to Law No. 94-V. AI assistance covered checking published sources and clause outlines, mapping selected SRS entries and views, comparing scope, preparing proposed follow-up checks, validating internal references and formatting the English documents. The review does not certify compliance or attribute approval of the additional sources to the supervisor.
