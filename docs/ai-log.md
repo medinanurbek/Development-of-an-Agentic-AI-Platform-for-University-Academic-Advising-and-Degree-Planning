@@ -101,3 +101,9 @@ AI assisted with risk identification, illustrative probabilities and cost assump
 > Давай теперь так же качественно сделаем 10. Project Management Evidence.
 
 AI assisted with the Forma browser prototype, browser tests, the evaluation protocol, checking board status and Git history, and preparing the evidence summary. The 24 December snapshot does not certify publication or supervisor review.
+
+## PA2 consolidated submission draft
+
+> Давай теперь объединим все 10 разделов в один Word-документ для PA2 на английском. Уложись в 10 страниц, сохрани официальное оформление Times New Roman и проверь соответствие всем требованиям асайнмента.
+
+OpenAI ChatGPT (Codex) consolidated Sections 1–10, condensed tables, formatted source references, checked pagination in Word and compared the draft with the assignment. No publication, supervisor approval or submission is implied.
