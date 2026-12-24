@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="601" viewBox="0 0 1000 601" role="img" aria-labelledby="title desc"><title id="title">Draft component diagram</title><desc id="desc">Only the API can initiate writes. The orchestrator may call authorised read-only operations. Model access is mediated and isolated from persistence.</desc>
+<rect width="1000" height="601" fill="white"/>
+<rect x="7" y="98" width="986" height="411" rx="6" fill="#FAFCFE" stroke="#829AAB" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="127" y="126.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#45647B">FastAPI process</text>
+<g id="C01">
+<rect x="393" y="6" width="214" height="61" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="500.0" y="43.86" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">C01   Browser</text>
+</g>
+<g id="C02">
+<rect x="350" y="112" width="300" height="62" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="500.0" y="150.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">C02   API and access</text>
+</g>
+<polyline points="500,67 500,112" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="494.9,101.1 500,112 505.1,101.1" fill="#45647B" stroke="#45647B"/>
+<text x="516" y="93.76" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="18" font-weight="400" fill="#45647B">HTTPS</text>
+<g id="C04">
+<rect x="23" y="326" width="170" height="77" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="108.0" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#175983">C04   Profile</text>
+<text x="108.0" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#175983">Records and saves</text>
+</g>
+<g id="C10">
+<rect x="807" y="326" width="170" height="77" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="892.0" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">C10   Publisher</text>
+<text x="892.0" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">Maintainer only</text>
+</g>
+<g id="tools">
+<rect x="296" y="223" width="408" height="61" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="500.0" y="260.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">Authorised read-only tool interface</text>
+</g>
+<polyline points="350,145 122,145 122,326" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="116.9,315.1 122,326 127.1,315.1" fill="#175983" stroke="#175983"/>
+<polyline points="650,145 892,145 892,326" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="886.9,315.1 892,326 897.1,315.1" fill="#126759" stroke="#126759"/>
+<polyline points="500,174 500,223" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="494.9,212.1 500,223 505.1,212.1" fill="#126759" stroke="#126759"/>
+<g id="C03">
+<rect x="133" y="217" width="145" height="72" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="205.5" y="246.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">C03</text>
+<text x="205.5" y="274.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#175983">Orchestrator</text>
+</g>
+<polyline points="410,174 410,192 205,192 205,217" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="199.9,206.1 205,217 210.1,206.1" fill="#175983" stroke="#175983"/>
+<polyline points="278,253 296,253" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="285.1,258.1 296,253 285.1,247.9" fill="#126759" stroke="#126759"/>
+<g id="C05">
+<rect x="222" y="326" width="169" height="77" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="306.5" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">C05   Grades</text>
+<text x="306.5" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">GPA and targets</text>
+</g>
+<g id="C06">
+<rect x="416" y="326" width="168" height="77" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="500.0" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">C06   Degree</text>
+<text x="500.0" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">Audit and plan</text>
+</g>
+<g id="C08">
+<rect x="609" y="326" width="169" height="77" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="693.5" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">C08   Sources</text>
+<text x="693.5" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">Rule evidence</text>
+</g>
+<polyline points="307,284 307,326" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="301.9,315.1 307,326 312.1,315.1" fill="#126759" stroke="#126759"/>
+<polyline points="500,284 500,326" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="494.9,315.1 500,326 505.1,315.1" fill="#126759" stroke="#126759"/>
+<polyline points="693,284 693,326" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="687.9,315.1 693,326 698.1,315.1" fill="#126759" stroke="#126759"/>
+<g id="C12">
+<rect x="49" y="442" width="902" height="49" rx="8" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="500.0" y="473.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">C12   Repositories    /    Owner scope, version checks and transactions</text>
+</g>
+<polyline points="107,403 107,442" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="101.9,431.1 107,442 112.1,431.1" fill="#45647B" stroke="#45647B"/>
+<polyline points="307,403 307,442" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="301.9,431.1 307,442 312.1,431.1" fill="#45647B" stroke="#45647B"/>
+<polyline points="500,403 500,442" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="494.9,431.1 500,442 505.1,431.1" fill="#45647B" stroke="#45647B"/>
+<polyline points="693,403 693,442" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="687.9,431.1 693,442 698.1,431.1" fill="#45647B" stroke="#45647B"/>
+<polyline points="892,403 892,442" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="886.9,431.1 892,442 897.1,431.1" fill="#45647B" stroke="#45647B"/>
+<g id="D01">
+<rect x="336" y="540" width="328" height="52" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="500.0" y="573.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">D01   PostgreSQL</text>
+</g>
+<polyline points="500,491 500,540" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="494.9,529.1 500,540 505.1,529.1" fill="#45647B" stroke="#45647B"/>
+<g id="C11">
+<rect x="16" y="217" width="95" height="72" rx="8" fill="#FFF4DF" stroke="#87501A" stroke-width="2"/>
+<text x="63.5" y="246.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#87501A">C11</text>
+<text x="63.5" y="274.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#87501A">Gateway</text>
+</g>
+<polyline points="175,289 175,305 132,305" fill="none" stroke="#87501A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<path d="M132 305 Q122 287 112 305" fill="none" stroke="#87501A" stroke-width="2.2"/>
+<polyline points="112,305 64,305 64,289" fill="none" stroke="#87501A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="69.1,299.9 64,289 58.9,299.9" fill="#87501A" stroke="#87501A"/>
+<g id="runtime">
+<rect x="12" y="6" width="233" height="61" rx="8" fill="#FFF4DF" stroke="#87501A" stroke-width="2"/>
+<text x="128.5" y="43.86" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#87501A">Model runtime</text>
+</g>
+<polyline points="62,217 62,156 62,67" fill="none" stroke="#87501A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="67.1,77.9 62,67 56.9,77.9" fill="#87501A" stroke="#87501A"/>
+</svg>

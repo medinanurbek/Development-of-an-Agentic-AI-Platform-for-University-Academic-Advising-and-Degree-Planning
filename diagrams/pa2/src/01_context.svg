@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="332" viewBox="0 0 1000 332" role="img" aria-labelledby="title desc"><title id="title">System context</title><desc id="desc">Students submit grades and course plans. A maintainer supplies approved rules. Only screened questions may reach the optional model. Reviewers receive sanitised evidence.</desc>
+<rect width="1000" height="332" fill="white"/>
+<g id="student">
+<rect x="10" y="24" width="195" height="86" rx="8" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="107.5" y="60.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#17364F">Student</text>
+<text x="107.5" y="88.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">Web access</text>
+</g>
+<g id="maintainer">
+<rect x="10" y="222" width="195" height="86" rx="8" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="107.5" y="258.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#17364F">Maintainer</text>
+<text x="107.5" y="286.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">Reviewed sources</text>
+</g>
+<g id="model">
+<rect x="795" y="24" width="195" height="86" rx="8" fill="#FFF4DF" stroke="#87501A" stroke-width="2"/>
+<text x="892.5" y="60.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#87501A">Model runtime</text>
+<text x="892.5" y="88.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#87501A">Optional route</text>
+</g>
+<g id="reviewer">
+<rect x="795" y="222" width="195" height="86" rx="8" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="892.5" y="258.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#17364F">Reviewer</text>
+<text x="892.5" y="286.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">Evidence only</text>
+</g>
+<g id="system">
+<rect x="369" y="80" width="262" height="172" rx="10" fill="#E7F2F9" stroke="#175983" stroke-width="2.8"/>
+<text x="500" y="113.00" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="25" font-weight="700" fill="#175983">Academic advising</text>
+<text x="500" y="141.00" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="25" font-weight="700" fill="#175983">web application</text>
+<polyline points="391,158 609,158" fill="none" stroke="#829AAB" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="194.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="400" fill="#17364F">GPA, degree audit</text>
+<text x="500" y="219.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="400" fill="#17364F">and plan checks</text>
+</g>
+<polyline points="205,47 430,47 430,80" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="424.9,69.1 430,80 435.1,69.1" fill="#45647B" stroke="#45647B"/>
+<rect x="241.83333333333331" y="16.4" width="142.33333333333334" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="313" y="34.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Grades and plan</text>
+<polyline points="369,106 205,106" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="215.9,100.9 205,106 215.9,111.1" fill="#45647B" stroke="#45647B"/>
+<rect x="250.5" y="123.4" width="71.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="286" y="141.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Results</text>
+<polyline points="205,277 432,277 432,252" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="437.1,262.9 432,252 426.9,262.9" fill="#45647B" stroke="#45647B"/>
+<rect x="249.8515625" y="295.4" width="138.296875" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="319" y="313.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Versioned rules</text>
+<polyline points="573,80 573,47 795,47" fill="none" stroke="#87501A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="784.1,52.1 795,47 784.1,41.9" fill="#87501A" stroke="#87501A"/>
+<rect x="611.8333333333334" y="14.4" width="136.33333333333331" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="680" y="32.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#87501A">Screened query</text>
+<polyline points="795,106 631,106" fill="none" stroke="#87501A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="641.9,100.9 631,106 641.9,111.1" fill="#87501A" stroke="#87501A"/>
+<rect x="659.5104166666666" y="123.4" width="112.97916666666667" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="716" y="141.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#87501A">Tool request</text>
+<polyline points="575,252 575,277 795,277" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="784.1,282.1 795,277 784.1,271.9" fill="#45647B" stroke="#45647B"/>
+<rect x="614.6770833333334" y="295.4" width="138.64583333333331" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="684" y="313.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Test summaries</text>
+</svg>

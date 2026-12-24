@@ -1,5 +1,7 @@
 # Architecture diagrams
 
+Open the [PA2 web application diagrams](pa2/README.md) for the current course release. The three views below describe the original diploma scope.
+
 | View | Editable SVG | Readable export |
 | --- | --- | --- |
 | System context | [Source](src/01_system_context.svg) | [PNG](exports/01_system_context.png) |

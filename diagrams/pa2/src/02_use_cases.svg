@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="497" viewBox="0 0 1000 497" role="img" aria-labelledby="title desc"><title id="title">Use cases</title><desc id="desc">The student manages records or uses the direct and conversational services. The maintainer publishes a version of the rules. Personal actions require sign-in.</desc>
+<rect width="1000" height="497" fill="white"/>
+<rect x="154" y="8" width="663" height="480" rx="3" fill="#FFFFFF" stroke="#829AAB" stroke-width="2"/>
+<text x="487" y="39.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">PA2   /   Web application</text>
+<g id="student">
+<circle cx="68" cy="198" r="13" fill="#FFFFFF" stroke="#17364F" stroke-width="2.5"/>
+<polyline points="68,211 68,246" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="43,223 93,223" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="46,273 68,246 90,273" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="301.04" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="700" fill="#17364F">Student</text>
+</g>
+<g id="maintainer">
+<circle cx="913" cy="350" r="13" fill="#FFFFFF" stroke="#17364F" stroke-width="2.5"/>
+<polyline points="913,363 913,398" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="888,375 938,375" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="891,425 913,398 935,425" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="913" y="453.04" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="700" fill="#17364F">Maintainer</text>
+</g>
+<g id="student-repeat">
+<circle cx="913" cy="80" r="13" fill="#FFFFFF" stroke="#17364F" stroke-width="2.5"/>
+<polyline points="913,93 913,128" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="888,105 938,105" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="891,155 913,128 935,155" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="913" y="183.04" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="700" fill="#17364F">Student</text>
+</g>
+<g id="UC01">
+<polyline points="93,223 174.0,79" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="339" cy="79" rx="165.0" ry="30" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="339" y="85.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">UC01   Edit draft record</text>
+</g>
+<g id="UC03">
+<polyline points="93,223 174.0,150" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="339" cy="150" rx="165.0" ry="30" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="339" y="156.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">UC03   Confirm record</text>
+</g>
+<g id="UC05">
+<polyline points="93,223 174.0,221" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="339" cy="221" rx="165.0" ry="30" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="339" y="227.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">UC05   Calculate GPA or target</text>
+</g>
+<g id="UC09">
+<polyline points="93,223 174.0,292" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="339" cy="292" rx="165.0" ry="30" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="339" y="298.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">UC09   Compare scenarios</text>
+</g>
+<g id="UC08a">
+<polyline points="93,223 174.0,363" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="339" cy="363" rx="165.0" ry="30" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="339" y="369.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">UC08a   Audit degree progress</text>
+</g>
+<g id="UC08b">
+<polyline points="93,223 174.0,434" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="339" cy="434" rx="165.0" ry="30" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="339" y="440.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">UC08b   Check a plan</text>
+</g>
+<g id="UC04">
+<ellipse cx="677" cy="79" rx="122.5" ry="30" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="677" y="85.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#175983">UC04   Enter scores</text>
+</g>
+<g id="UC06">
+<ellipse cx="677" cy="150" rx="122.5" ry="30" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="677" y="156.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#175983">UC06   Ask adviser</text>
+</g>
+<g id="UC12">
+<polyline points="888,375 802.0,375" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="675" cy="375" rx="127.0" ry="30" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="675" y="381.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">UC12   Publish rules</text>
+</g>
+<polyline points="888,105 800,79" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="888,105 800,150" fill="none" stroke="#45647B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
