@@ -69,3 +69,11 @@ Tool used: OpenAI ChatGPT with Codex. Student prompt:
 > давай теперь так же качественно сделаем Architecture and Diagrams
 
 AI assistance covered the application boundary, use cases, component relationships, example call sequence, deployment proposal, data model and term validation logic. It also covered drafting the chapter, mapping requirements to proposed routes and tests, exporting editable diagrams and checking document layout. The proposed architecture still requires implementation and evaluation.
+
+## PA2 architecture decision records
+
+Tool used: OpenAI ChatGPT with Codex. Student prompt:
+
+> давай теперь так же качественно сделаем Architecture Decisions (ADR)
+
+AI assistance covered reviewing the PA2 brief and earlier architecture, comparing alternatives, consulting FastAPI, PostgreSQL and OWASP sources, drafting ADR-0002 through ADR-0005, formatting both Word versions and checking cross-references. The records are proposals. Neither supervisor approval nor application performance is inferred.

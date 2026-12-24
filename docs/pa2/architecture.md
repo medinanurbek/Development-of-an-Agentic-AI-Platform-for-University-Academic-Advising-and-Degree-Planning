@@ -4,6 +4,8 @@ Development of an Agentic AI Platform for University Academic Advising and Degre
 
 Medina Nurbek, SE-2409, Astana IT University. Supervisor: Kydyrbekova Aigerim Balgabayevna.
 
+The [decision register](architecture-decisions.md) explains the proposed choices behind the seven views, their alternatives and the evidence that could change them.
+
 This draft covers the ten-week [web release](../project-charter.md). It follows the [SRS](requirements.md), [standards check](standards-check.md) and [backlog](product-backlog.md). The [browser prototype](../../apps/web-prototype/README.md) demonstrates scripted interactions. The following services, routes and tables are proposed implementation targets. No deployment, institutional approval or application test result is inferred.
 
 ## V1. System context

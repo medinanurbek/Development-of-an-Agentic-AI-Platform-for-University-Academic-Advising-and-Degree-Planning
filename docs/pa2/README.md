@@ -11,5 +11,6 @@ This package specifies the ten-week, single-intake web application in the [PA1 c
 7. [View mappings and review actions](standards-evidence.md) records the scope changes, two additional views and the proposed pilot checks. Run `node scripts/check-pa2-standards.cjs` for the reference check.
 8. [Architecture and diagrams](architecture.md) explains seven views, design alternatives and their links to the proposed implementation. Use the [diagram index](../../diagrams/pa2/README.md) to edit or print each figure.
 9. [Implementation map](architecture-map.md) connects the 23 requirements with components, views, acceptance tests and proposed API routes. Run `node scripts/check-pa2-architecture.cjs` to check its references.
+10. [Architecture decision records](architecture-decisions.md) compare deployment, record versioning, agent permissions and course-plan validation options. Run `node scripts/check-pa2-adr.cjs` to check links to requirements and planned tests.
 
 To check the links, priorities, dependencies and effort totals, run `node scripts/check-pa2.cjs` at the repository root. To regenerate the matrix after editing the Markdown tables, run `node scripts/check-pa2.cjs --write` and review the diff. Test execution records belong in separate result files. A successful documentation check makes no claim about the application.
