@@ -19,9 +19,9 @@
 <text x="108.0" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#175983">Records and saves</text>
 </g>
 <g id="C10">
-<rect x="807" y="326" width="170" height="77" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
-<text x="892.0" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">C10   Publisher</text>
-<text x="892.0" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">Maintainer only</text>
+<rect x="797" y="326" width="162" height="77" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="878.0" y="357.22" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#126759">C10   Publisher</text>
+<text x="878.0" y="385.90" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">Maintainer only</text>
 </g>
 <g id="tools">
 <rect x="296" y="223" width="408" height="61" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
@@ -31,6 +31,10 @@
 <polygon points="116.9,315.1 122,326 127.1,315.1" fill="#175983" stroke="#175983"/>
 <polyline points="650,145 892,145 892,326" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="886.9,315.1 892,326 897.1,315.1" fill="#126759" stroke="#126759"/>
+<polyline points="650,127 973,127 973,466 951,466" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="961.9,460.9 951,466 961.9,471.1" fill="#45647B" stroke="#45647B"/>
+<rect x="719.8333333333334" y="94.56" width="188.33333333333334" height="20.88" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="814" y="110.76" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="18" font-weight="400" fill="#45647B">Authorisation and traces</text>
 <polyline points="500,174 500,223" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="494.9,212.1 500,223 505.1,212.1" fill="#126759" stroke="#126759"/>
 <g id="C03">

@@ -61,3 +61,11 @@ Tool used: OpenAI ChatGPT with Codex. Student prompt:
 > давай теперь так же качественно и в полном объеме сделаем Standards Check
 
 The student reported the supervisor’s reference to Law No. 94-V. AI assistance covered checking published sources and clause outlines, mapping selected SRS entries and views, comparing scope, preparing proposed follow-up checks, validating internal references and formatting the English documents. The review does not certify compliance or attribute approval of the additional sources to the supervisor.
+
+## PA2 architecture and diagrams
+
+Tool used: OpenAI ChatGPT with Codex. Student prompt:
+
+> давай теперь так же качественно сделаем Architecture and Diagrams
+
+AI assistance covered the application boundary, use cases, component relationships, example call sequence, deployment proposal, data model and term validation logic. It also covered drafting the chapter, mapping requirements to proposed routes and tests, exporting editable diagrams and checking document layout. The proposed architecture still requires implementation and evaluation.

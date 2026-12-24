@@ -1,4 +1,4 @@
-# PA2 requirements, backlog and standards
+# PA2 requirements, standards and architecture
 
 This package specifies the ten-week, single-intake web application in the [PA1 charter](../project-charter.md). The [earlier diploma requirements](../requirements.md) remain a separate historical baseline. Use the PA2 IDs below when citing this release.
 
@@ -9,5 +9,7 @@ This package specifies the ten-week, single-intake web application in the [PA1 c
 5. [AI use record](../ai-log.md) identifies assisted work and prompts.
 6. [Standards check](standards-check.md) applies selected 29148 and 42010 guidance and screens domestic sources, including Law No. 94-V identified with the supervisor.
 7. [View mappings and review actions](standards-evidence.md) records the scope changes, two additional views and the proposed pilot checks. Run `node scripts/check-pa2-standards.cjs` for the reference check.
+8. [Architecture and diagrams](architecture.md) explains seven views, design alternatives and their links to the proposed implementation. Use the [diagram index](../../diagrams/pa2/README.md) to edit or print each figure.
+9. [Implementation map](architecture-map.md) connects the 23 requirements with components, views, acceptance tests and proposed API routes. Run `node scripts/check-pa2-architecture.cjs` to check its references.
 
 To check the links, priorities, dependencies and effort totals, run `node scripts/check-pa2.cjs` at the repository root. To regenerate the matrix after editing the Markdown tables, run `node scripts/check-pa2.cjs --write` and review the diff. Test execution records belong in separate result files. A successful documentation check makes no claim about the application.

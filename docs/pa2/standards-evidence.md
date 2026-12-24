@@ -1,5 +1,7 @@
 # Architecture evidence and pilot review actions
 
+The [architecture chapter](architecture.md) refines the five review models below and adds logical data and plan validation views. The [diagram index](../../diagrams/pa2/README.md) links to editable sources and readable exports.
+
 Review with the [standards check](standards-check.md) and [SRS](requirements.md). The diagrams below are editable review models for the PA2 scope. The [October architecture](../architecture.md) retains the original diploma boundaries. Components use the October C identifiers. A numerical test such as C05 belongs to the separate [test catalogue](acceptance-cases.md).
 
 ## V1. Context

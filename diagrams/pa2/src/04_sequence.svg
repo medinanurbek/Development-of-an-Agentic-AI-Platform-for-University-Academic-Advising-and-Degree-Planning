@@ -33,46 +33,46 @@
 <polyline points="75,126 275,126" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="264.1,131.1 275,126 264.1,120.9" fill="#175983" stroke="#175983"/>
 <rect x="95.35677083333333" y="97.4" width="159.28645833333334" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="175.0" y="115.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">1   GPA and plan?</text>
+<text x="175.0" y="115.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">1.  GPA and plan?</text>
 <rect x="106" y="144" width="338" height="59" rx="4" fill="#F4F7FA" stroke="#829AAB" stroke-width="2"/>
-<text x="275" y="168.20" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#17364F">2   Check ownership, then pin</text>
+<text x="275" y="168.20" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#17364F">2. Check ownership, then pin</text>
 <text x="275" y="190.60" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#17364F">revision r1 and rule set v1.</text>
 <polyline points="275,249 473,249" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="462.1,254.1 473,249 462.1,243.9" fill="#175983" stroke="#175983"/>
 <rect x="295.6666666666667" y="220.4" width="156.66666666666666" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="374.0" y="238.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">3   Bind r1 and v1</text>
+<text x="374.0" y="238.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">3.  Bind r1 and v1</text>
 <polyline points="473,306 684,306" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="673.1,311.1 684,306 673.1,300.9" fill="#175983" stroke="#175983"/>
 <rect x="497.6666666666667" y="277.4" width="161.66666666666666" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="578.5" y="295.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">4   Screened intent</text>
+<text x="578.5" y="295.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">4.  Screened intent</text>
 <polyline points="684,362 473,362" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
 <polyline points="483.9,356.9 473,362 483.9,367.1" fill="none" stroke="#126759" stroke-width="2.5"/>
 <rect x="488.1796875" y="333.4" width="180.640625" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="578.5" y="351.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">5   Two tool requests</text>
+<text x="578.5" y="351.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">5.  Two tool requests</text>
 <polyline points="473,419 909,419" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="898.1,424.1 909,419 898.1,413.9" fill="#175983" stroke="#175983"/>
 <rect x="575.3567708333334" y="390.4" width="231.28645833333334" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="691.0" y="408.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">6   Calculate GPA  ·  r1, v1</text>
+<text x="691.0" y="408.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">6.  Calculate GPA  ·  r1, v1</text>
 <polyline points="909,473 473,473" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
 <polyline points="483.9,467.9 473,473 483.9,478.1" fill="none" stroke="#126759" stroke-width="2.5"/>
 <rect x="616.5" y="444.4" width="149.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="691.0" y="462.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">7   70 / 30 = 2.33</text>
+<text x="691.0" y="462.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">7.  70 / 30 = 2.33</text>
 <polyline points="473,527 909,527" fill="none" stroke="#175983" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="898.1,532.1 909,527 898.1,521.9" fill="#175983" stroke="#175983"/>
 <rect x="542.6875" y="498.4" width="296.625" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="691.0" y="516.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">8   Validate proposed plan  ·  r1, v1</text>
+<text x="691.0" y="516.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">8.  Validate proposed plan  ·  r1, v1</text>
 <polyline points="909,581 473,581" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
 <polyline points="483.9,575.9 473,581 483.9,586.1" fill="none" stroke="#126759" stroke-width="2.5"/>
 <rect x="535.8463541666666" y="552.4" width="310.3072916666667" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="691.0" y="570.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">9   Invalid  ·  Term 1, E lacks prior B</text>
+<text x="691.0" y="570.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">9.  Invalid  ·  Term 1, E lacks prior B</text>
 <rect x="322" y="600" width="302" height="53" rx="4" fill="#F4F7FA" stroke="#829AAB" stroke-width="2"/>
-<text x="473" y="632.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#17364F">10   Verify and record results</text>
+<text x="473" y="632.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#17364F">10. Verify and record results</text>
 <polyline points="473,694 275,694" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
 <polyline points="285.9,688.9 275,694 285.9,699.1" fill="none" stroke="#126759" stroke-width="2.5"/>
 <rect x="300.0052083333333" y="665.4" width="147.98958333333334" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="374.0" y="683.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">11   Cited results</text>
+<text x="374.0" y="683.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">11.  Cited results</text>
 <polyline points="275,741 75,741" fill="none" stroke="#126759" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
 <polyline points="85.9,735.9 75,741 85.9,746.1" fill="none" stroke="#126759" stroke-width="2.5"/>
 <rect x="108.5" y="712.4" width="133.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
-<text x="175.0" y="730.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">12   Show both</text>
+<text x="175.0" y="730.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">12.  Show both</text>
 </svg>
