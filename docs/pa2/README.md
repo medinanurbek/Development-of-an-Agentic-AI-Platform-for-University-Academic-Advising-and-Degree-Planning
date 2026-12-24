@@ -1,0 +1,11 @@
+# PA2 requirements and backlog
+
+This package specifies the ten-week, single-intake web application in the [PA1 charter](../project-charter.md). The [earlier diploma requirements](../requirements.md) remain a separate historical baseline. Use the PA2 IDs below when citing this release.
+
+1. [Software requirements specification](requirements.md) defines 15 functional and 8 quality requirements.
+2. [Product backlog](product-backlog.md) ranks 22 items and allocates the 150 course hours.
+3. [Traceability matrix](traceability.md) links each requirement to its test, fixture, story and related YouTrack issue.
+4. [Acceptance test catalogue](acceptance-cases.md) defines synthetic numerical, audit, plan, access, bilingual and usability fixtures.
+5. [AI use record](../ai-log.md) identifies assisted work and prompts.
+
+To check the links, priorities, dependencies and effort totals, run `node scripts/check-pa2.cjs` at the repository root. To regenerate the matrix after editing the Markdown tables, run `node scripts/check-pa2.cjs --write` and review the diff. Test execution records belong in separate result files. A successful documentation check makes no claim about the application.

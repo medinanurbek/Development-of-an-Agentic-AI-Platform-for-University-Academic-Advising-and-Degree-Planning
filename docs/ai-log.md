@@ -43,3 +43,13 @@ I selected the missing project charter, `docs/ai-log.md` and Git tag `pa1` in th
 The survey counts, Peer Advisor examples and browser prototype checks come from my earlier project work. The proposed backend, agent and usability checks are future work. AI-generated text does not establish that interviews took place, that a client approved the scope or that the proposed tests passed.
 
 One correction identified during review concerns Khamechian and Petering, reference [3] in the PA1 report. The paper describes two planning problems and three mathematical models ([DOI](https://doi.org/10.1016/j.cie.2021.107855)).
+
+## PA2 requirements and product backlog
+
+Tool used: OpenAI ChatGPT with Codex. Key requests from the student:
+
+> нужно будет полностью и очень качественно выполнить этот асайнмент. Давай начнем с плана что и как будем делать
+>
+> давай в полном обьеме качественно сделай **Requirements Specification и Product Backlog**
+
+AI assistance covered comparing the brief with the PA1 charter, drafting requirements and backlog stories, proposing estimates and acceptance thresholds, drafting synthetic test cases, generating the traceability matrix, preparing the Word section and checking coverage. The fixtures and estimates are proposals for review. They do not establish implementation, participant outcomes or approval of institutional rules.
