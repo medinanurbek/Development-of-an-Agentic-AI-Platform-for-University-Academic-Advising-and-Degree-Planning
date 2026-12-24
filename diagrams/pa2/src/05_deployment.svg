@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="554" viewBox="0 0 1000 554" role="img" aria-labelledby="title desc"><title id="title">Deployment and data boundaries</title><desc id="desc">Proposed single FastAPI deployment with PostgreSQL, restricted backups and minimal diagnostics. The model route is conditional. Participant records remain separate.</desc>
+<rect width="1000" height="554" fill="white"/>
+<rect x="235" y="10" width="750" height="394" rx="9" fill="#FAFCFE" stroke="#175983" stroke-width="2.3" stroke-dasharray="8 5"/>
+<text x="259" y="46.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Proposed protected environment in Kazakhstan</text>
+<g id="web">
+<rect x="10" y="84" width="170" height="84" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="95.0" y="119.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Browser</text>
+<text x="95.0" y="147.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#175983">C01</text>
+</g>
+<g id="api">
+<rect x="271" y="84" width="304" height="84" rx="8" fill="#E7F2F9" stroke="#175983" stroke-width="2"/>
+<text x="423.0" y="119.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Application host</text>
+<text x="423.0" y="147.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#175983">FastAPI and gateway</text>
+</g>
+<g id="database">
+<rect x="682" y="84" width="273" height="84" rx="8" fill="#E5F4F0" stroke="#126759" stroke-width="2"/>
+<text x="818.5" y="119.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#126759">PostgreSQL</text>
+<text x="818.5" y="147.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#126759">Private volume D01</text>
+</g>
+<g id="logs">
+<rect x="271" y="277" width="304" height="82" rx="8" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="423.0" y="311.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#17364F">Restricted diagnostics</text>
+<text x="423.0" y="339.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">IDs, versions and status</text>
+</g>
+<g id="backup">
+<rect x="682" y="277" width="273" height="82" rx="8" fill="#F4F7FA" stroke="#17364F" stroke-width="2"/>
+<text x="818.5" y="311.36" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#17364F">Backup storage</text>
+<text x="818.5" y="339.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">Restricted copies</text>
+</g>
+<g id="runtime">
+<rect x="10" y="274" width="170" height="88" rx="8" fill="#FFF4DF" stroke="#87501A" stroke-width="2"/>
+<text x="95.0" y="311.04" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="700" fill="#87501A">Model runtime</text>
+<text x="95.0" y="339.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#87501A">Conditional</text>
+</g>
+<polyline points="180,126 271,126" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="260.1,131.1 271,126 260.1,120.9" fill="#45647B" stroke="#45647B"/>
+<polygon points="190.9,120.9 180,126 190.9,131.1" fill="#45647B" stroke="#45647B"/>
+<rect x="183.5" y="89.4" width="73.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="220" y="107.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">HTTPS</text>
+<polyline points="575,126 682,126" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="671.1,131.1 682,126 671.1,120.9" fill="#45647B" stroke="#45647B"/>
+<polygon points="585.9,120.9 575,126 585.9,131.1" fill="#45647B" stroke="#45647B"/>
+<rect x="606.1666666666666" y="89.4" width="49.666666666666664" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="631" y="107.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">SQL</text>
+<polyline points="424,168 424,277" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="418.9,266.1 424,277 429.1,266.1" fill="#45647B" stroke="#45647B"/>
+<rect x="355.1666666666667" y="208.4" width="137.66666666666669" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="424" y="226.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Minimal events</text>
+<polyline points="819,168 819,277" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="813.9,266.1 819,277 824.1,266.1" fill="#45647B" stroke="#45647B"/>
+<rect x="782.3333333333334" y="208.4" width="73.33333333333334" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="819" y="226.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Backup</text>
+<polyline points="305,168 305,194 95,194 95,274" fill="none" stroke="#87501A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<polygon points="89.9,263.1 95,274 100.1,263.1" fill="#87501A" stroke="#87501A"/>
+<polygon points="310.1,178.9 305,168 299.9,178.9" fill="#87501A" stroke="#87501A"/>
+<text x="152" y="226.44" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="19" font-weight="400" fill="#87501A">Screened</text>
+<text x="152" y="247.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="19" font-weight="400" fill="#87501A">requests</text>
+<text x="261" y="389.08" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="19" font-weight="400" fill="#45647B">No direct connection between the model and the private database.</text>
+<rect x="10" y="427" width="975" height="115" rx="7" fill="#F4F7FA" stroke="#829AAB" stroke-width="2"/>
+<text x="31" y="462.04" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="22" font-weight="700" fill="#17364F">Separate study records</text>
+<text x="31" y="502.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#45647B">Restricted access</text>
+<g id="consent">
+<rect x="267" y="450" width="190" height="70" rx="8" fill="#FFFFFF" stroke="#17364F" stroke-width="2"/>
+<text x="362.0" y="491.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">Consent file</text>
+</g>
+<g id="observations">
+<rect x="483" y="450" width="212" height="70" rx="8" fill="#FFFFFF" stroke="#17364F" stroke-width="2"/>
+<text x="589.0" y="491.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">Task outcomes</text>
+</g>
+<g id="summary">
+<rect x="767" y="450" width="198" height="70" rx="8" fill="#FFFFFF" stroke="#17364F" stroke-width="2"/>
+<text x="866.0" y="491.72" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="21" font-weight="700" fill="#17364F">Aggregates</text>
+</g>
+<polyline points="695,486 767,486" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="756.1,491.1 767,486 756.1,480.9" fill="#45647B" stroke="#45647B"/>
+</svg>

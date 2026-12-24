@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="732" viewBox="0 0 1000 732" role="img" aria-labelledby="title desc"><title id="title">Logical entity–relationship diagram</title><desc id="desc">Each revision belongs to one account. Confirmed versions are immutable. A scenario and a decision use one confirmed revision and one rule set. Rule sets contain source and rule definitions.</desc>
+<rect width="1000" height="732" fill="white"/>
+<g id="Account">
+<rect x="6" y="12" width="271" height="106" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="7" y="13" width="269" height="40" rx="1" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+<text x="18" y="40.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Account</text>
+<text x="18" y="78.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  account_id</text>
+<text x="18" y="103.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">role, login_ref, intake</text>
+</g>
+<g id="RecordRevision">
+<rect x="364" y="12" width="271" height="131" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="365" y="13" width="269" height="40" rx="1" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+<text x="376" y="40.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">RecordRevision</text>
+<text x="376" y="78.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  revision_id</text>
+<text x="376" y="103.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  account_id</text>
+<text x="376" y="128.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">state, revision_no</text>
+</g>
+<g id="Attempt">
+<rect x="721" y="12" width="271" height="156" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="722" y="13" width="269" height="40" rx="1" fill="#E5F4F0" stroke="none" stroke-width="2"/>
+<text x="733" y="40.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#126759">Attempt</text>
+<text x="733" y="78.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  attempt_id</text>
+<text x="733" y="103.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  revision_id</text>
+<text x="733" y="128.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">course, term, attempt_no</text>
+<text x="733" y="153.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">credits, status, grade</text>
+</g>
+<g id="Scenario">
+<rect x="6" y="293" width="271" height="156" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="7" y="294" width="269" height="40" rx="1" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+<text x="18" y="321.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Scenario</text>
+<text x="18" y="359.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  scenario_id</text>
+<text x="18" y="384.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  revision_id</text>
+<text x="18" y="409.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  rule_set_id</text>
+<text x="18" y="434.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">name, assumptions</text>
+</g>
+<g id="Decision">
+<rect x="364" y="293" width="271" height="156" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="365" y="294" width="269" height="40" rx="1" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+<text x="376" y="321.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Decision</text>
+<text x="376" y="359.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  request_id</text>
+<text x="376" y="384.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  revision_id</text>
+<text x="376" y="409.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  rule_set_id</text>
+<text x="376" y="434.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">model_version, route, status</text>
+</g>
+<g id="ToolCall">
+<rect x="721" y="293" width="271" height="156" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="722" y="294" width="269" height="40" rx="1" fill="#E5F4F0" stroke="none" stroke-width="2"/>
+<text x="733" y="321.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#126759">ToolCall</text>
+<text x="733" y="359.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  request_id, step_no</text>
+<text x="733" y="384.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  request_id</text>
+<text x="733" y="409.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">tool, status, result_ref</text>
+<text x="733" y="434.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">source_refs, input_ref</text>
+</g>
+<g id="RuleSet">
+<rect x="6" y="544" width="271" height="131" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="7" y="545" width="269" height="40" rx="1" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+<text x="18" y="572.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">RuleSet</text>
+<text x="18" y="610.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  rule_set_id</text>
+<text x="18" y="635.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">intake, version</text>
+<text x="18" y="660.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">effective_from, effective_to</text>
+</g>
+<g id="Rule">
+<rect x="364" y="544" width="271" height="156" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="365" y="545" width="269" height="40" rx="1" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+<text x="376" y="572.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#175983">Rule</text>
+<text x="376" y="610.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  rule_id</text>
+<text x="376" y="635.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  rule_set_id</text>
+<text x="376" y="660.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">kind, scope, expression</text>
+<text x="376" y="685.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">FK  source_id</text>
+</g>
+<g id="Source">
+<rect x="721" y="544" width="271" height="131" rx="3" fill="#FFFFFF" stroke="#45647B" stroke-width="2"/>
+<rect x="722" y="545" width="269" height="40" rx="1" fill="#E5F4F0" stroke="none" stroke-width="2"/>
+<text x="733" y="572.36" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="23" font-weight="700" fill="#126759">Source</text>
+<text x="733" y="610.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">PK  source_id</text>
+<text x="733" y="635.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">title, version, section</text>
+<text x="733" y="660.40" text-anchor="start" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="400" fill="#17364F">locator</text>
+</g>
+<polyline points="277,68 364,68" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="277.0" y="37.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="288" y="55.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="318.0" y="37.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="339" y="55.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="635,68 721,68" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="636.0" y="37.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="647" y="55.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="676.0" y="37.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="697" y="55.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="419,143 419,203 142,203 142,293" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="424.0" y="150.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="435" y="168.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="93.0" y="260.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="114" y="278.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="542,143 542,293" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="548.0" y="150.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="559" y="168.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="549.0" y="259.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="570" y="277.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="635,366 721,366" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="636.0" y="334.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="647" y="352.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="676.0" y="334.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="697" y="352.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="92,544 92,449" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66.0" y="513.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="77" y="531.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="44.0" y="457.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="65" y="475.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="221,544 221,501 499,501 499,449" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="226.0" y="514.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="237" y="532.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="507.0" y="456.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="528" y="474.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="277,606 364,606" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="277.0" y="574.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="288" y="592.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="319.0" y="574.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="340" y="592.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+<polyline points="721,606 635,606" fill="none" stroke="#45647B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="696.0" y="574.4" width="22.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="707" y="592.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">1</text>
+<rect x="639.0" y="574.4" width="42.0" height="23.2" rx="2" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="660" y="592.40" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="20" font-weight="700" fill="#175983">0..*</text>
+</svg>

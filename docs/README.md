@@ -1,5 +1,7 @@
 # Project documentation
 
+For the ten-week course project use the [PA1 charter](project-charter.md), [PA2 requirements, backlog and standards check](pa2/README.md) and [PA2 architecture](pa2/architecture.md). The October diploma scope below includes later releases.
+
 Public analysis and design baseline dated 20 October 2026. The editable Markdown chapters correspond to all eleven assignment components. The original Word report is retained locally; this public export excludes live raw-response URLs and private screenshots. The four review clarifications below are recorded in this export; they have not yet been applied to the local Word file.
 
 | Assignment component | Document |
