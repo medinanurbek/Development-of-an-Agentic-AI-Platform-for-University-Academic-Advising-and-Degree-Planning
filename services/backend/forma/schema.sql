@@ -21,3 +21,10 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner);
 ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS summary jsonb;
 ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'manual';
+CREATE TABLE IF NOT EXISTS degree_plans (
+    owner uuid REFERENCES students ON DELETE CASCADE NOT NULL,
+    version bigint NOT NULL,
+    plan jsonb NOT NULL,
+    saved_at timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY(owner,version)
+);

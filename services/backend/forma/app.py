@@ -17,6 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from localdb import HOME, connect
 from ui import page, script
 from degree import audit
+from planner import RequestPlan, build
 from fastapi.concurrency import run_in_threadpool
 from transcript import LIMIT, ImportProblem, parse, totals
 
@@ -153,11 +154,35 @@ def owner(db, request, uid=None):
     return row[0]
 
 
+def latest_plan(db,uid):
+    row=db.execute("SELECT plan FROM degree_plans WHERE owner=%s ORDER BY version DESC LIMIT 1",(uid,)).fetchone()
+    return row[0] if row else None
+
+
 def profile(db, uid):
     login,name,version,state = db.execute(
         "SELECT login,display_name,version,workspace FROM students WHERE id=%s",(uid,)).fetchone()
     return dict(id=uid,login=login,name=name,version=version,state=state,summary=totals(state["grades"]),
-                audit=audit(state["grades"],state["rev"]))
+                audit=audit(state["grades"],state["rev"]),planner=latest_plan(db,uid))
+
+
+@app.post("/api/students/{uid}/plan")
+def plan_record(uid: UUID, body: RequestPlan, request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        version,state=db.execute("SELECT version,workspace FROM students WHERE id=%s FOR UPDATE",(uid,)).fetchone()
+        if version!=body.version:
+            raise HTTPException(409,"Your record changed. Reload before planning.")
+        if body.start<=max((r[1] for r in state['grades'] if r[3] is not None),default=0):
+            raise HTTPException(422,"Start after the last graded trimester.")
+        try:
+            result=build(audit(state["grades"],state["rev"]),body)
+        except ValueError as exc:
+            raise HTTPException(422,str(exc))
+        db.execute("INSERT INTO degree_plans(owner,version,plan) VALUES(%s,%s,%s)",
+                   (uid,version+1,Jsonb(result)))
+        db.execute("UPDATE students SET version=version+1 WHERE id=%s",(uid,))
+        return dict(version=version+1,planner=result)
 
 
 @app.post("/api/register")

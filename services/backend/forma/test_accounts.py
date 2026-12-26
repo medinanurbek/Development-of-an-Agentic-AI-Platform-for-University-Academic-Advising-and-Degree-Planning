@@ -67,6 +67,21 @@ class Accounts(unittest.TestCase):
         self.assertEqual(len(self.a.get(path+"/revisions").json()),2)
         self.assertEqual(self.b.get("me").json(),other)
 
+    def test_planner_ownership_and_revision(self):
+        student,credentials=self.register(self.a)
+        other,_=self.register(self.b)
+        path="students/"+student["id"]+"/plan"
+        body=dict(version=1,start=1,caps=[10,10],rules={
+            "BD-1":dict(offered=[1],needs=[]),
+            "BD-10":dict(offered=[2],needs=[["BD-1"]])})
+        self.assertEqual(self.b.post(path,json=body).status_code,403)
+        result=self.a.post(path,json=body).raise_for_status().json()
+        self.assertEqual(result["planner"]["placed"],{"BD-1":1,"BD-10":2})
+        self.assertEqual(self.a.post(path,json=body).status_code,409)
+        self.assertEqual(self.b.get("me").json(),other)
+        self.a.post("logout")
+        self.assertEqual(self.a.post("login",json=credentials).json()["planner"],result["planner"])
+
     def test_transcript(self):
         student,credentials = self.register(self.a)
         other,_ = self.register(self.b)
