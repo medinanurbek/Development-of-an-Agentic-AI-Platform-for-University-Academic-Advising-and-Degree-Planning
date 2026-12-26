@@ -5,6 +5,25 @@ folder = Path(__file__).resolve().parent
 script = (folder/'auth.js').read_text('utf8') + '\n' + (folder/'import.js').read_text('utf8')
 prototype = folder.parents[2]/'apps/pa2-ux/index.html'
 script += '\n' + (folder/'audit.js').read_text('utf8')
+script += '\n' + (folder/'plan.js').read_text('utf8') + '\n' + (folder/'placement.js').read_text('utf8')
+
+
+def planner_view(html):
+    html = html[:html.index('function notifications(){')] + html[html.index('function overview(){'):]
+    html = html.replace('</head>', '<style>'+ (folder/'plan.css').read_text('utf8') +'</style></head>')
+    html = html.replace('s.plan.flat().length*5',"activePlan()?.credits??'—'")
+    html = html.replace("'Plan conflicts'", "'Plan checks'")
+    html = html.replace('The planner uses a separate example.', 'The planner schedules outstanding slots under user-entered or example assumptions.')
+    html = html.replace('Repair a prerequisite conflict','Schedule remaining courses')
+    start = html.index(" '<h3>§ 2.1")
+    html = html[:start] + ' planGuide(),' + html[html.index('\n',start):]
+    html = html.replace("Source · PA2 acceptance cases, ","Reference · ").replace(
+        "P01–P08, default offering calendar","Planner settings · unverified").replace("D01–D04","Public AITU catalogue")
+    start = html.index(' if(/plan|план')
+    html = html[:start] + ' if(/plan|план/i.test(q))answers.push(planAnswer())' + html[html.index('\n',start):]
+    start = html.index(' if(/prereq|пререк')
+    html = html[:start] + """ if(/prereq|пререк/i.test(q))answers.push([planSummary(),...Object.values(activePlan()?.courses||{}).slice(0,15).map(c=>c.title+' · '+planRulesText(c))].join('\\n'))""" + html[html.index('\n',start):]
+    return html
 
 
 def degree_view(html):
@@ -57,6 +76,6 @@ def page():
  const old=s.draft[j]
  if(r && old?.[4])r.push(old[4],old[3]===r[3]?old[5]:null,old[3]===r[3]?old[6]:null)
  if(j<0)''')
-    before, end = degree_view(html).rsplit('\nrender()\n</script>',1)
+    before, end = planner_view(degree_view(html)).rsplit('\nrender()\n</script>',1)
     return before+'\n</script><script src="/auth.js"></script>'+end
 

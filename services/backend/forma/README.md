@@ -25,7 +25,17 @@ Tests create and remove disposable users. FastAPI uses Argon2id password hashes 
 & "$env:LOCALAPPDATA\FormaPA2\package\native\bin\pg_ctl.exe" -D "$env:LOCALAPPDATA\FormaPA2\data" -m fast stop
 ```
 
-This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. The planner uses example rules. The advisor uses local rules. No LMS or external AI service is connected.
+This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. The advisor uses local rules. No LMS or external AI service is connected.
+
+## Degree planner · ACP-7 / FR-10
+
+Confirm a transcript, open **Degree audit → Degree planner** and select **Set up my plan** to supply custom rules or **Try example rules** to rehearse the demonstration. The example limits (20 credits and 25 in the last term), prerequisites and offerings are illustrative. Forma has no verified AITU calendar for the 2024 intake. A result cannot establish a graduation date. Unclassified credits and transfer equivalencies require review.
+
+Each card represents one outstanding audit slot. Select the card to change its elective, offerings or prerequisites. Rules apply to the selected option. Confirm them again if switching options. Trimester numbers are absolute, with T1–T3 repeating every year. Blank prerequisites mean none, a comma means AND, a vertical bar means OR and a question mark means unknown. **Save & check** tests a manual placement. **Save & rebuild** reschedules all slots. The proposed plan assumes earlier scheduled courses pass.
+
+The local solver maximizes scheduled credits in a window of 1–12 terms, then minimizes the last term and the sum of placement terms. It skips slots with missing information. A bounded search may return a labelled greedy fallback. Empty waiting terms remain visible. Versions are private PostgreSQL snapshots. Record or catalogue changes invalidate old schedules. Unconfirmed edits never count. The standalone PA2 prototype remains unchanged.
+
+Run the tests below to replay P01–P30, rule changes, cyclic dependencies, wait terms, limited offerings and account isolation. Concurrent enrolment and closed-group fixtures exercise the validator only. The live UI uses strict earlier passes and one course per elective slot.
 
 ## Degree audit · ACP-7 / FR-09
 
@@ -33,7 +43,7 @@ Open **Degree audit** after confirming an AITU Software Engineering transcript. 
 
 The local catalogue in [aitu_se.json](aitu_se.json) records course identifiers, titles, credits and alternative groups from the [AITU English programme page](https://astanait.edu.kz/Software-Engineering-bachelor), with [Russian](https://astanait.edu.kz/ru/Software-Engineering-bachelor) and [Kazakh](https://astanait.edu.kz/kz/Software-Engineering-bachelor) title variants. The [2019 development plan, page 1](https://astanait.edu.kz/wp-content/uploads/2020/05/en-software-engineering.pdf) supplies the 240-credit reference. Verify the working curriculum for the actual intake before relying on the result.
 
-The catalogue repeats BD rows 12 and 13 as 14 and 15. Counting each identical requirement once yields 52 slots, 188 core and 44 elective credits. The remaining 8 credits are unclassified. A full set of matched slots does not establish graduation eligibility.
+The catalogue repeats BD rows 12 and 13 as 14 and 15. Counting each identical requirement once yields 52 catalogue slots, 188 core and 44 elective credits. Row 14 of the supplied study plan adds an 8-credit final assessment under Core. The 53 slots now cover 240 credits. The alternative examination and diploma routes share one slot. Confirm route eligibility with the university. A full set of matched slots does not establish graduation eligibility.
 
 Imported subjects match normalized titles and exact credits. Manual entries use catalogue codes. Each choice group accepts a single listed option. A grade of at least 1.00 with no F or FX is treated as a pass. Repeated titles can fill separate published requirements with distinct terms and matching credit values. Review unmatched transfers, grade exceptions and language equivalencies with an advisor. Run the test suite below for the D01–D04 references and catalogue checks.
 
