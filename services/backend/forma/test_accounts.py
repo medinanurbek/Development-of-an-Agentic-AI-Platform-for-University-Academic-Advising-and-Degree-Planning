@@ -66,6 +66,31 @@ class Accounts(unittest.TestCase):
         self.assertEqual(len(self.a.get(path+"/revisions").json()),2)
         self.assertEqual(self.b.get("me").json(),other)
 
+    def test_transcript(self):
+        student,credentials = self.register(self.a)
+        other,_ = self.register(self.b)
+        path = "students/"+student["id"]+"/transcript/"
+        text = ("1\tArt / Искусство\t2\t80\tB\t3\tGood\nTrimester 1 GPA - 3\n"
+                "2\tArt / Искусство\t5\t95\tA\t4\tExcellent\nTrimester 2 GPA - 4")
+        def preview(client, data):
+            return client.post(path+"preview",headers={"X-Format":"tsv"},content=data.encode())
+        self.assertEqual(preview(self.b,text).status_code,403)
+        self.assertEqual(preview(self.a,"invalid").status_code,422)
+        info = preview(self.a,text).json()
+        self.assertEqual(self.a.get("me").json(),student)
+        body = dict(version=student["version"],rows=info["rows"])
+        self.assertEqual(self.b.post(path+"confirm",json=body).status_code,403)
+        body["rows"][1]["term"]=1
+        self.assertEqual(self.a.post(path+"confirm",json=body).status_code,422)
+        body["rows"][1]["term"]=2
+        saved=self.a.post(path+"confirm",json=body).json()
+        self.assertEqual(saved["summary"]["gpa"],3.71)
+        self.assertEqual(saved["summary"]["credits"],7)
+        self.assertEqual(self.a.post(path+"confirm",json=body).status_code,409)
+        self.a.post("logout")
+        self.assertEqual(self.a.post("login",json=credentials).json(),saved)
+        self.assertEqual(self.b.get("me").json(),other)
+
 
 if __name__ == "__main__":
     unittest.main()

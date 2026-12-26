@@ -16,6 +16,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from localdb import HOME, connect
 from ui import page, script
+from fastapi.concurrency import run_in_threadpool
+from transcript import LIMIT, ImportProblem, parse, totals
 
 app = FastAPI(title="Forma")
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
@@ -66,7 +68,12 @@ Code = Annotated[str, Field(pattern="^[A-Z0-9]{1,12}$")]
 Term = Annotated[int, Field(ge=1, le=12, strict=True)]
 Credits = Annotated[int, Field(ge=1, le=60, strict=True)]
 Grade = Annotated[float, Field(ge=0, le=4, strict=True)]
-Grades = Annotated[list[tuple[Code, Term, Credits, Grade | None]], Field(max_length=300)]
+Title = Annotated[str, Field(min_length=1,max_length=240,pattern=r"^[^\x00-\x1F]+$")]
+Percent = Annotated[float, Field(ge=0,le=100,strict=True)]
+Letter = Annotated[str, Field(pattern=r"^[A-Z]{1,3}[+-]?$")]
+Attempt = tuple[Code, Term, Credits, Grade | None]
+Imported = tuple[Code, Term, Credits, Grade | None, Title, Percent | None, Letter | None]
+Grades = Annotated[list[Attempt | Imported], Field(max_length=300)]
 Scenario = tuple[Annotated[str, Field(min_length=1, max_length=32)], Annotated[int, Field(ge=1, le=120)], Grade]
 Message = Annotated[str, Field(max_length=5000)]
 
@@ -148,7 +155,7 @@ def owner(db, request, uid=None):
 def profile(db, uid):
     login,name,version,state = db.execute(
         "SELECT login,display_name,version,workspace FROM students WHERE id=%s",(uid,)).fetchone()
-    return dict(id=uid,login=login,name=name,version=version,state=state)
+    return dict(id=uid,login=login,name=name,version=version,state=state,summary=totals(state["grades"]))
 
 
 @app.post("/api/register")
@@ -205,10 +212,65 @@ def update(uid: UUID, body: Update, request: Request):
         if state["rev"] == old["rev"]+1:
             if not grades or grades!=old["draft"] or state["draft"] is not None or len({r[0] for r in grades})!=len(grades):
                 raise HTTPException(422,"Confirm a saved draft with unique courses.")
-            db.execute("INSERT INTO record_revisions(owner,revision,grades) VALUES(%s,%s,%s)",
-                       (uid,state["rev"],Jsonb(grades)))
+            db.execute("INSERT INTO record_revisions(owner,revision,grades,summary) VALUES(%s,%s,%s,%s)",
+                       (uid,state["rev"],Jsonb(grades),Jsonb(totals(grades))))
         elif state["rev"]!=old["rev"] or grades!=old["grades"]:
             raise HTTPException(422,"Save a draft first.")
         db.execute("UPDATE students SET workspace=%s,version=version+1 WHERE id=%s",(Jsonb(state),uid))
-        return {"version":version+1}
+        return {"version":version+1,"summary":totals(grades)}
+
+
+@app.post("/api/students/{uid}/transcript/preview")
+async def preview(uid: UUID, request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+    size=request.headers.get("content-length","")
+    if not size.isdigit() or int(size)>LIMIT:
+        raise HTTPException(413,"Select a file up to 5 MB.")
+    ext=request.headers.get("X-Format","").lower()
+    data=await request.body()
+    try:
+        return await run_in_threadpool(parse,data,ext)
+    except ImportProblem as exc:
+        raise HTTPException(422,str(exc))
+    except Exception:
+        raise HTTPException(422,"Cannot read this file. Try an unlocked text PDF or paste the table.")
+
+
+class Subject(Input):
+    name: Title
+    term: Term
+    credits: Credits
+    percent: Percent
+    letter: Letter
+    points: Grade
+
+
+class Confirmation(Input):
+    version: int
+    rows: list[Subject] = Field(min_length=1,max_length=300)
+
+
+@app.post("/api/students/{uid}/transcript/confirm")
+def import_record(uid: UUID, body: Confirmation, request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        version,state=db.execute("SELECT version,workspace FROM students WHERE id=%s FOR UPDATE",(uid,)).fetchone()
+        if version!=body.version or state["draft"] is not None:
+            raise HTTPException(409,"Resolve any outstanding draft or reload the latest record first.")
+        grades=[]
+        seen=set()
+        for n,r in enumerate(body.rows,1):
+            key=(r.term,' '.join(r.name.casefold().split()))
+            if not key[1] or key in seen or round(r.points,2)!=r.points:
+                raise HTTPException(422,f"Check subject {n} for an empty name, duplicate or invalid points.")
+            seen.add(key)
+            grades.append([f"TR{n:03}",r.term,r.credits,r.points,r.name.strip(),r.percent,r.letter])
+        summary=totals(grades)
+        state.update(rev=state["rev"]+1,grades=grades)
+        state["base"]=[state["rev"],summary["points"],summary["credits"]]
+        db.execute("""INSERT INTO record_revisions(owner,revision,grades,summary,source)
+                      VALUES(%s,%s,%s,%s,'transcript')""",(uid,state["rev"],Jsonb(grades),Jsonb(summary)))
+        db.execute("UPDATE students SET workspace=%s,version=version+1 WHERE id=%s",(Jsonb(state),uid))
+        return profile(db,uid)
 

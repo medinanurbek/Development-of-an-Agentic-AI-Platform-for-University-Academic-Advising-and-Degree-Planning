@@ -19,3 +19,5 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires timestamptz NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner);
+ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS summary jsonb;
+ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'manual';
