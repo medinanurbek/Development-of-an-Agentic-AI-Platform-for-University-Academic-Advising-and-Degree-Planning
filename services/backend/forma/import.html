@@ -1,0 +1,42 @@
+<style>
+#modal:has(#review){width:min(1060px,96vw);max-height:94dvh;overflow:auto}
+#modal:has(#picker){width:min(590px,95vw)}
+#picker{display:grid;gap:14px}
+#dropzone{padding:28px 16px;background:#f5f5ff;border:1.5px dashed #aba9d6;border-radius:16px;align-items:center;text-align:center;cursor:pointer;color:#272638;gap:10px}
+#dropzone:hover,#dropzone.over{background:#ebeafd}
+#dropzone b{font-size:16px}
+#dropzone input{max-width:330px;padding:7px;font-size:12px}
+#picker textarea{width:100%;height:138px;resize:vertical;font:inherit;padding:12px;border:1px solid #dedde6;border-radius:12px;margin:12px 0}
+#picker summary{cursor:pointer;font-weight:550}
+#review .results,.termBar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+#review .results>div{flex:1;min-width:100px;padding:14px;border-radius:14px}
+#review .results b{display:block;font-size:24px;letter-spacing:-.8px;margin-top:5px}
+.termBar span{border:1px solid #e4e3ee;border-radius:12px;padding:9px 12px;font-size:13px;background:#fff}
+.termBar strong{margin-left:8px}
+#review .scrollRows{max-height:39dvh;overflow:auto;scrollbar-width:thin}
+#review .entry{display:grid;grid-template-columns:minmax(160px,1fr) 65px 70px 76px 74px 78px 30px;gap:8px;align-items:center;padding:6px 3px;border-bottom:1px solid #efeff4}
+#review .entry input{font:inherit;font-size:14px;padding:9px 7px;min-width:0;border-color:transparent;background:#f7f7fa}
+#review .entry input:focus{background:white;outline:2px solid #a6a3d8}
+#review .entry.problem{background:#fff1db}
+#review .entry.captions{position:sticky;top:0;background:white;font-size:12px;color:#62616c;padding:10px 6px;z-index:2}
+#review .entry label span{display:none}
+#review .ack{display:flex;flex-direction:row;align-items:center;gap:10px;flex:1;line-height:1.45}
+#review .ack input{width:18px;height:18px;accent-color:#25232b;flex-shrink:0}
+#review .foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+#review button:disabled{opacity:.46;cursor:default}
+#review .warn{color:#824d19;background:#fff4da;padding:10px;border-radius:10px;font-size:13px}
+#review .entry label{gap:2px}
+#review button{flex-shrink:0}
+#modal .danger:empty{display:none}
+#screen .row .grow{overflow-wrap:anywhere}
+@media(max-width:780px){
+#review .entry.captions{display:none}
+#review .entry{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px}
+#review .entry label:first-child{grid-column:1/-1}
+#review .entry label span{display:block;font-size:11px}
+#review .foot .ack{flex-basis:100%}
+#review .scrollRows{max-height:44dvh}
+#review .results>div{padding:8px;min-width:72px}
+#review .results b{font-size:18px}
+}
+</style>

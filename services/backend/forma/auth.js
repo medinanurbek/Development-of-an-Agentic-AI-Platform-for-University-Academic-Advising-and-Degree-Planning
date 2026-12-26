@@ -15,6 +15,8 @@ function save(){
   if(failed)return
   const saved=await api('students/'+user.id,'PUT',{version:user.version,state:JSON.parse(snapshot)})
   user.version=saved.version
+  user.summary=saved.summary
+  if(!failed && pending===1 && page==='record' && !s.draft && !$('modal').open)render()
   if(!--pending)$('sync').textContent=''
  }).catch(e=>{
   failed=true

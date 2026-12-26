@@ -25,4 +25,18 @@ Tests create and remove disposable users. FastAPI uses Argon2id password hashes 
 & "$env:LOCALAPPDATA\FormaPA2\package\native\bin\pg_ctl.exe" -D "$env:LOCALAPPDATA\FormaPA2\data" -m fast stop
 ```
 
-This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. The GPA arithmetic runs in the browser. The server checks ownership, draft confirmation and version conflicts. Planner and audit rules are examples. The advisor uses local rules. No LMS or external AI service is connected.
+This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. Planner and audit rules are examples. The advisor uses local rules. No LMS or external AI service is connected.
+
+## AITU transcript
+
+Open **Academic record → Import transcript**. Select a text PDF, XLSX, UTF-8 CSV/TSV/TXT or paste a table. Use a de-identified copy. The local reader expects numbered rows in this order.
+
+| No. | Subject name | Credits | Percent | Alphabetic | In points | Traditional |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Example subject | 5 | 90 | A- | 3.67 | Excellent |
+
+End each block with `Trimester 1 GPA - 3.67` using the corresponding term and GPA. The optional final line is `Average performance GPA - 3.67`. The reader takes the first language of a multilingual name and assigns internal row IDs. Scans, password-protected documents and arbitrary layouts are unsupported. Limits are 5 MB, 20 PDF pages and 300 subjects. Review all rows, repeated courses, term boundaries and reported totals. Each confirmed graded entry counts, including zero. No retake policy is inferred.
+
+Preview runs locally without database writes. Confirmation replaces the active record, updates the scenario baseline and saves the new revision with a PostgreSQL transaction. The previous revision stays in the database. The original file is never saved by Forma. The API recomputes sums using decimal arithmetic, dividing total credit-weighted points by graded credits before rounding to two places. The browser previews the same calculation.
+
+To run all format and API tests while Forma is running, use `& "$env:LOCALAPPDATA\FormaPA2\venv\Scripts\python.exe" -m unittest -v` in PowerShell here.
