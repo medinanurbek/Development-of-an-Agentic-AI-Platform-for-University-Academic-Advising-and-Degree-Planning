@@ -1,0 +1,678 @@
+{
+  "programme": "Software Engineering",
+  "code": "6B06102",
+  "version": "SE-public-2026-12-27",
+  "target": 240,
+  "catalogue": "https://astanait.edu.kz/Software-Engineering-bachelor",
+  "reference": "https://astanait.edu.kz/wp-content/uploads/2020/05/en-software-engineering.pdf",
+  "requirements": [
+    {
+      "id": "GED-1",
+      "code": "Fiz 1112",
+      "credits": 2,
+      "choices": [
+        "Physical Education"
+      ],
+      "aliases": [
+        "Физическая культура",
+        "Дене шынықтыру"
+      ]
+    },
+    {
+      "id": "GED-2",
+      "code": "IT1115 IKT 1105",
+      "credits": 5,
+      "choices": [
+        "Information and Communication Technologies"
+      ],
+      "aliases": [
+        "Информационно-коммуникационные технологии",
+        "Ақпараттық-коммуникациялық технологиялар"
+      ]
+    },
+    {
+      "id": "GED-3",
+      "code": "HSS 1115 IYa 1103",
+      "credits": 5,
+      "choices": [
+        "Foreign Language 1"
+      ],
+      "aliases": [
+        "Иностранный язык 1",
+        "Шет тілі 1"
+      ]
+    },
+    {
+      "id": "GED-4",
+      "code": "Fiz 1113",
+      "credits": 2,
+      "choices": [
+        "Physical Education"
+      ],
+      "aliases": [
+        "Физическая культура",
+        "Дене шынықтыру"
+      ]
+    },
+    {
+      "id": "GED-5",
+      "code": "HSS 1132 MSP 2315",
+      "credits": 2,
+      "choices": [
+        "Political Science"
+      ],
+      "aliases": [
+        "Политология",
+        "Саясаттану"
+      ]
+    },
+    {
+      "id": "GED-6",
+      "code": "HSS 1215 FL 2023",
+      "credits": 5,
+      "choices": [
+        "Foreign Language 2"
+      ],
+      "aliases": [
+        "Иностранный язык 2",
+        "Шет тілі 2"
+      ]
+    },
+    {
+      "id": "GED-7",
+      "code": "Fiz 1114",
+      "credits": 2,
+      "choices": [
+        "Physical Education"
+      ],
+      "aliases": [
+        "Физическая культура",
+        "Дене шынықтыру"
+      ]
+    },
+    {
+      "id": "GED-8",
+      "code": "HSS 1162 Cult 1111",
+      "credits": 2,
+      "choices": [
+        "Cultural Studies"
+      ],
+      "aliases": [
+        "Культурология",
+        "Мәдениеттану"
+      ]
+    },
+    {
+      "id": "GED-9",
+      "code": "HSS 1122 HSS 1132 (Soz 2109)",
+      "credits": 2,
+      "choices": [
+        "Sociology"
+      ],
+      "aliases": [
+        "Социология",
+        "Әлеуметтану"
+      ]
+    },
+    {
+      "id": "GED-10",
+      "code": "HSS 1182 (MSP 2313)",
+      "credits": 2,
+      "choices": [
+        "Psychology"
+      ],
+      "aliases": [
+        "Психология"
+      ]
+    },
+    {
+      "id": "GED-11",
+      "code": "HSS1145 (SIK 2022)",
+      "credits": 5,
+      "choices": [
+        "History of Kazakhstan (State Exam)"
+      ],
+      "aliases": [
+        "История Казахстана (Государственный экзамен)",
+        "Қазақстан тарихы (Мемлекеттік емтихан)"
+      ]
+    },
+    {
+      "id": "GED-12",
+      "code": "Fiz 2116",
+      "credits": 2,
+      "choices": [
+        "Physical Education"
+      ],
+      "aliases": [
+        "Физическая культура",
+        "Дене шынықтыру"
+      ]
+    },
+    {
+      "id": "GED-13",
+      "code": "K(R) Ya2105",
+      "credits": 5,
+      "choices": [
+        "Kazakh (Russian) Language 1"
+      ],
+      "aliases": [
+        "Казахский (русский) язык 1",
+        "Қазақ (орыс) тілі 1",
+        "Kazakh Language 1",
+        "Russian Language 1",
+        "Казахский язык 1",
+        "Русский язык 1",
+        "Қазақ тілі 1",
+        "Орыс тілі 1"
+      ]
+    },
+    {
+      "id": "GED-14",
+      "code": "K(R) Ya2106",
+      "credits": 5,
+      "choices": [
+        "Kazakh (Russian) Language 2"
+      ],
+      "aliases": [
+        "Казахский (русский) язык 2",
+        "Қазақ (орыс) тілі 2",
+        "Kazakh Language 2",
+        "Russian Language 2",
+        "Казахский язык 2",
+        "Русский язык 2",
+        "Қазақ тілі 2",
+        "Орыс тілі 2"
+      ]
+    },
+    {
+      "id": "GED-15",
+      "code": "Fil 2102",
+      "credits": 5,
+      "choices": [
+        "Philosophy"
+      ],
+      "aliases": [
+        "Философия"
+      ]
+    },
+    {
+      "id": "GED-16",
+      "code": "FL25 / TP 3113 / Pred 2116",
+      "credits": 5,
+      "choices": [
+        "Financial Literacy",
+        "Technological Entrepreneurship",
+        "Entrepreneurship"
+      ],
+      "aliases": [
+        "Финансовая грамотность",
+        "Технологическое предпринимательство",
+        "Предпринимательство",
+        "Қаржылық сауаттылық",
+        "Технологиялық кәсіпкерлік",
+        "Кәсіпкерлік"
+      ]
+    },
+    {
+      "id": "BD-1",
+      "code": "CODE404",
+      "credits": 5,
+      "choices": [
+        "Introduction to Programming 1"
+      ],
+      "aliases": [
+        "Введение в программирование 1",
+        "Бағдарламалауға кіріспе 1"
+      ]
+    },
+    {
+      "id": "BD-2",
+      "code": "MATH 1115 MA1 1202",
+      "credits": 5,
+      "choices": [
+        "Calculus 1"
+      ],
+      "aliases": [
+        "Математический анализ 1",
+        "Математикалық талдау 1"
+      ]
+    },
+    {
+      "id": "BD-3",
+      "code": "MATH 2125 LA 1201",
+      "credits": 5,
+      "choices": [
+        "Linear Algebra"
+      ],
+      "aliases": [
+        "Линейная алгебра",
+        "Сызықтық алгебра"
+      ]
+    },
+    {
+      "id": "BD-4",
+      "code": "CS 2155 OOP",
+      "credits": 5,
+      "choices": [
+        "Object-Oriented Programming"
+      ],
+      "aliases": [
+        "Объектно-ориентированное программирование",
+        "Объектілі программалау"
+      ]
+    },
+    {
+      "id": "BD-5",
+      "code": "MATH 1215 MA2 1203",
+      "credits": 5,
+      "choices": [
+        "Calculus 2"
+      ],
+      "aliases": [
+        "Математический анализ 2",
+        "Математикалық талдау 2"
+      ]
+    },
+    {
+      "id": "BD-6",
+      "code": "MATH 2145 DM 2207",
+      "credits": 5,
+      "choices": [
+        "Discrete Mathematics"
+      ],
+      "aliases": [
+        "Дискретная математика",
+        "Дискретті математика"
+      ]
+    },
+    {
+      "id": "BD-7",
+      "code": "SUBD 2217",
+      "credits": 5,
+      "choices": [
+        "Database Management Systems"
+      ],
+      "aliases": [
+        "Системы управления базами данных",
+        "Мәліметтер базасын басқару жүйелері"
+      ]
+    },
+    {
+      "id": "BD-8",
+      "code": "UP SIS 1211",
+      "credits": 2,
+      "choices": [
+        "Educational Practice"
+      ],
+      "aliases": [
+        "Учебная практика",
+        "Оқу практикасы"
+      ]
+    },
+    {
+      "id": "BD-9",
+      "code": "CS 2055 ASiD 1205",
+      "credits": 5,
+      "choices": [
+        "Algorithms and Data Structures"
+      ],
+      "aliases": [
+        "Алгоритмы и структура данных",
+        "Алгоритмдер және мәліметтер құрылымы"
+      ]
+    },
+    {
+      "id": "BD-10",
+      "code": "IP2",
+      "credits": 5,
+      "choices": [
+        "Introduction to Programming 2"
+      ],
+      "aliases": [
+        "Введение в программирование 2",
+        "Бағдарламалауға кіріспе 2"
+      ]
+    },
+    {
+      "id": "BD-11",
+      "code": "WT (Ph) 1207",
+      "credits": 5,
+      "choices": [
+        "WEB Technologies 1 (Front End)"
+      ],
+      "aliases": [
+        "WEB технологии 1 (Фронтенд)",
+        "WEB технологиялары 1 (Фронтенд)"
+      ]
+    },
+    {
+      "id": "BD-12",
+      "code": "VM 2205",
+      "credits": 5,
+      "choices": [
+        "Computational Mathematics"
+      ],
+      "aliases": [
+        "Вычислительная математика",
+        "Есептік математикасы"
+      ]
+    },
+    {
+      "id": "BD-13",
+      "code": "WT (B) 1208",
+      "credits": 5,
+      "choices": [
+        "WEB Technologies 2 (Back End)"
+      ],
+      "aliases": [
+        "WEB технологии 2 (Бакенд)",
+        "WEB технологиялары 1 (Фронтенд)"
+      ]
+    },
+    {
+      "id": "BD-16",
+      "code": "ViS 2212",
+      "credits": 5,
+      "choices": [
+        "Probability and Statistics"
+      ],
+      "aliases": [
+        "Вероятность и статистика",
+        "Ықтималдық және статистика"
+      ]
+    },
+    {
+      "id": "BD-17",
+      "code": "AK 3221",
+      "credits": 5,
+      "choices": [
+        "Academic Writing"
+      ],
+      "aliases": [
+        "Академическое письмо",
+        "Академиялық жазу"
+      ]
+    },
+    {
+      "id": "BD-18",
+      "code": "CS 3145 KSC 3216",
+      "credits": 5,
+      "choices": [
+        "Computer Networks"
+      ],
+      "aliases": [
+        "Компьютерные сети",
+        "Компьютерлік желілер"
+      ]
+    },
+    {
+      "id": "BD-19",
+      "code": "OIB 3222",
+      "credits": 5,
+      "choices": [
+        "Information Security Fundamentals"
+      ],
+      "aliases": [
+        "Основы информационной безопасности",
+        "Ақпараттық қауіпсіздік негіздері"
+      ]
+    },
+    {
+      "id": "BD-20",
+      "code": "KP 2216",
+      "credits": 5,
+      "choices": [
+        "Capstone Project"
+      ],
+      "aliases": [
+        "Capstone Project"
+      ]
+    },
+    {
+      "id": "BD-21",
+      "code": "APO 3215",
+      "credits": 5,
+      "choices": [
+        "Software Architecture"
+      ],
+      "aliases": [
+        "Архитектура программного обеспечения",
+        "Бағдарламалық жасақтама архитектурасы"
+      ]
+    },
+    {
+      "id": "BD-22",
+      "code": "AMvKN 2210 / RiAA 2310",
+      "credits": 5,
+      "choices": [
+        "Analytic methods in Computer Science",
+        "Design and Analysis of Algorithms"
+      ],
+      "aliases": [
+        "Аналитические методы в информатике",
+        "Дизайн и анализ алгоритмов",
+        "Информатикадағы аналитикалық әдістер",
+        "Алгоритмдерді жобалау және талдау"
+      ]
+    },
+    {
+      "id": "BD-23",
+      "code": "NMR 2215 / NONE",
+      "credits": 5,
+      "choices": [
+        "Native Mobile Development",
+        "Advanced programming 1"
+      ],
+      "aliases": [
+        "Нативная мобильная разработка",
+        "Продвинутое программирование 1",
+        "Жергілікті мобильді даму",
+        "Кеңейтілген бағдарламалау 1"
+      ]
+    },
+    {
+      "id": "BD-24",
+      "code": "ISRE / IGD",
+      "credits": 4,
+      "choices": [
+        "Introduction to SRE",
+        "Introduction to Game Development"
+      ],
+      "aliases": [
+        "Введение в проектирование надежности ПО",
+        "Введение в разработку игр",
+        "Бағдарламалық қамтамасыз ету сенімділігі инженериясына кіріспе",
+        "Ойынды әзірлеуге кіріспе"
+      ]
+    },
+    {
+      "id": "BD-25",
+      "code": "PP 2210 / KMR 2218",
+      "credits": 5,
+      "choices": [
+        "Advanced Programming 2",
+        "Cross- platform mobile development"
+      ],
+      "aliases": [
+        "Продвинутое программирование 2",
+        "Кроссплатформенная мобильная разработка",
+        "Кеңейтілген бағдарламалау 2",
+        "Кросс-платформалық мобильді әзірлеу"
+      ]
+    },
+    {
+      "id": "MD-1",
+      "code": "OS 2207",
+      "credits": 5,
+      "choices": [
+        "Operating Systems"
+      ],
+      "aliases": [
+        "Операционные системы",
+        "Операциялық жүйелер"
+      ]
+    },
+    {
+      "id": "MD-2",
+      "code": "COA",
+      "credits": 5,
+      "choices": [
+        "Computer Organisation and Architecture"
+      ],
+      "aliases": [
+        "Компьютерная структура и архитектура",
+        "Компьютерлік құрылым және архитектура"
+      ]
+    },
+    {
+      "id": "MD-3",
+      "code": "PP 2305",
+      "credits": 4,
+      "choices": [
+        "Industrial Practice"
+      ],
+      "aliases": [
+        "Производственная практика",
+        "Өндірістік практика"
+      ]
+    },
+    {
+      "id": "MD-4",
+      "code": "OV 3222",
+      "credits": 5,
+      "choices": [
+        "Cloud Computing"
+      ],
+      "aliases": [
+        "Облачные вычисления",
+        "Бұлттық есептеу"
+      ]
+    },
+    {
+      "id": "MD-5",
+      "code": "MiII 3222",
+      "credits": 5,
+      "choices": [
+        "Research Methods and Tools"
+      ],
+      "aliases": [
+        "Методы и инструменты исследования",
+        "Зерттеу әдістері мен құралдары"
+      ]
+    },
+    {
+      "id": "MD-6",
+      "code": "UP 2301",
+      "credits": 4,
+      "choices": [
+        "Project Management"
+      ],
+      "aliases": [
+        "Управление проектами",
+        "Жобаларды басқару"
+      ]
+    },
+    {
+      "id": "MD-7",
+      "code": "TiOKPO 3307",
+      "credits": 5,
+      "choices": [
+        "Software Quality Assurance and Testing"
+      ],
+      "aliases": [
+        "Тестирование и обеспечение качества программного обеспечения",
+        "Бағдарламалық жасақтаманы тестілеу және сапаны қамтамасыз ету"
+      ]
+    },
+    {
+      "id": "MD-8",
+      "code": "PP 3307",
+      "credits": 4,
+      "choices": [
+        "Undergraduate Practice"
+      ],
+      "aliases": [
+        "Преддипломная практика",
+        "Диплом алдындағы практика"
+      ]
+    },
+    {
+      "id": "MD-9",
+      "code": "PP 3306",
+      "credits": 8,
+      "choices": [
+        "Industrial Practice"
+      ],
+      "aliases": [
+        "Производственная практика",
+        "Өндірістік практика"
+      ]
+    },
+    {
+      "id": "MD-10",
+      "code": "IF / ShP 2216",
+      "credits": 5,
+      "choices": [
+        "Introduction to Finance",
+        "Software Design Patterns"
+      ],
+      "aliases": [
+        "Введение в финансы",
+        "Шаблон проектирования программного обеспечения",
+        "Қаржыға кіріспе",
+        "Бағдарламалық жасақтама үлгісі"
+      ]
+    },
+    {
+      "id": "MD-11",
+      "code": "RBDNoSQL 2217 / SKH 2216 / BChT1",
+      "credits": 5,
+      "choices": [
+        "Advanced Databases (NoSQL)",
+        "Storage Systems",
+        "Blockchain Technologies 1"
+      ],
+      "aliases": [
+        "Расширенные базы данных (NoSQL)",
+        "Системы хранения",
+        "Блокчейн Технологии 1",
+        "Қосымша мәліметтер базасы (NoSQL)",
+        "Сақтау жүйелері",
+        "Блокчейн Технологиялары 1"
+      ]
+    },
+    {
+      "id": "MD-12",
+      "code": "BChT 2 / AOS",
+      "credits": 5,
+      "choices": [
+        "Blockchain Technologies 2",
+        "Advanced Operating Systems"
+      ],
+      "aliases": [
+        "Блокчейн Технологии 2",
+        "Advanced Operating Systems",
+        "Блокчейн Технологиялары 2"
+      ]
+    },
+    {
+      "id": "MD-13",
+      "code": "AMO 3208 / KZ 3305 / OKG 2214",
+      "credits": 5,
+      "choices": [
+        "Machine Learning Algorithms",
+        "Computer Vision",
+        "Computer Graphics Fundamentals"
+      ],
+      "aliases": [
+        "Алгоритмы машинного обучения",
+        "Компьютерное зрение",
+        "Основы компьютерной графики",
+        "Машиналарды оқыту алгоритмдері",
+        "Компьютерлік көру",
+        "Компьютерлік графика негіздері"
+      ]
+    }
+  ]
+}

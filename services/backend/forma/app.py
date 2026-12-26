@@ -16,6 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from localdb import HOME, connect
 from ui import page, script
+from degree import audit
 from fastapi.concurrency import run_in_threadpool
 from transcript import LIMIT, ImportProblem, parse, totals
 
@@ -155,7 +156,8 @@ def owner(db, request, uid=None):
 def profile(db, uid):
     login,name,version,state = db.execute(
         "SELECT login,display_name,version,workspace FROM students WHERE id=%s",(uid,)).fetchone()
-    return dict(id=uid,login=login,name=name,version=version,state=state,summary=totals(state["grades"]))
+    return dict(id=uid,login=login,name=name,version=version,state=state,summary=totals(state["grades"]),
+                audit=audit(state["grades"],state["rev"]))
 
 
 @app.post("/api/register")
@@ -217,7 +219,7 @@ def update(uid: UUID, body: Update, request: Request):
         elif state["rev"]!=old["rev"] or grades!=old["grades"]:
             raise HTTPException(422,"Save a draft first.")
         db.execute("UPDATE students SET workspace=%s,version=version+1 WHERE id=%s",(Jsonb(state),uid))
-        return {"version":version+1,"summary":totals(grades)}
+        return {"version":version+1,"summary":totals(grades),"audit":audit(grades,state["rev"])}
 
 
 @app.post("/api/students/{uid}/transcript/preview")
