@@ -17,7 +17,7 @@ def audit(grades, revision, plan=PLAN):
     for r in plan["requirements"]:
         idx = len(slots)
         slots.append(dict(id=r["id"], code=r["code"], credits=r["credits"],
-                          choices=r["choices"], elective=len(r["choices"]) > 1,
+                          choices=r["choices"], elective=len(r["choices"]) > 1 and r.get("component")!="final",
                           status="Missing", match=None))
         for title in r["choices"] + r.get("aliases", []):
             names.setdefault(normalize(title), set()).add(idx)

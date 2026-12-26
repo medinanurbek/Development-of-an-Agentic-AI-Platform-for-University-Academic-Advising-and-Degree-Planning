@@ -1,7 +1,7 @@
 {
   "programme": "Software Engineering",
   "code": "6B06102",
-  "version": "SE-public-2026-12-27",
+  "version": "SE-240-v2",
   "target": 240,
   "catalogue": "https://astanait.edu.kz/Software-Engineering-bachelor",
   "reference": "https://astanait.edu.kz/wp-content/uploads/2020/05/en-software-engineering.pdf",
@@ -673,6 +673,15 @@
         "Компьютерлік көру",
         "Компьютерлік графика негіздері"
       ]
+    },
+    {
+      "id": "FA-1",
+      "code": "Final attestation",
+      "component": "final",
+      "credits": 8,
+      "choices": ["Diploma project and defence", "Comprehensive examination"],
+      "aliases": ["Final attestation", "Final certification", "Итоговая аттестация", "Написание и защита дипломной работы (проекта)", "Сдача комплексного экзамена", "Diploma project and defense", "Comprehensive exam"],
+      "source": "Student-provided Software Engineering table, final attestation row 14"
     }
   ]
 }

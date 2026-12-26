@@ -35,7 +35,9 @@ class DegreeTests(unittest.TestCase):
         for i,item in enumerate(PLAN["requirements"]):
             rows.append([str(i),i%12+1,item["credits"],3,item["choices"][0],82,"B"])
         result=audit(rows,3)
-        self.assertEqual((result["earned"],result["unlisted"],result["left"]),(232,8,0))
+        self.assertEqual((result["earned"],result["unlisted"],result["left"]),(240,0,0))
+        self.assertEqual(result["groups"]["Electives"]["total"],44)
+        self.assertEqual(audit(rows[:-1],1)["left"],8)
 
     def test_repeated_subjects(self):
         rows=[["TR"+str(i),i,2,2,"Physical Education",65,"C"] for i in range(1,5)]
