@@ -32,6 +32,7 @@ class Accounts(unittest.TestCase):
         return result.json(),credentials
 
     def test_session(self):
+        self.assertIn("uploadButton()",self.a.get("http://127.0.0.1:18785/").raise_for_status().text)
         self.assertEqual(self.a.get("me").status_code,401)
         user,credentials = self.register(self.a)
         self.assertEqual(self.b.post("register",json=credentials).status_code,409)

@@ -20,7 +20,7 @@ def page():
     html = html.replace('Medina Nurbek','${esc(user.name)}').replace("'Welcome, Medina'", "'Welcome, '+esc(user.name)")
     html = html.replace('Reset demo','Sign out').replace('resetDemo()', 'signOut()').replace("${i('reset')}<span class=\"name\">Sign out", "${i('exit')}<span class=\"name\">Sign out")
     start = html.index('${canSave?')
-    html = html[:start]+'Changes are stored in your local PostgreSQL account. '+html[html.index('Please use fictional',start):]
+    html = html[:start]+'Changes are stored in your local PostgreSQL account. '+html[html.index('Remove personal identifiers',start):]
     html = html.replace("toast('Draft saved · Confirm to update GPA')","afterSave('Draft saved · Confirm to update GPA')").replace("toast('Revision '+s.rev+' confirmed')","afterSave('Revision '+s.rev+' confirmed')")
     html = html.replace('<body>', '<body>'+ (folder/'login.html').read_text('utf8') + (folder/'import.html').read_text('utf8'))
     html = html.replace("Use sample course attempts only. Confirm changes to update your GPA.",
