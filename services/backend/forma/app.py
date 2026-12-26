@@ -18,6 +18,7 @@ from localdb import HOME, connect
 from ui import page, script
 from degree import audit
 from planner import RequestPlan, build
+from advisor import advise, redact
 from fastapi.concurrency import run_in_threadpool
 from transcript import LIMIT, ImportProblem, parse, totals
 
@@ -155,15 +156,62 @@ def owner(db, request, uid=None):
 
 
 def latest_plan(db,uid):
-    row=db.execute("SELECT plan FROM degree_plans WHERE owner=%s ORDER BY version DESC LIMIT 1",(uid,)).fetchone()
-    return row[0] if row else None
+    row=db.execute("SELECT plan,version FROM degree_plans WHERE owner=%s ORDER BY version DESC LIMIT 1",(uid,)).fetchone()
+    return dict(row[0],savedVersion=row[1]) if row else None
+
+
+def conversation(db,uid):
+    rows=db.execute("""SELECT id,question,result FROM advisor_turns
+                       WHERE owner=%s ORDER BY id DESC LIMIT 30""",(uid,)).fetchall()
+    return [dict(id=n,question=q,**r) for n,q,r in reversed(rows)]
 
 
 def profile(db, uid):
     login,name,version,state = db.execute(
         "SELECT login,display_name,version,workspace FROM students WHERE id=%s",(uid,)).fetchone()
     return dict(id=uid,login=login,name=name,version=version,state=state,summary=totals(state["grades"]),
-                audit=audit(state["grades"],state["rev"]),planner=latest_plan(db,uid))
+                audit=audit(state["grades"],state["rev"]),planner=latest_plan(db,uid),
+                conversation=conversation(db,uid))
+
+
+class Question(Input):
+    version: int
+    question: str = Field(min_length=1,max_length=480)
+
+
+@app.post("/api/students/{uid}/advisor")
+def ask_advisor(uid: UUID,body: Question,request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        version,login,name,state=db.execute(
+            "SELECT version,login,display_name,workspace FROM students WHERE id=%s FOR SHARE",(uid,)).fetchone()
+        if version!=body.version:
+            raise HTTPException(409,"Reload the latest record before asking.")
+        question=redact(body.question,[login,name,uid,request.cookies.get(cookie)])
+        if not question or '\x00' in question:
+            raise HTTPException(422,"Enter an academic question.")
+        plan=latest_plan(db,uid)
+        last=db.execute("SELECT max(id) FROM advisor_turns WHERE owner=%s",(uid,)).fetchone()[0]
+        plan_version=db.execute("SELECT max(version) FROM degree_plans WHERE owner=%s",(uid,)).fetchone()[0]
+        previous=db.execute("SELECT result FROM advisor_turns WHERE owner=%s AND id=%s",(uid,last)).fetchone()
+    result=advise(question,state,plan,previous=previous[0] if previous else None)
+    result.update(planVersion=plan_version,catalogue=audit([],0)["version"])
+    with connect() as db:
+        owner(db,request,uid)
+        current=db.execute("SELECT version FROM students WHERE id=%s FOR UPDATE",(uid,)).fetchone()[0]
+        if current!=version or last!=db.execute("SELECT max(id) FROM advisor_turns WHERE owner=%s",(uid,)).fetchone()[0]:
+            raise HTTPException(409,"Your data changed. Reload and ask again.")
+        db.execute("INSERT INTO advisor_turns(owner,record_version,question,result) VALUES(%s,%s,%s,%s)",
+                   (uid,version,question,Jsonb(result)))
+        return conversation(db,uid)
+
+
+@app.delete("/api/students/{uid}/advisor")
+def clear_conversation(uid: UUID,request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        db.execute("DELETE FROM advisor_turns WHERE owner=%s",(uid,))
+    return []
 
 
 @app.post("/api/students/{uid}/plan")
@@ -182,7 +230,7 @@ def plan_record(uid: UUID, body: RequestPlan, request: Request):
         db.execute("INSERT INTO degree_plans(owner,version,plan) VALUES(%s,%s,%s)",
                    (uid,version+1,Jsonb(result)))
         db.execute("UPDATE students SET version=version+1 WHERE id=%s",(uid,))
-        return dict(version=version+1,planner=result)
+        return dict(version=version+1,planner=dict(result,savedVersion=version+1))
 
 
 @app.post("/api/register")

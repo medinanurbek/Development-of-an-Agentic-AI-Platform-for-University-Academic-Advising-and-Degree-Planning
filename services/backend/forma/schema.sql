@@ -19,6 +19,15 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires timestamptz NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner);
+CREATE TABLE IF NOT EXISTS advisor_turns (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    owner uuid NOT NULL REFERENCES students ON DELETE CASCADE,
+    record_version bigint NOT NULL,
+    question text NOT NULL,
+    result jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS advisor_owner ON advisor_turns(owner,id DESC);
 ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS summary jsonb;
 ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'manual';
 CREATE TABLE IF NOT EXISTS degree_plans (

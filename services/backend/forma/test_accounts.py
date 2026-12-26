@@ -82,6 +82,22 @@ class Accounts(unittest.TestCase):
         self.a.post("logout")
         self.assertEqual(self.a.post("login",json=credentials).json()["planner"],result["planner"])
 
+    def test_advisor_access(self):
+        student,_=self.register(self.a)
+        other,_=self.register(self.b)
+        path="students/"+student["id"]+"/advisor"
+        body=dict(version=1,question="Check my GPA and plan")
+        self.assertEqual(self.b.post(path,json=body).status_code,403)
+        self.assertEqual(self.a.post(path,json={**body,"version":2}).status_code,409)
+        self.a.timeout=35
+        reply=self.a.post(path,json=body).raise_for_status().json()[0]
+        self.assertEqual(len(reply["trace"]),2)
+        self.assertEqual(self.b.delete(path).status_code,403)
+        self.assertEqual(self.b.get("me").json(),other)
+        self.assertEqual(self.a.get("me").json()["conversation"],[reply])
+        self.assertEqual(self.a.delete(path).json(),[])
+        self.assertEqual(self.a.get("me").json(),student)
+
     def test_transcript(self):
         student,credentials = self.register(self.a)
         other,_ = self.register(self.b)
