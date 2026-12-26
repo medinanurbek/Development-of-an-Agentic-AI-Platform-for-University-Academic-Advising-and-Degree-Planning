@@ -6,6 +6,7 @@ script = (folder/'auth.js').read_text('utf8') + '\n' + (folder/'import.js').read
 prototype = folder.parents[2]/'apps/pa2-ux/index.html'
 script += '\n' + (folder/'audit.js').read_text('utf8')
 script += '\n' + (folder/'plan.js').read_text('utf8') + '\n' + (folder/'placement.js').read_text('utf8')
+script += '\n' + (folder/'advisor.js').read_text('utf8')
 
 
 def planner_view(html):
@@ -77,5 +78,10 @@ def page():
  if(r && old?.[4])r.push(old[4],old[3]===r[3]?old[5]:null,old[3]===r[3]?old[6]:null)
  if(j<0)''')
     before, end = planner_view(degree_view(html)).rsplit('\nrender()\n</script>',1)
+    before=before[:before.index('function chat(){')]
+    before=before.replace('</head>','<style>'+(folder/'advisor.css').read_text('utf8')+'</style></head>')
+    before=before.replace("chat:'Academic advisor'","chat:'AI Advisor'")
+    before=before.replace("'home','calc','compare','audit'", "'home','calc','compare','audit','chat'")
+    before=before.replace('Advisor responses use local rules.', 'AI Advisor uses a local model and verified calculations. Check unverified assumptions with your advisor.')
     return before+'\n</script><script src="/auth.js"></script>'+end
 

@@ -1,0 +1,19 @@
+.adWrap{max-width:1020px;margin:0 auto}
+.adStats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.adStats button{background:var(--tone);border-radius:16px;display:grid;gap:6px;text-align:left;padding:16px 20px}
+.adStats strong{font-size:24px;letter-spacing:-.75px}
+.adStats small{color:#484758}
+.adChat{display:grid;gap:14px;min-width:0}
+.adChat #messages{position:relative;display:flex;flex-direction:column;height:clamp(300px,48dvh,640px);overflow:auto;scrollbar-width:thin;padding:6px 12px 12px 0}
+.adChat #messages>*{flex-shrink:0}
+.adWelcome{margin:auto;text-align:center;max-width:460px;display:grid;justify-items:center;gap:12px}
+.adWelcome p,.adBody{line-height:1.55}
+.adReply{width:min(100%,750px);padding:16px 18px;background:#f7f7fc;border-radius:18px 18px 18px 3px;display:grid;gap:12px}
+.adReply .between,.adChat .chips{flex-wrap:wrap}
+.adBody{white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+.adAction{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid #e3e2ed;border-radius:12px;text-align:left;padding:12px;gap:12px;line-height:1.5}
+.adAction:hover,.adAction:focus-visible{border-color:#958adc}
+.adAction small,.adDetails small{display:block;margin-top:5px}
+.adReply summary,.adWait{color:#5d5976;font-size:13px;cursor:pointer}
+.adChat form input{min-width:0}
+@media(max-width:600px){.adStats{gap:5px}.adStats button{padding:10px}.adStats strong{font-size:17px}.adReply{padding:11px}.adChat #messages{padding-right:3px;height:41dvh}.adChat .chip{font-size:12px;padding:6px 9px}.adChat{padding:10px}.adBody{font-size:14px}}

@@ -25,7 +25,25 @@ Tests create and remove disposable users. FastAPI uses Argon2id password hashes 
 & "$env:LOCALAPPDATA\FormaPA2\package\native\bin\pg_ctl.exe" -D "$env:LOCALAPPDATA\FormaPA2\data" -m fast stop
 ```
 
-This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. The advisor uses local rules. No LMS or external AI service is connected.
+This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. No LMS or external inference service is connected.
+
+## AI Advisor · ACP-10
+
+The current computer already has the local model. On a fresh Windows machine, start Forma once to set up the virtual environment, then run this command in this directory.
+
+```powershell
+& "$env:LOCALAPPDATA\FormaPA2\venv\Scripts\python.exe" install_advisor.py
+```
+
+The installer retrieves a [Qwen2.5 1.5B Instruct Q4_K_M model](https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp Windows CPU runtime](https://github.com/ggml-org/llama.cpp/releases/tag/b13723) under the current user's local profile. Both downloads have pinned digests. Allow about 2.1 GB of temporary space. The model starts on demand. The inference process listens on a random loopback port with a per-process key. No API subscription is required.
+
+Open **AI Advisor → Personal review** after importing a transcript and saving a planner scenario. Open **View details** to inspect the route, rule version, record revision and actual tool outcomes. Try a combined GPA and plan question, then ask whether GPA 3.50 is reachable over 45 credits. A follow-up such as “What if 3.30?” reuses that credit count for the same revision. Follow-up context is limited to the previous target calculation.
+
+Qwen selects an intent and ranks available actions when multiple choices remain. Explicit requests and urgent conflicts take precedence. The server constructs bilingual answers from read-only tools, using the confirmed record, degree catalogue and the most recent matching planner snapshot. Unknown policies require a university check. A model outage falls back to direct checks for recognized questions. A tool failure suppresses its result. The planner still uses unverified assumptions.
+
+Only the filtered question and limited summary fields go to the local model. Filtering cannot identify every possible personal detail. Do not type credentials. The database retains questions, answers and trace metadata until the account clears history. The UI shows the latest 30 exchanges. No raw transcript file or login cookie is sent to the model. The 45-credit calculation assumes all 45 are graded, with no replacement of previous attempts.
+
+Run the integration suite with the app running as described below. The tests include cross-account access, stale versions, missing input, tool errors, private markers, offline fallback and a combined request. They do not certify arbitrary queries or institutional rules.
 
 ## Degree planner · ACP-7 / FR-10
 
