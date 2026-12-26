@@ -25,7 +25,17 @@ Tests create and remove disposable users. FastAPI uses Argon2id password hashes 
 & "$env:LOCALAPPDATA\FormaPA2\package\native\bin\pg_ctl.exe" -D "$env:LOCALAPPDATA\FormaPA2\data" -m fast stop
 ```
 
-This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. Planner and audit rules are examples. The advisor uses local rules. No LMS or external AI service is connected.
+This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. The planner uses example rules. The advisor uses local rules. No LMS or external AI service is connected.
+
+## Degree audit · ACP-7 / FR-09
+
+Open **Degree audit** after confirming an AITU Software Engineering transcript. The API computes the audit from the signed-in student's confirmed PostgreSQL revision. Draft edits, previous conversations and planned courses cannot earn credit. The current implementation uses a single provisional programme for all accounts.
+
+The local catalogue in [aitu_se.json](aitu_se.json) records course identifiers, titles, credits and alternative groups from the [AITU English programme page](https://astanait.edu.kz/Software-Engineering-bachelor), with [Russian](https://astanait.edu.kz/ru/Software-Engineering-bachelor) and [Kazakh](https://astanait.edu.kz/kz/Software-Engineering-bachelor) title variants. The [2019 development plan, page 1](https://astanait.edu.kz/wp-content/uploads/2020/05/en-software-engineering.pdf) supplies the 240-credit reference. Verify the working curriculum for the actual intake before relying on the result.
+
+The catalogue repeats BD rows 12 and 13 as 14 and 15. Counting each identical requirement once yields 52 slots, 188 core and 44 elective credits. The remaining 8 credits are unclassified. A full set of matched slots does not establish graduation eligibility.
+
+Imported subjects match normalized titles and exact credits. Manual entries use catalogue codes. Each choice group accepts a single listed option. A grade of at least 1.00 with no F or FX is treated as a pass. Repeated titles can fill separate published requirements with distinct terms and matching credit values. Review unmatched transfers, grade exceptions and language equivalencies with an advisor. Run the test suite below for the D01–D04 references and catalogue checks.
 
 ## AITU transcript
 

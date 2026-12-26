@@ -4,6 +4,24 @@ from pathlib import Path
 folder = Path(__file__).resolve().parent
 script = (folder/'auth.js').read_text('utf8') + '\n' + (folder/'import.js').read_text('utf8')
 prototype = folder.parents[2]/'apps/pa2-ux/index.html'
+script += '\n' + (folder/'audit.js').read_text('utf8')
+
+
+def degree_view(html):
+    html = html[:html.index('function audit(){')] + html[html.index('function rules(){'):]
+    html = html.replace('</head>', '<style>'+ (folder/'audit.css').read_text('utf8') +'</style></head>')
+    html = html.replace("'home','calc','compare'", "'home','calc','compare','audit'")
+    html = html.replace('The audit and planner use separate PA2 examples so each task can be replayed independently.',
+                        'Degree audit uses the confirmed record and the public AITU catalogue. The planner uses a separate example.')
+    html = html.replace("Fictional rules for the PA2 examples · No official AITU policy claims.",
+                        "Working assumptions and catalogue references.")
+    html = html.replace("Software Engineering · Demo v1", "Software Engineering")
+    start = html.index("'<h3>§ 3.1")
+    html = html[:start] + "auditRules()+btn('View degree audit'" + html[html.index(",\"go('audit')\"",start):]
+    html = html.replace("the D02 audit", "your degree audit").replace("the sample degree audit", "your degree audit")
+    start = html.index(' if(/audit|missing')
+    html = html[:start] + ' if(/audit|missing|graduat|остал|выпуск/i.test(q))answers.push(auditAnswer())' + html[html.index('\n',start):]
+    return html
 
 
 def page():
@@ -39,6 +57,6 @@ def page():
  const old=s.draft[j]
  if(r && old?.[4])r.push(old[4],old[3]===r[3]?old[5]:null,old[3]===r[3]?old[6]:null)
  if(j<0)''')
-    before, end = html.rsplit('\nrender()\n</script>',1)
+    before, end = degree_view(html).rsplit('\nrender()\n</script>',1)
     return before+'\n</script><script src="/auth.js"></script>'+end
 
