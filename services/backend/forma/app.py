@@ -1,0 +1,214 @@
+"""Forma local application. Each request resolves its owner from a server session."""
+import hashlib
+import secrets
+import threading
+import time
+from typing import Annotated, Literal
+from uuid import UUID, uuid4
+
+from argon2 import PasswordHasher
+from argon2.exceptions import VerifyMismatchError
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import JSONResponse
+from psycopg.types.json import Jsonb
+from pydantic import BaseModel, ConfigDict, Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from localdb import HOME, connect
+from ui import page, script
+
+app = FastAPI(title="Forma")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
+ph = PasswordHasher()
+dummy = ph.hash(secrets.token_hex(20))
+cookie = "forma_sid"
+attempts = []
+lock = threading.Lock()
+
+
+@app.middleware("http")
+async def protect(request: Request, call_next):
+    if request.method != "GET" and (
+        request.headers.get("X-Forma") != "1" or
+        request.headers.get("origin", "http://127.0.0.1:18785") != "http://127.0.0.1:18785"
+    ):
+        return JSONResponse({"detail": "Invalid request"}, 403)
+    response = await call_next(request)
+    response.headers.update({"Cache-Control": "no-store", "X-Frame-Options": "DENY",
+                             "X-Content-Type-Options": "nosniff"})
+    return response
+
+
+@app.get("/")
+def index():
+    return Response(page(), media_type="text/html")
+
+
+@app.get("/auth.js")
+def javascript():
+    return Response(script, media_type="application/javascript")
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+
+class Credentials(Input):
+    login: str = Field(pattern=r"^[a-z0-9_]{3,24}$")
+    password: str = Field(min_length=1, max_length=128)
+
+
+class Registration(Credentials):
+    password: str = Field(min_length=10, max_length=128)
+
+
+Code = Annotated[str, Field(pattern="^[A-Z0-9]{1,12}$")]
+Term = Annotated[int, Field(ge=1, le=12, strict=True)]
+Credits = Annotated[int, Field(ge=1, le=60, strict=True)]
+Grade = Annotated[float, Field(ge=0, le=4, strict=True)]
+Grades = Annotated[list[tuple[Code, Term, Credits, Grade | None]], Field(max_length=300)]
+Scenario = tuple[Annotated[str, Field(min_length=1, max_length=32)], Annotated[int, Field(ge=1, le=120)], Grade]
+Message = Annotated[str, Field(max_length=5000)]
+
+
+class Workspace(Input):
+    rev: int = Field(ge=1)
+    grades: Grades
+    draft: Grades | None
+    plan: list[list[Literal["B","C","D","E","F"]]] = Field(min_length=2, max_length=2)
+    scenarios: tuple[Scenario, Scenario]
+    base: tuple[int, float, int]
+    history: list[tuple[Message, Message]] = Field(max_length=500)
+    offline: bool
+
+
+class Update(Input):
+    version: int
+    state: Workspace
+
+
+def create(db, login, password, rows):
+    points = sum(r[2]*r[3] for r in rows)
+    credits = sum(r[2] for r in rows)
+    state = Workspace(rev=1, grades=rows, draft=None, plan=[["C","E"],["B","D"]],
+                      scenarios=[("Scenario X",10,4),("Scenario Y",10,2)],
+                      base=(1,points,credits), history=[], offline=False)
+    uid = uuid4()
+    if not db.execute("""INSERT INTO students(id,login,display_name,password_hash,workspace)
+        VALUES(%s,%s,%s,%s,%s) ON CONFLICT(login) DO NOTHING RETURNING id""",
+        (uid,login,login.capitalize(),ph.hash(password),Jsonb(state.model_dump()))).fetchone():
+        raise HTTPException(409,"Choose a different username.")
+    db.execute("INSERT INTO record_revisions(owner,revision,grades) VALUES(%s,1,%s)",(uid,Jsonb(rows)))
+    return uid
+
+
+def seed():
+    with connect() as db:
+        for login,y,z in [("amina",0,2),("daniyar",4,3)]:
+            if db.execute("SELECT id FROM students WHERE login=%s",(login,)).fetchone():
+                continue
+            password = secrets.token_hex(8)
+            create(db,login,password,[["A",1,5,4],["X",1,10,3],["Y",2,5,y],["Z",2,10,z]])
+            with (HOME/"demo-accounts.txt").open("a",encoding="utf8") as out:
+                out.write(f"Username   {login}\nPassword   {password}\n\n")
+
+
+def digest(token):
+    return hashlib.sha256(token.encode()).digest()
+
+
+def throttle():
+    with lock:
+        now = time.monotonic()
+        attempts[:] = [t for t in attempts if now-t < 60]
+        if len(attempts) >= 30:
+            raise HTTPException(429,"Try again in one minute.")
+        attempts.append(now)
+
+
+def session(db, request, response, uid):
+    token = secrets.token_urlsafe(32)
+    db.execute("DELETE FROM sessions WHERE expires<=now() OR digest=%s",
+               (digest(request.cookies.get(cookie,"")),))
+    db.execute("INSERT INTO sessions VALUES(%s,%s,now()+interval '8 hours')",(digest(token),uid))
+    response.set_cookie(cookie, token, httponly=True, samesite="strict", max_age=28800)
+    return profile(db, uid)
+
+
+def owner(db, request, uid=None):
+    row = db.execute("SELECT owner FROM sessions WHERE digest=%s AND expires>now() FOR SHARE",
+                     (digest(request.cookies.get(cookie,"")),)).fetchone()
+    if not row:
+        raise HTTPException(401,"Sign in again.")
+    if uid is not None and uid != row[0]:
+        raise HTTPException(403,"This workspace belongs to another account.")
+    return row[0]
+
+
+def profile(db, uid):
+    login,name,version,state = db.execute(
+        "SELECT login,display_name,version,workspace FROM students WHERE id=%s",(uid,)).fetchone()
+    return dict(id=uid,login=login,name=name,version=version,state=state)
+
+
+@app.post("/api/register")
+def register(body: Registration, request: Request, response: Response):
+    throttle()
+    with connect() as db:
+        return session(db,request,response,create(db,body.login,body.password,[]))
+
+
+@app.post("/api/login")
+def login(body: Credentials, request: Request, response: Response):
+    throttle()
+    with connect() as db:
+        row = db.execute("SELECT id,password_hash FROM students WHERE login=%s",(body.login,)).fetchone()
+        try:
+            ph.verify(row[1] if row else dummy,body.password)
+        except VerifyMismatchError:
+            raise HTTPException(401,"Incorrect username or password.")
+        if not row:
+            raise HTTPException(401,"Incorrect username or password.")
+        return session(db,request,response,row[0])
+
+
+@app.post("/api/logout")
+def logout(request: Request, response: Response):
+    with connect() as db:
+        db.execute("DELETE FROM sessions WHERE digest=%s",(digest(request.cookies.get(cookie,"")),))
+    response.delete_cookie(cookie)
+    return {"ok":True}
+
+
+@app.get("/api/me")
+def me(request: Request):
+    with connect() as db:
+        return profile(db,owner(db,request))
+
+
+@app.get("/api/students/{uid}/revisions")
+def revisions(uid: UUID, request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        return db.execute("SELECT revision,grades,confirmed_at FROM record_revisions WHERE owner=%s ORDER BY revision",(uid,)).fetchall()
+
+
+@app.put("/api/students/{uid}")
+def update(uid: UUID, body: Update, request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        version,old = db.execute("SELECT version,workspace FROM students WHERE id=%s FOR UPDATE",(uid,)).fetchone()
+        if body.version != version:
+            raise HTTPException(409,"Another tab saved changes. Reload before editing.")
+        state = body.state.model_dump(mode="json")
+        grades = state["grades"]
+        if state["rev"] == old["rev"]+1:
+            if not grades or grades!=old["draft"] or state["draft"] is not None or len({r[0] for r in grades})!=len(grades):
+                raise HTTPException(422,"Confirm a saved draft with unique courses.")
+            db.execute("INSERT INTO record_revisions(owner,revision,grades) VALUES(%s,%s,%s)",
+                       (uid,state["rev"],Jsonb(grades)))
+        elif state["rev"]!=old["rev"] or grades!=old["grades"]:
+            raise HTTPException(422,"Save a draft first.")
+        db.execute("UPDATE students SET workspace=%s,version=version+1 WHERE id=%s",(Jsonb(state),uid))
+        return {"version":version+1}
+

@@ -1,0 +1,72 @@
+"""Integration checks against the running loopback app with disposable accounts."""
+import secrets
+import unittest
+
+import httpx
+
+from localdb import connect
+
+
+class Accounts(unittest.TestCase):
+    def setUp(self):
+        self.a, self.b = self.client(), self.client()
+        self.names = []
+        self.addCleanup(self.remove_students)
+
+    def client(self):
+        client = httpx.Client(base_url="http://127.0.0.1:18785/api/",
+                              headers={"X-Forma":"1"},trust_env=False)
+        self.addCleanup(client.close)
+        return client
+
+    def remove_students(self):
+        with connect() as db:
+            for uid in self.names:
+                db.execute("DELETE FROM students WHERE id=%s",(uid,))
+
+    def register(self, client):
+        credentials = dict(login="test_"+secrets.token_hex(5),password=secrets.token_hex(10))
+        result = client.post("register",json=credentials)
+        self.assertEqual(result.status_code,200)
+        self.names.append(result.json()["id"])
+        return result.json(),credentials
+
+    def test_session(self):
+        self.assertEqual(self.a.get("me").status_code,401)
+        user,credentials = self.register(self.a)
+        self.assertEqual(self.b.post("register",json=credentials).status_code,409)
+        token = self.a.cookies["forma_sid"]
+        self.assertEqual(self.a.post("logout").status_code,200)
+        self.assertEqual(self.b.get("me",headers={"Cookie":"forma_sid="+token}).status_code,401)
+        self.assertEqual(self.a.post("login",json={**credentials,"password":"wrong"}).status_code,401)
+        self.assertEqual(self.a.post("login",json=credentials).json()["id"],user["id"])
+        self.assertEqual(self.a.post("logout",headers={"Origin":"https://example.org"}).status_code,403)
+
+    def test_isolation_and_confirmation(self):
+        user,credentials = self.register(self.a)
+        other,_ = self.register(self.b)
+        path = "students/"+user["id"]
+        body = dict(version=1,state=user["state"])
+        self.assertEqual(self.b.get(path+"/revisions").status_code,403)
+        self.assertEqual(self.b.put(path,json=body).status_code,403)
+        state = body["state"]
+        state["grades"] = [["A",1,5,4]]
+        self.assertEqual(self.a.put(path,json=body).status_code,422)
+        state["grades"] = []
+        state["draft"] = [["A",1,5,5]]
+        self.assertEqual(self.a.put(path,json=body).status_code,422)
+        state["draft"] = [["A",1,5,4]]
+        self.assertEqual(self.a.put(path,json=body).status_code,200)
+        self.assertEqual(self.a.put(path,json=body).status_code,409)
+        body["version"]=2
+        state.update(rev=2,grades=state["draft"],draft=None)
+        self.assertEqual(self.a.put(path,json=body).status_code,200)
+        self.a.post("logout")
+        self.assertEqual(self.a.post("login",json=credentials).json()["state"],state)
+        self.assertEqual(len(self.a.get(path+"/revisions").json()),2)
+        self.assertEqual(self.b.get("me").json(),other)
+
+
+if __name__ == "__main__":
+    unittest.main()
+
