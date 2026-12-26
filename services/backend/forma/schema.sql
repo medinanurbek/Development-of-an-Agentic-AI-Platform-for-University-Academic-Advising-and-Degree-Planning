@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS students (
+    id uuid PRIMARY KEY,
+    login text UNIQUE NOT NULL,
+    display_name text NOT NULL,
+    password_hash text NOT NULL,
+    version bigint NOT NULL DEFAULT 1,
+    workspace jsonb NOT NULL
+);
+CREATE TABLE IF NOT EXISTS record_revisions (
+    owner uuid REFERENCES students ON DELETE CASCADE,
+    revision integer CHECK (revision > 0),
+    grades jsonb NOT NULL,
+    confirmed_at timestamptz DEFAULT now(),
+    PRIMARY KEY(owner,revision)
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    digest bytea PRIMARY KEY,
+    owner uuid REFERENCES students ON DELETE CASCADE NOT NULL,
+    expires timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner);
