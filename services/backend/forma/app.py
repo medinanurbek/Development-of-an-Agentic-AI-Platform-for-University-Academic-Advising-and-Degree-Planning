@@ -295,6 +295,14 @@ def me(request: Request):
         return profile(db,owner(db,request))
 
 
+@app.get("/api/students/{uid}/scenarios")
+def scenarios(uid: UUID, request: Request):
+    with connect() as db:
+        owner(db,request,uid)
+        state=db.execute("SELECT workspace FROM students WHERE id=%s",(uid,)).fetchone()[0]
+        return dict(base=state["base"],scenarios=state["scenarios"],revision=state["rev"])
+
+
 @app.get("/api/students/{uid}/revisions")
 def revisions(uid: UUID, request: Request):
     with connect() as db:

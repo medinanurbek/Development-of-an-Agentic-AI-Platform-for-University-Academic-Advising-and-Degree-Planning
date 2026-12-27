@@ -98,6 +98,42 @@ class Accounts(unittest.TestCase):
         self.assertEqual(self.a.delete(path).json(),[])
         self.assertEqual(self.a.get("me").json(),student)
 
+    def test_access_matrix(self):
+        """NT-02. Use the same valid inputs for each denial and its owner control."""
+        student,_=self.register(self.a)
+        other,_=self.register(self.b)
+        anonymous=self.client()
+        route="students/"+student["id"]
+        def exercise(case,method,suffix,body=None):
+            before=self.a.get("me").raise_for_status().json()
+            for client,status,offset in [(anonymous,401,0),(self.b,403,6)]:
+                with self.subTest(case=f"X{case+offset:02}"):
+                    res=client.request(method,route+suffix,json=body)
+                    self.assertEqual(res.status_code,status)
+                    self.assertEqual(list(res.json()),["detail"])
+                    self.assertNotIn(student["login"],res.text)
+                    self.assertEqual(self.a.get("me").json(),before)
+                    self.assertEqual(self.b.get("me").json(),other)
+            return self.a.request(method,route+suffix,json=body).raise_for_status().json()
+        state=student["state"]
+        exercise(1,"GET","/revisions")
+        state["draft"]=[["A",1,5,4],["X",1,10,3],["Y",2,5,0],["Z",2,10,2]]
+        exercise(2,"PUT","",dict(version=1,state=state))
+        state.update(grades=state["draft"],draft=None,rev=2,base=[2,70,30])
+        result=exercise(3,"PUT","",dict(version=2,state=state))
+        self.assertEqual(result["summary"]["gpa"],2.33)
+        self.assertEqual(exercise(4,"GET","/scenarios")["scenarios"],state["scenarios"])
+        state["scenarios"][1][2]=3
+        exercise(5,"PUT","",dict(version=3,state=state))
+        exercise(6,"POST","/plan",dict(version=4,start=3,caps=[20],rules={}))
+        self.assertEqual(self.a.get(route+"/scenarios").json()["scenarios"],state["scenarios"])
+
+    def test_expiry(self):
+        user,_=self.register(self.a)
+        with connect() as db:
+            db.execute("UPDATE sessions SET expires=now()-interval '1 second' WHERE owner=%s",(user["id"],))
+        self.assertEqual(self.a.get("me").status_code,401)
+
     def test_masters_profile_is_private_and_versioned(self):
         student,_=self.register(self.a)
         other,_=self.register(self.b)
