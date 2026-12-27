@@ -1,0 +1,588 @@
+Final attestation	Итоговая аттестация	Қорытынды аттестаттау
+Welcome back	С возвращением!	Қайта қош келдіңіз!
+Sign in to your academic workspace.	Войдите в личный кабинет.	Жеке кабинетке кіріңіз.
+Username	Логин	Пайдаланушы аты
+Password	Пароль	Құпиясөз
+Student username	Логин студента	Студенттің логині
+Your password	Ваш пароль	Құпиясөзіңіз
+Sign in	Войти	Кіру
+Create an account	Создать аккаунт	Тіркелу
+Create account	Регистрация	Тіркелу
+Back to sign in	Вернуться ко входу	Кіру бетіне оралу
+Use 3–24 letters, digits or underscores and a password of at least 10 characters.	Логин — 3–24 латинские буквы, цифры или знаки подчёркивания. Пароль — от 10 символов.	Логинге 3–24 латын әрпін, цифр немесе астын сызу белгісін енгізіңіз. Құпиясөз кемінде 10 таңбадан тұруы керек.
+SOFTWARE ENGINEERING / SAMPLE	ПРОГРАММНАЯ ИНЖЕНЕРИЯ / ПРИМЕР	БАҒДАРЛАМАЛЫҚ ИНЖЕНЕРИЯ / ҮЛГІ
+Your semester at a glance	Обзор семестра	Семестрге шолу
+Database Systems	Системы баз данных	Дерекқор жүйелері
+Data Structures	Структуры данных	Деректер құрылымы
+Interface Design	Дизайн интерфейсов	Интерфейс дизайны
+Programming I	Программирование I	Бағдарламалау I
+Software Design	Проектирование ПО	Бағдарламалық жасақтаманы жобалау
+Academic English	Академический английский	Академиялық ағылшын тілі
+Local learning environment. Use fictional records and a unique demo password.	Локальная учебная среда. Используйте вымышленные данные и отдельный пароль.	Жергілікті оқу ортасы. Ойдан шығарылған деректер мен бөлек құпиясөзді қолданыңыз.
+Overview	Обзор	Шолу
+Degree planner	Учебный план	Оқу жоспары
+Academic record	Успеваемость	Үлгерім
+Degree audit	Проверка плана	Жоспарды тексеру
+Grade calculator	Калькулятор оценок	Баға калькуляторы
+Scenarios	Сценарии	Сценарийлер
+AI Advisor	ИИ-эдвайзер	ЖИ-эдвайзер
+Academic rules	Правила обучения	Оқу ережелері
+Master’s	Магистратура	Магистратура
+Workspace	Личный кабинет	Жеке кабинет
+Academic tools	Инструменты	Құралдар
+Workspace guide	Как пользоваться	Нұсқаулық
+Sign out	Выйти	Шығу
+Student profile	Профиль студента	Студент профилі
+View academic record	Открыть успеваемость	Үлгерімді көру
+Toggle sidebar	Свернуть или развернуть меню	Мәзірді жинау немесе ашу
+Menu	Меню	Мәзір
+Notifications	Уведомления	Хабарландырулар
+Local account	Локальный аккаунт	Жергілікті аккаунт
+Demo data	Демоданные	Үлгі деректер
+Close	Закрыть	Жабу
+Saving…	Сохранение…	Сақталуда…
+Academic workspace	Личный кабинет	Жеке кабинет
+Welcome, {0}	Здравствуйте, {0}!	Қош келдіңіз, {0}!
+Ask advisor	Спросить эдвайзера	Эдвайзерден сұрау
+Current GPA	Текущий GPA	Қазіргі GPA
+Planned credits	Кредиты в плане	Жоспардағы кредиттер
+Plan checks	Замечания к плану	Жоспардағы ескертулер
+Quick actions	Быстрые действия	Жылдам әрекеттер
+Update course grades	Обновить оценки по предметам	Пән бағаларын жаңарту
+Find the minimum final score	Рассчитать минимум за экзамен	Емтиханға қажетті ең төменгі балды есептеу
+Compare two future grades	Сравнить два варианта оценок	Бағалардың екі нұсқасын салыстыру
+Review unmet requirements	Посмотреть оставшиеся требования	Қалған талаптарды көру
+Check a course schedule	Проверить распределение дисциплин	Пәндердің бөлінуін тексеру
+The GPA and planning examples use separate synthetic records.	Примеры расчёта GPA и планирования используют разные учебные данные.	GPA есептеу және жоспарлау мысалдары әртүрлі үлгі деректерге негізделген.
+Your record contains confirmed entries from manual input, sample data or a transcript. Nothing is submitted to AITU.	В учётной записи хранятся подтверждённые оценки из транскрипта, примера или ручного ввода. Данные не отправляются в AITU.	Аккаунтта транскрипттен, үлгіден немесе қолмен енгізілген расталған бағалар сақталады. Деректер AITU-ға жіберілмейді.
+Correct and confirm a grade	Исправить и подтвердить оценку	Бағаны түзету және растау
+Compare future GPA scenarios	Сравнить прогнозы GPA	GPA болжамдарын салыстыру
+Check remaining core courses	Проверить оставшиеся обязательные дисциплины	Қалған міндетті пәндерді тексеру
+Schedule remaining courses	Распределить оставшиеся предметы	Қалған пәндерді жоспарлау
+The record and calculator share your confirmed grades. Degree audit uses the confirmed record and the public AITU catalogue. The planner schedules outstanding slots under user-entered or example assumptions. AI Advisor uses a local model and verified calculations. Check unverified assumptions with your advisor.	Калькулятор использует подтверждённые оценки. Проверка плана сопоставляет их с открытым каталогом AITU. При планировании применяются ваши правила или пример. ИИ-эдвайзер использует локальную модель и проверяемые расчёты. Уточните допущения у эдвайзера.	Калькулятор расталған бағаларды қолданады. Жоспарды тексергенде бағалар AITU-дың ашық каталогымен салыстырылады. Пәндер сіздің ережелеріңіз немесе үлгі бойынша жоспарланады. ЖИ-эдвайзер жергілікті модель мен тексерілетін есептеулерді қолданады. Болжамдарды эдвайзерден нақтылаңыз.
+Changes are stored in your local PostgreSQL account. Remove personal identifiers before uploading.	Изменения сохраняются локально в PostgreSQL. Удалите личные данные перед загрузкой.	Өзгерістер жергілікті PostgreSQL базасында сақталады. Жүктемес бұрын жеке деректерді өшіріңіз.
+Upload an AITU transcript or enter courses manually.	Загрузите транскрипт AITU или добавьте предметы вручную.	AITU транскриптін жүктеңіз немесе пәндерді қолмен енгізіңіз.
+Add course	Добавить предмет	Пән қосу
+Import transcript	Загрузить транскрипт	Транскрипт жүктеу
+Confirmed GPA	Подтверждённый GPA	Расталған GPA
+Revision {0}	Версия {0}	{0}-нұсқа
+{0} points / {1} credits	Баллы — {0} / кредиты — {1}	Балл — {0} / кредит — {1}
+Weighted by graded credits	С учётом кредитов по предметам с оценкой	Бағасы бар пәндердің кредиттері ескерілген
+Draft changes	Черновик	Жоба
+Confirmed courses	Подтверждённые предметы	Расталған пәндер
+Discard	Отменить изменения	Өзгерістерді болдырмау
+Confirm revision	Подтвердить версию	Нұсқаны растау
+Term {0}	Триместр {0}	{0}-триместр
+{0} credits	{0} кр.	{0} кредит
+Ongoing	Изучается	Оқып жатыр
+Excluded	Не учтено	Ескерілмеді
+{0} pts	{0} б.	{0} балл
+Edit	Изменить	Өзгерту
+Add at least one course.	Добавьте хотя бы один предмет.	Кемінде бір пән қосыңыз.
+Calculate target GPA	Рассчитать целевой GPA	Мақсатты GPA есептеу
+Compare scenarios	Сравнить сценарии	Сценарийлерді салыстыру
+Add course attempt	Добавить оценку по предмету	Пән бағасын қосу
+Edit {0}	Изменить — {0}	Өзгерту — {0}
+Course code	Код предмета	Пән коды
+Trimester	Триместр	Триместр
+Credits	Кредиты	Кредиттер
+Status	Статус	Мәртебе
+Graded	Есть оценка	Баға қойылған
+In progress	В процессе	Оқу жалғасуда
+Grade points (0–4)	Балл (0–4)	Балл (0–4)
+Zero counts as a grade. In-progress courses are excluded.	Ноль учитывается как оценка. Незавершённые предметы исключаются.	Нөл баға ретінде есептеледі. Аяқталмаған пәндер есепке алынбайды.
+Remove	Удалить	Жою
+Save draft	Сохранить черновик	Жобаны сақтау
+This course already appears in that term.	Предмет уже есть в этом триместре.	Бұл пән осы триместрде бар.
+Draft saved	Черновик сохранён	Жоба сақталды
+Confirm to update GPA	Подтвердите для обновления GPA	GPA жаңарту үшін растаңыз
+Add a course before confirming.	Перед подтверждением добавьте предмет.	Растамас бұрын пән қосыңыз.
+Repeated course	Повторный предмет	Қайталанған пән
+confirm a repeat policy before use.	уточните правила пересдачи.	қайта тапсыру ережесін нақтылаңыз.
+Revision {0} confirmed	Версия {0} подтверждена	{0}-нұсқа расталды
+Compare future grades without changing your confirmed record.	Сравните будущие оценки без изменения подтверждённых данных.	Расталған деректерді өзгертпей болашақ бағаларды салыстырыңыз.
+Export comparison	Скачать сравнение	Салыстыруды жүктеп алу
+Outdated record	Устаревшие данные	Ескірген деректер
+Use revision {0}	Использовать версию {0}	{0}-нұсқаны қолдану
+Edit scenario {0}	Изменить сценарий {0}	{0}-сценарийді өзгерту
+Scenario X	Сценарий X	X сценарийі
+Scenario Y	Сценарий Y	Y сценарийі
+Projected GPA	Прогноз GPA	Болжамды GPA
+{0} credits at {1} grade points	Кредиты — {0}, оценка — {1}	Кредит — {0}, баға — {1}
+Edit scenario	Изменить сценарий	Сценарийді өзгерту
+Same projected GPA	Прогнозы GPA совпадают	GPA болжамдары бірдей
+{0} is higher by {1} GPA points	{0} выше на {1} балла GPA	{0} бойынша GPA {1} балға жоғары
+Both scenarios use the same confirmed revision. Only the proposed grades and credits vary.	В обоих сценариях исходные данные одинаковы. Меняются только будущие оценки и кредиты.	Екі сценарий де бір расталған нұсқаға негізделген. Тек болашақ бағалар мен кредиттер өзгереді.
+Name	Название	Атауы
+Additional credits	Дополнительные кредиты	Қосымша кредиттер
+Save scenario	Сохранить сценарий	Сценарийді сақтау
+Choose a unique name.	Укажите уникальное название.	Басқа атау таңдаңыз.
+Test a target before you commit to a study plan.	Проверьте достижимость цели перед составлением плана.	Жоспар құрмас бұрын мақсатқа жету мүмкіндігін тексеріңіз.
+Final exam	Итоговый экзамен	Қорытынды емтихан
+Target GPA	Целевой GPA	Мақсатты GPA
+Cumulative GPA	Общий GPA	Жалпы GPA
+Assessment weights	Веса оценок	Бағалардың үлесі
+{0} points over {1} graded credits	Баллы — {0}, кредиты с оценками — {1}	Балл — {0}, бағаланған кредиттер — {1}
+New credits	Новые кредиты	Жаңа кредиттер
+Coursework score	Балл за триместр	Триместр балы
+Weight (%)	Вес (%)	Үлесі (%)
+Final weight (%)	Вес экзамена (%)	Емтихан үлесі (%)
+Target course score	Желаемый итоговый балл	Қажетті қорытынды балл
+Calculate	Рассчитать	Есептеу
+Result	Результат	Нәтиже
+Demo policy v1	Пример правил v1	Ереже үлгісі v1
+All existing grades remain unchanged. Maximum grade is 4.00.	Текущие оценки сохраняются. Максимальная оценка — 4,00.	Қазіргі бағалар өзгермейді. Ең жоғары баға — 4,00.
+Final scores are whole numbers from 0 to 100. The minimum is rounded up.	Баллы за экзамен — целые числа от 0 до 100. Минимум округляется вверх.	Емтихан бағасы 0 мен 100 арасындағы бүтін сан. Ең төменгі балл жоғары қарай дөңгелектенеді.
+Review rules	Посмотреть правила	Ережелерді көру
+Complete all fields with values in range.	Заполните все поля допустимыми значениями.	Барлық өріске рұқсат етілген мәндерді енгізіңіз.
+Confirm at least one graded attempt first.	Сначала подтвердите хотя бы одну оценку.	Алдымен кемінде бір бағаны растаңыз.
+Scores must be 0–100. Use positive weights totalling 100%.	Баллы должны быть от 0 до 100. Укажите положительные веса в сумме 100%.	Балл 0–100 аралығында болуы керек. Оң үлестердің қосындысы 100% болуы тиіс.
+Target unreachable	Цель недостижима	Мақсатқа жету мүмкін емес
+Target in range	Цель достижима	Мақсатқа жетуге болады
+Required average	Необходимый средний балл	Қажетті орташа балл
+Minimum final score	Минимум за экзамен	Емтиханға қажетті ең төменгі балл
+Maximum attainable	Возможный максимум	Ең жоғары мүмкін балл
+Working assumptions and catalogue references.	Допущения и ссылки на каталог.	Болжамдар мен каталогқа сілтемелер.
+Grades	Оценки	Бағалар
+Course plan	План дисциплин	Пәндер жоспары
+Final score	Итоговый балл	Қорытынды балл
+Divide the sum of grade points multiplied by credits by the total graded credits. Include recorded zeros. Exclude in-progress courses. Repeat policy is unknown, so duplicate courses require review.	Сумму произведений оценок на кредиты разделите на общее число кредитов с оценками. Учитывайте нули и исключайте незавершённые дисциплины. Для повторных предметов уточните правила пересдачи.	Әр бағаны пән кредитіне көбейтіп, қосындысын бағаланған кредиттердің жалпы санына бөліңіз. Нөлдер есептеледі, аяқталмаған пәндер есепке алынбайды. Қайталанған пәндердің ережесін нақтылаңыз.
+Coursework and final weights must be positive and total 100%. Round the required final upward to an integer.	Веса текущей оценки и экзамена должны быть положительными и давать в сумме 100%. Округлите нужный балл вверх до целого.	Триместр мен емтихан үлестері оң болуы және қосындысы 100% болуы тиіс. Қажетті балды жоғары қарай бүтін санға дейін дөңгелектеңіз.
+Open calculator	Открыть калькулятор	Калькуляторды ашу
+View degree audit	Проверить учебный план	Жоспарды тексеру
+Reference	Источник	Дереккөз
+Planner settings	Настройки плана	Жоспар баптаулары
+unverified	не подтверждено	расталмаған
+Public AITU catalogue	Открытый каталог AITU	AITU ашық каталогы
+Set up your trimester plan.	Настройте план по триместрам.	Триместрлік жоспарды баптаңыз.
+Record changed. Rebuild the plan.	Данные изменились. Обновите план.	Деректер өзгерді. Жоспарды қайта құрыңыз.
+Example assumptions	Примерные условия	Үлгі шарттар
+Custom assumptions	Свои условия	Жеке шарттар
+{0} scheduled credits	В плане — {0} кр.	Жоспарда {0} кредит
+{0} unscheduled	Вне плана — {0}	Жоспардан тыс — {0}
+{0} checks to review	Требуют проверки — {0}	Тексеру қажет — {0}
+Review unconfirmed grades	Проверить неподтверждённые оценки	Расталмаған бағаларды тексеру
+Planning assumptions	Условия планирования	Жоспарлау шарттары
+Only remaining requirements in the confirmed audit are scheduled. Each elective slot takes one selection. Earlier courses count only if passed. A course in the same trimester does not satisfy a prerequisite.	План включает только оставшиеся требования по подтверждённым данным. В каждой группе по выбору нужен один курс. Пререквизит нужно сдать до начала триместра.	Жоспарға расталған деректердегі орындалмаған талаптар ғана кіреді. Әр таңдау тобынан бір пән алынады. Пререквизитті триместр басталғанға дейін тапсыру қажет.
+Offerings repeat each academic year across T1, T2 and T3. The example uses illustrative limits and rules, including a 25-credit limit in the last example term. Check every rule with AITU. Unspecified rules prevent automatic placement.	Доступность в Т1, Т2 и Т3 повторяется ежегодно. В примере последний триместр ограничен 25 кредитами. Сверьте правила с AITU. Без заданных условий автоматическое распределение невозможно.	Т1, Т2 және Т3 пәндері жыл сайын қайталанады. Үлгіде соңғы триместрде 25 кредитке дейін алуға болады. Ережелерді AITU-дан нақтылаңыз. Шарттары белгісіз пәндер автоматты түрде бөлінбейді.
+Automatic planning prioritises scheduled credits, then earlier completion. The 8-credit final attestation is included once. Check the permitted assessment route and any unresolved transfers with your advisor.	Сначала система распределяет максимум кредитов, затем выбирает ближайший срок завершения. Итоговая аттестация в 8 кредитов учитывается один раз. Уточните форму аттестации и перезачёт у эдвайзера.	Алдымен барынша көп кредит жоспарланады, содан кейін ең ерте аяқтау мерзімі таңдалады. 8 кредиттік қорытынды аттестаттау бір рет есептеледі. Аттестаттау түрі мен кредиттерді тану тәртібін эдвайзерден нақтылаңыз.
+Open planner	Открыть план	Жоспарды ашу
+How it works	Как это работает	Қалай жұмыс істейді
+Planning rules	Правила планирования	Жоспарлау ережелері
+Waiting for the confirmed record.	Ожидаем подтверждения данных.	Деректерді растау күтілуде.
+All listed requirements are matched. Confirm graduation eligibility with AITU.	Все требования учтены. Уточните допуск к выпуску в AITU.	Барлық талаптар орындалған. Оқуды аяқтау мүмкіндігін AITU-дан нақтылаңыз.
+{0} listed credits remaining	Осталось по плану — {0} кр.	Жоспар бойынша {0} кредит қалды
+{0} requirements	Требований — {0}	Талап саны — {0}
+Includes outstanding final assessment requirements. {0} uncounted entries.	Учтены оставшиеся требования итоговой аттестации. Не зачтено записей — {0}.	Қорытынды аттестаттаудың қалған талаптары ескерілді. Есептелмеген жазбалар — {0}.
+Draft grades excluded.	Оценки из черновика исключены.	Жобадағы бағалар есептелмеді.
+Rebuild from your latest audit	Обновите план по последней проверке	Соңғы тексеру бойынша жоспарды жаңартыңыз
+Plan your next trimesters	Спланируйте следующие триместры	Келесі триместрлерді жоспарлаңыз
+Start with trimester {0}. Set your credit limits, choose electives and enter course availability and prerequisites.	Начните с триместра {0}. Задайте лимиты кредитов, выберите дисциплины, укажите их доступность и пререквизиты.	{0}-триместрден бастаңыз. Кредит шегін белгілеп, пәндерді таңдаңыз. Пәндер қай кезде өтетінін және пререквизиттерін көрсетіңіз.
+The AITU catalogue supplies subjects and credits. Offering dates, prerequisites and credit caps are unverified. Use your own rules or try a clearly marked example.	Предметы и кредиты взяты из каталога AITU. Сроки, пререквизиты и лимиты не подтверждены. Укажите свои условия или попробуйте пример.	Пәндер мен кредиттер AITU каталогынан алынды. Мерзімдер, пререквизиттер мен кредит шектері расталмаған. Өз шарттарыңызды енгізіңіз немесе үлгіні қолданыңыз.
+Set up my plan	Настроить план	Жоспарды баптау
+Try example rules	Попробовать пример	Үлгіні қолдану
+Review academic record	Проверить оценки	Бағаларды тексеру
+Core	Обязательные	Міндетті пәндер
+Elective	По выбору	Таңдау пәні
+Final assessment	Итоговая аттестация	Қорытынды аттестаттау
+Check dates	Уточните даты	Күндерді тексеріңіз
+Example rules	Пример правил	Үлгі ережелер
+Custom rules	Свои правила	Жеке ережелер
+{0} credits scheduled	В плане — {0} кр.	Жоспарда {0} кредит
+Unverified scenario	Непроверенный сценарий	Расталмаған сценарий
+Settings	Настройки	Баптаулар
+Rebuild	Пересобрать	Қайта құру
+Search time reached. Showing a feasible partial schedule.	Время поиска истекло. Показан допустимый неполный план.	Іздеу уақыты аяқталды. Жарамды ішінара жоспар көрсетілген.
+Trimester {0}	Триместр {0}	{0}-триместр
+Year {0}	Курс {0}	{0}-курс
+No courses scheduled	Нет предметов в плане	Пәндер жоспарланбаған
+Unscheduled	Вне плана	Жоспардан тыс
+Select a subject to edit its rules or place it manually.	Выберите дисциплину, чтобы изменить условия или указать триместр вручную.	Шарттарды өзгерту немесе триместрді қолмен белгілеу үшін пәнді таңдаңыз.
+Assumes all earlier planned courses pass. Rebuild replaces manual placements. No enrolment is submitted.	Предполагается, что все предыдущие предметы будут сданы. Пересборка заменит ручное распределение. Запись на курсы не выполняется.	Алдыңғы пәндер сәтті аяқталады деп есептеледі. Қайта құру қолмен енгізілген өзгерістерді алмастырады. Пәндерге тіркеу жүргізілмейді.
+Plan settings	Настройки плана	Жоспар баптаулары
+Example only. Illustrative caps of 20 credits and 25 in the last term. Offerings and prerequisites are examples. Each group defaults to its first option, including the diploma route.	Пример с лимитом 20 кредитов и 25 в последнем триместре. Доступность и пререквизиты условные. В каждой группе, включая аттестацию, выбран первый вариант.	Үлгіде шек 20 кредит, соңғы триместрде 25 кредит. Пәндердің қолжетімділігі мен пререквизиттері шартты. Аттестаттауды қоса алғанда, әр топта бірінші нұсқа таңдалған.
+Custom scenario. Edit the proposed limits below. Courses with unknown rules stay unscheduled until you enter their rules.	Свой сценарий. Измените лимиты ниже. Пока условия не указаны, предметы останутся вне плана.	Жеке сценарий. Төмендегі шектерді өзгертіңіз. Шарттары көрсетілмеген пәндер жоспардан тыс қалады.
+First trimester (absolute number)	Начальный триместр (с начала обучения)	Бастапқы триместр (оқу басталғалы)
+Credit limits · one per trimester, separated by commas	Лимиты кредитов по триместрам через запятую	Әр триместрдің кредит шегін үтірмен бөліңіз
+Up to 12 trimesters. Use ? for unknown. For example, 20, 18, 22. Generating replaces your current placements.	До 12 триместров. Пример — 20, 18, 22. Для неизвестного лимита укажите ?. Новый план заменит текущее распределение.	12 триместрге дейін. Мысалы, 20, 18, 22. Белгісіз шек үшін ? қойыңыз. Жаңа жоспар қазіргі бөліністі алмастырады.
+Start fresh with unknown rules	Начать с пустых условий	Шарттарды тазалап, қайта бастау
+Switch to example rules	Перейти к примеру	Үлгіге ауысу
+Generate plan	Составить план	Жоспар құру
+Use limits of 1–60 or ?. End by trimester 24.	Лимиты — от 1 до 60 или ?. Последний триместр — не позднее 24-го.	1–60 аралығын немесе ? белгісін қолданыңыз. Соңғы триместр 24-тен аспауы тиіс.
+Rebuild schedule	Пересобрать расписание	Кестені қайта құру
+Keep the current course rules and recalculate all placements, including manual moves?	Сохранить условия и заново распределить все предметы, включая перенесённые вручную?	Қазіргі шарттарды сақтап, қолмен жылжытылған пәндерді де қайта бөлу керек пе?
+Rebuild plan	Пересобрать план	Жоспарды қайта құру
+Course placement	Распределение предмета	Пәнді жоспарлау
+Assessment route (verify with AITU)	Форма аттестации (уточните в AITU)	Аттестаттау түрі (AITU-дан нақтылаңыз)
+Choose one elective	Выберите один предмет	Бір пәнді таңдаңыз
+Manual placement	Триместр вручную	Триместрді қолмен таңдау
+Offered each year · 1, 2, 3 or ?	Доступен ежегодно — 1, 2, 3 или ?	Жыл сайын өтетін триместрлер — 1, 2, 3 немесе ?
+Required before this course	Необходимо сдать заранее	Алдын ала тапсыратын пәндер
+Blank = no prerequisites	Пусто — нет пререквизитов	Бос болса, пререквизит жоқ
+Use slot IDs. A comma means AND and | means OR. Example BD-1, BD-2 | BD-4. Use ? for unknown. Clear the field for none. Check the rules again after switching electives.	Введите коды требований. Запятая означает «И», знак | — «ИЛИ». Пример BD-1, BD-2 | BD-4. Неизвестно — ?, нет условий — оставьте пустым. После смены предмета проверьте правила.	Талап кодтарын енгізіңіз. Үтір «ЖӘНЕ», | белгісі «НЕМЕСЕ» дегенді білдіреді. Мысалы, BD-1, BD-2 | BD-4. Белгісіз болса ? қойыңыз, талап болмаса бос қалдырыңыз. Пәнді ауыстырған соң ережелерді тексеріңіз.
+Find requirement IDs	Посмотреть коды требований	Талап кодтарын көру
+Save & check	Сохранить и проверить	Сақтау және тексеру
+Save & rebuild	Сохранить и пересобрать	Сақтап, қайта құру
+Save & check keeps other placements. Save & rebuild moves courses automatically.	Проверка сохраняет остальные триместры. Пересборка автоматически перераспределяет предметы.	Тексеру басқа пәндердің орнын сақтайды. Қайта құру пәндерді автоматты түрде бөледі.
+Use 1, 2, 3, none or ?.	Укажите 1, 2, 3, none или ?.	1, 2, 3, none немесе ? енгізіңіз.
+Use a different, listed requirement ID.	Выберите другой код требования из списка.	Тізімнен басқа талап кодын таңдаңыз.
+Checking the audit and course constraints…	Проверяем план и ограничения…	Жоспар мен шектеулер тексерілуде…
+Scenario saved	Сценарий сохранён	Сценарий сақталды
+Check conflicts	Проверьте конфликты	Қайшылықтарды тексеріңіз
+Unknown offerings	Доступность неизвестна	Өтетін мерзімі белгісіз
+No offerings	Курс не предлагается	Пән өткізілмейді
+Unknown prerequisites	Пререквизиты неизвестны	Пререквизиттер белгісіз
+Requires {0}	Пререквизиты — {0}	Пререквизиттер — {0}
+None	Нет	Жоқ
+Credit limit unknown	Лимит кредитов неизвестен	Кредит шегі белгісіз
+{0} credits exceed the {1}-credit limit	Лимит превышен — {0} из {1} кр.	Шектен асты — {1} орнына {0} кредит
+Duplicate enrolment	Повторная запись	Қайта тіркелу
+Offering calendar unknown	Расписание неизвестно	Кесте белгісіз
+Not offered this trimester	Недоступно в этом триместре	Бұл триместрде өткізілмейді
+Conflicting prerequisites	Пререквизиты противоречат друг другу	Пререквизиттер қайшы келеді
+Prerequisites unknown	Пререквизиты неизвестны	Пререквизиттер белгісіз
+Requires an earlier pass in {0}	Сначала сдайте {0}	Алдымен тапсырыңыз — {0}
+No offering in this window	Курс недоступен в этом периоде	Бұл мерзімде пән өткізілмейді
+Needs {0}	Требуется {0}	Қажет — {0}
+Credit limits unknown	Лимиты неизвестны	Шектер белгісіз
+Course exceeds every credit limit	Предмет превышает все лимиты	Пән барлық кредит шегінен асады
+Unscheduled. Check earlier passes, available credits and the planning window.	Вне плана. Проверьте пререквизиты, доступные кредиты и сроки.	Жоспардан тыс. Алдыңғы пәндерді, қолжетімді кредиттер мен мерзімдерді тексеріңіз.
+How Forma checks your record	Как Forma проверяет успеваемость	Forma үлгерімді қалай тексереді
+The audit uses confirmed revision {0} only. Imported titles or manually entered catalogue codes must match the listed credits. TR numbers are local row IDs. Unmatched entries need review.	Используется подтверждённая версия {0}. Названия или коды должны соответствовать числу кредитов в каталоге. TR — локальные номера строк. Проверьте несовпадения.	Расталған {0}-нұсқа ғана қолданылады. Атаулар немесе кодтар каталогтағы кредиттерге сәйкес болуы тиіс. TR — жергілікті жол нөмірі. Сәйкес келмеген жазбаларды тексеріңіз.
+Forma counts graded attempts with at least 1.00 point, excluding F, FX and ongoing work. This is a working assumption. Each requirement counts once. One listed option completes an elective group. Repeated Physical Education entries need separate terms. Industrial Practice has distinct 4- and 8-credit requirements.	По предварительному правилу учитываются оценки от 1,00, кроме F, FX и незавершённых предметов. Каждое требование засчитывается один раз. В группе по выбору нужен один предмет. Физкультура учитывается по разным триместрам, практики на 4 и 8 кредитов — отдельно.	Алдын ала ереже бойынша 1,00 және одан жоғары бағалар есептеледі. F, FX және аяқталмаған пәндер кірмейді. Әр талап бір рет орындалады. Таңдау тобынан бір пән жеткілікті. Дене шынықтыру әр триместрде, 4 және 8 кредиттік практикалар бөлек есептеледі.
+Public programme catalogue, not verified for your intake. Identical duplicate rows for Computational Mathematics and WEB Technologies 2 are counted once. Language variants are treated as alternatives.	Открытый каталог не сверялся с вашим годом поступления. Повторы вычислительной математики и веб-технологий 2 учтены один раз. Языковые варианты взаимозаменяемы.	Ашық каталог сіздің қабылдау жылыңыз бойынша тексерілмеген. Есептеу математикасы мен веб-технологиялар 2 қайталанса, бір рет есептеледі. Тілдік нұсқалар балама саналады.
+The listed requirements add up to {0} credits. The 2019 programme reference specifies {1}. The 8-credit final attestation comes from the student-provided curriculum table, row 14. It is counted once under Core. Confirm the permitted route with AITU. This audit cannot certify graduation.	Всего по плану — {0} кредитов. В описании 2019 года указано {1}. Итоговая аттестация на 8 кредитов из строки 14 предоставленного учебного плана учтена один раз как обязательная. Уточните форму аттестации в AITU. Проверка не подтверждает право на выпуск.	Жоспарда {0} кредит, 2019 жылғы сипаттамада {1} кредит бар. Берілген жоспардың 14-жолындағы 8 кредиттік қорытынды аттестаттау міндетті талап ретінде бір рет есептелді. Түрін AITU-дан нақтылаңыз. Тексеру оқуды аяқтау құқығын растамайды.
+AITU course list ↗	Список дисциплин AITU ↗	AITU пәндер тізімі ↗
+Programme reference ↗	Описание программы ↗	Бағдарлама сипаттамасы ↗
+Degree audit sources	Источники проверки	Тексеру дереккөздері
+Waiting for a confirmed record. Reload if saving failed.	Ожидаем подтверждения. Если сохранить не удалось, обновите страницу.	Растау күтілуде. Сақталмаса, бетті жаңартыңыз.
+Remaining	Осталось	Қалғаны
+Completed	Зачтено	Орындалды
+Electives	По выбору	Таңдау пәндері
+Not counted	Не зачтено	Есептелмеді
+Sources	Источники	Дереккөздер
+Choose one	Выберите одно	Біреуін таңдаңыз
+Confirmed revision {0}	Подтверждённая версия {0}	Расталған {0}-нұсқа
+A draft is waiting for confirmation. Its changes are excluded.	Черновик ждёт подтверждения. Изменения пока не учтены.	Жоба растауды күтуде. Өзгерістер әлі есепке алынбады.
+No confirmed subjects yet. Import your transcript to start.	Подтверждённых предметов пока нет. Загрузите транскрипт.	Расталған пәндер жоқ. Транскрипт жүктеңіз.
+Matched credits	Зачтённые кредиты	Есептелген кредиттер
+{0} credits to the reference total	До нормы — {0} кр.	Қажетті межеге дейін {0} кредит
+{0} credits remaining	Осталось — {0} кр.	{0} кредит қалды
+Core includes the 8-credit final attestation from the supplied study plan. Confirm your intake requirements with AITU before planning graduation.	Обязательные требования включают итоговую аттестацию в 8 кредитов. Уточните требования своего года поступления в AITU.	Міндетті талаптарға 8 кредиттік қорытынды аттестаттау кіреді. Өз қабылдау жылыңыздың талаптарын AITU-дан нақтылаңыз.
+{0} entries not counted	Не зачтено записей — {0}	Есептелмеген жазбалар — {0}
+Review	Проверить	Тексеру
+No entries in this view.	В этом разделе нет записей.	Бұл бөлімде жазба жоқ.
+Catalogue + study plan	Каталог и учебный план	Каталог және оқу жоспары
+Provisional result	Предварительный результат	Алдын ала нәтиже
+Credit mismatch	Не совпали кредиты	Кредиттер сәйкес емес
+No catalogue match	Нет в каталоге	Каталогта жоқ
+Ambiguous course	Несколько совпадений	Бірнеше сәйкестік бар
+Not passed	Не сдано	Өтпеді
+Surplus elective	Лишний предмет по выбору	Артық таңдау пәні
+Already counted	Уже зачтено	Есептелген
+Repeat in same term	Повтор в одном триместре	Бір триместрде қайталанған
+Missing	Не пройдено	Өтілмеген
+Confirm or discard your current draft before importing.	Перед импортом подтвердите или отмените черновик.	Импорт алдында жобаны растаңыз немесе жойыңыз.
+Reload the page before importing.	Обновите страницу перед импортом.	Импорт алдында бетті жаңартыңыз.
+Choose an AITU transcript or paste its table. You can review every subject before saving.	Выберите транскрипт AITU или вставьте таблицу. Перед сохранением можно проверить каждый предмет.	AITU транскриптін таңдаңыз немесе кестесін қойыңыз. Сақтамас бұрын әр пәнді тексере аласыз.
+Drop your transcript here	Перетащите сюда транскрипт	Транскриптті осында сүйреп әкеліңіз
+Text PDF, Excel (.xlsx), CSV, TSV or TXT	Текстовый PDF, Excel (.xlsx), CSV, TSV или TXT	Мәтіндік PDF, Excel (.xlsx), CSV, TSV немесе TXT
+Up to 5 MB	До 5 МБ	5 МБ дейін
+Paste a transcript table	Вставить таблицу из транскрипта	Транскрипт кестесін қою
+Transcript table	Таблица транскрипта	Транскрипт кестесі
+Include numbered subjects and the Trimester GPA lines.	Включите номера предметов и строки Trimester GPA.	Пән нөмірлері мен Trimester GPA жолдарын қосыңыз.
+Review table	Проверить таблицу	Кестені тексеру
+Processed locally. Only confirmed course information is saved. Remove student IDs and other personal details first.	Файл обрабатывается локально. Сохраняются только подтверждённые данные предметов. Заранее удалите ID и личные данные.	Файл жергілікті өңделеді. Пәндердің расталған деректері ғана сақталады. Алдымен студенттің ID нөмірі мен жеке деректерін жойыңыз.
+Please provide a nonempty table up to 5 MB.	Загрузите непустую таблицу до 5 МБ.	Бос емес кесте жүктеңіз (5 МБ дейін).
+Reading subjects and checking grades…	Распознаём предметы и проверяем оценки…	Пәндер оқылып, бағалар тексерілуде…
+Reload before importing.	Перед импортом обновите страницу.	Импорт алдында бетті жаңартыңыз.
+Subject	Предмет	Пән
+Term	Триместр	Триместр
+Percent	Процент	Пайыз
+Letter	Буква	Әріп
+Points	Баллы	Балл
+Review transcript	Проверка транскрипта	Транскриптті тексеру
+Add subject	Добавить предмет	Пән қосу
+GPA uses credit-weighted points.	GPA учитывает вес предмета в кредитах.	GPA пәннің кредит санын ескереді.
+I checked these rows. Replace my current {0} course entries and use this GPA for scenarios.	Я проверил(а) строки. Заменить текущие записи ({0}) и использовать новый GPA в сценариях.	Жолдарды тексердім. Қазіргі жазбаларды ({0}) ауыстырып, жаңа GPA мәнін сценарийлерде қолдануға келісемін.
+Cancel	Отмена	Бас тарту
+Confirm import	Подтвердить импорт	Импортты растау
+Remove subject	Удалить предмет	Пәнді жою
+Repeated subject in the same term.	Повтор предмета в одном триместре.	Пән бір триместрде қайталанған.
+Complete or correct the highlighted fields.	Заполните или исправьте выделенные поля.	Белгіленген өрістерді толтырыңыз немесе түзетіңіз.
+Check letter grades against points. Points determine the GPA.	Сравните буквенные оценки с баллами. GPA рассчитывается по баллам.	Әріптік бағаларды балдармен салыстырыңыз. GPA балдар бойынша есептеледі.
+Document GPA is {0}. Check the imported rows.	GPA в документе — {0}. Проверьте строки.	Құжаттағы GPA — {0}. Жолдарды тексеріңіз.
+Term {0} GPA is {1}. Check the imported rows.	GPA за триместр {0} — {1}. Проверьте строки.	{0}-триместрдегі GPA — {1}. Жолдарды тексеріңіз.
+Include between 1 and 300 subjects.	Нужно от 1 до 300 предметов.	1–300 пән енгізіңіз.
+Subjects	Предметы	Пәндер
+Calculated GPA	Расчётный GPA	Есептелген GPA
+Document GPA	GPA в документе	Құжаттағы GPA
+Review the values below. Edit any cell to recalculate.	Проверьте данные ниже. При изменении ячейки GPA пересчитается.	Төмендегі деректерді тексеріңіз. Ұяшық өзгерсе, GPA қайта есептеледі.
+Imported {0} subjects	Загружено предметов — {0}	{0} пән жүктелді
+Choose a different username.	Выберите другой логин.	Басқа логин таңдаңыз.
+Try again in one minute.	Повторите через минуту.	Бір минуттан соң қайталаңыз.
+Sign in again.	Войдите снова.	Қайта кіріңіз.
+This workspace belongs to another account.	Этот кабинет принадлежит другому аккаунту.	Бұл кабинет басқа аккаунтқа тиесілі.
+Your profile changed. Reload before saving.	Профиль изменён. Обновите страницу перед сохранением.	Профиль өзгерді. Сақтамас бұрын бетті жаңартыңыз.
+Reload the latest record before asking.	Обновите данные перед вопросом.	Сұрақ қояр алдында деректерді жаңартыңыз.
+Enter an academic question.	Задайте вопрос об учёбе.	Оқуға қатысты сұрақ қойыңыз.
+Your data changed. Reload and ask again.	Данные изменились. Обновите страницу и повторите вопрос.	Деректер өзгерді. Бетті жаңартып, қайта сұраңыз.
+Your record changed. Reload before planning.	Данные изменились. Обновите страницу перед планированием.	Деректер өзгерді. Жоспарлау алдында бетті жаңартыңыз.
+Start after the last graded trimester.	Начните после последнего триместра с оценками.	Бағасы бар соңғы триместрден кейін бастаңыз.
+Incorrect username or password.	Неверный логин или пароль.	Логин немесе құпиясөз қате.
+Another tab saved changes. Reload before editing.	Изменения сохранены в другой вкладке. Обновите страницу.	Басқа қойындыда өзгерістер сақталды. Бетті жаңартыңыз.
+Confirm a saved draft with unique courses.	Подтвердите черновик без повторяющихся предметов.	Пәндері қайталанбайтын жобаны растаңыз.
+Save a draft first.	Сначала сохраните черновик.	Алдымен жобаны сақтаңыз.
+Select a file up to 5 MB.	Выберите файл до 5 МБ.	5 МБ дейінгі файлды таңдаңыз.
+Cannot read this file. Try an unlocked text PDF or paste the table.	Не удалось прочесть файл. Используйте текстовый PDF без пароля или вставьте таблицу.	Файл оқылмады. Құпиясөзсіз мәтіндік PDF таңдаңыз немесе кестені қойыңыз.
+Resolve any outstanding draft or reload the latest record first.	Завершите работу с черновиком или обновите страницу.	Жобаны аяқтаңыз немесе бетті жаңартыңыз.
+Check subject {0} for an empty name, duplicate or invalid points.	Проверьте название, повторы и баллы предмета {0}.	{0}-пәннің атауын, қайталануын және балын тексеріңіз.
+Use a PDF of 1–20 pages.	Нужен PDF на 1–20 страниц.	1–20 беттік PDF қолданыңыз.
+Image-only PDF page. Export a text PDF or paste the table.	В PDF есть страница без текста. Загрузите текстовый PDF или вставьте таблицу.	PDF бетінде тек сурет бар. Мәтіндік PDF жүктеңіз немесе кестені қойыңыз.
+Workbook exceeds the expanded size limit.	Книга Excel слишком велика после распаковки.	Excel файлы ашылғанда көлемі шектен асады.
+Export just the transcript table.	Экспортируйте только таблицу транскрипта.	Тек транскрипт кестесін экспорттаңыз.
+Choose PDF, XLSX, UTF-8 CSV, TSV or TXT.	Выберите PDF, XLSX, CSV в UTF-8, TSV или TXT.	PDF, XLSX, UTF-8 CSV, TSV немесе TXT таңдаңыз.
+Maximum file size is 5 MB.	Максимальный размер файла — 5 МБ.	Файл көлемінің шегі — 5 МБ.
+Import up to 300 subjects and 2,000 lines.	До 300 предметов и 2000 строк.	300 пәнге және 2000 жолға дейін.
+Check line {0}. A numbered row could not be read.	Проверьте строку {0}. Не удалось её прочесть.	{0}-жолды тексеріңіз. Оны оқу мүмкін болмады.
+Check numbering near subject {0}.	Проверьте нумерацию у предмета {0}.	{0}-пәннің жанындағы нөмірлерді тексеріңіз.
+Check the subject title in row {0}.	Проверьте название в строке {0}.	{0}-жолдағы пән атауын тексеріңіз.
+No AITU rows found. Include the row number, subject, credits, percent, letter and grade points.	Строки AITU не найдены. Укажите номер, предмет, кредиты, процент, букву и баллы.	AITU жолдары табылмады. Нөмір, пән, кредит, пайыз, әріп және балды көрсетіңіз.
+Some trimester summaries were missing. Enter the trimester for each unassigned subject.	Нет итогов за некоторые триместры. Заполните пропущенные номера триместров.	Кейбір триместр қорытындылары жоқ. Жетіспейтін триместр нөмірлерін енгізіңіз.
+Import up to 300 subjects.	Можно загрузить до 300 предметов.	300 пәнге дейін жүктеуге болады.
+Check the planning window and remaining courses.	Проверьте период и оставшиеся предметы.	Мерзім мен қалған пәндерді тексеріңіз.
+Invalid prerequisite or elective for {0}	Проверьте пререквизит или предмет по выбору для {0}	{0} пререквизитін немесе таңдау пәнін тексеріңіз
+Invalid placement. Refresh the audit.	Некорректное распределение. Обновите проверку плана.	Бөлініс дұрыс емес. Жоспарды қайта тексеріңіз.
+Check the entered values.	Проверьте введённые значения.	Енгізілген мәндерді тексеріңіз.
+Not saved.	Не сохранено.	Сақталмады.
+Reload to recover the last saved version.	Обновите страницу для восстановления последней версии.	Соңғы нұсқаны қалпына келтіру үшін бетті жаңартыңыз.
+Sign out failed. Please retry.	Не удалось выйти. Повторите попытку.	Шығу мүмкін болмады. Қайталап көріңіз.
+Reload your latest confirmed record first.	Сначала обновите подтверждённые данные.	Алдымен расталған деректерді жаңартыңыз.
+Reload your latest record.	Обновите данные.	Деректерді жаңартыңыз.
+Failed to fetch	Нет связи с сервером	Сервермен байланыс жоқ
+Master’s & grants	Магистратура и гранты	Магистратура және гранттар
+Personal review	Анализ успеваемости	Үлгерімді талдау
+GPA & plan	GPA и план	GPA және жоспар
+Graduation	Выпуск	Оқуды аяқтау
+Prerequisites	Пререквизиты	Пререквизиттер
+Update the review before using this recommendation.	Обновите анализ перед использованием рекомендации.	Ұсынысты қолданбас бұрын талдауды жаңартыңыз.
+Local	Локально	Жергілікті
+Model offline	Модель недоступна	Модель қолжетімсіз
+calculations only	только расчёты	тек есептеулер
+Rev {0}	Версия {0}	{0}-нұсқа
+Earlier snapshot	Устаревшие данные	Ескі деректер
+Ask again for updated advice.	Задайте вопрос повторно для обновления совета.	Жаңа кеңес алу үшін қайта сұраңыз.
+Sources checked {0}	Источники проверены {0}	Дереккөздер тексерілген күн — {0}
+Open a programme below for official links.	Откройте программу ниже для перехода к источникам.	Ресми сілтемелер үшін төмендегі бағдарламаны ашыңыз.
+{0} checks	Проверок — {0}	Тексеру саны — {0}
+{0} s	{0} с	{0} с
+View details	Подробнее	Толығырақ
+Request #{0}	Запрос №{0}	Сұрау №{0}
+Plan version {0}	Версия плана {0}	Жоспар нұсқасы — {0}
+Local calculations	Локальные расчёты	Жергілікті есептеулер
+Private workspace	Личный кабинет	Жеке кабинет
+Local language model and academic tools	Локальная языковая модель и учебные инструменты	Жергілікті тілдік модель және оқу құралдары
+Clear history	Очистить историю	Тарихты тазалау
+Credits matched	Зачтено кредитов	Есептелген кредиттер
+Where should we start, {0}?	С чего начнём, {0}?	Неден бастаймыз, {0}?
+Ask in English, Russian or Kazakh. I can check your confirmed grades, degree requirements and proposed schedule.	Задавайте вопросы на русском, казахском или английском. Я могу проверить оценки, требования к выпуску и учебный план.	Қазақ, орыс немесе ағылшын тілінде сұраңыз. Бағаларыңызды, бітіру талаптарын және оқу жоспарын тексере аламын.
+Checking your confirmed record…	Проверяю подтверждённые данные…	Расталған деректер тексерілуде…
+Question	Вопрос	Сұрақ
+Ask a question about your studies…	Задайте вопрос об учёбе…	Оқу туралы сұрақ қойыңыз…
+Send	Отправить	Жіберу
+Local processing	Локальная обработка	Жергілікті өңдеу
+Last 30 exchanges shown. Avoid personal identifiers. Check official decisions with AITU.	Показаны последние 30 диалогов. Не вводите личные данные. Уточняйте официальные решения в AITU.	Соңғы 30 сұрақ пен жауап көрсетілген. Жеке мәліметтерді енгізбеңіз. Ресми шешімдерді AITU-дан нақтылаңыз.
+Reload the saved record first.	Сначала обновите данные.	Алдымен деректерді жаңартыңыз.
+Try the direct academic tools above.	Попробуйте инструменты выше.	Жоғарыдағы құралдарды қолданып көріңіз.
+Clear advisor history?	Очистить историю консультаций?	Кеңес тарихын тазалау керек пе?
+This removes all saved AI Advisor messages for this account. Your transcript and plan are unchanged.	Все сообщения эдвайзера в этом аккаунте будут удалены. Транскрипт и план сохранятся.	Осы аккаунттағы кеңес тарихы жойылады. Транскрипт пен жоспар сақталады.
+Unable to clear history. Please retry.	Не удалось удалить историю. Попробуйте ещё раз.	Тарихты жою мүмкін болмады. Қайталап көріңіз.
+Overall	Общий балл	Жалпы балл
+Writing	Письмо	Жазылым
+Reading	Чтение	Оқылым
+Listening	Аудирование	Тыңдалым
+Speaking	Устная речь	Айтылым
+CT total	Итого КТ	КТ балы
+Language	Язык	Тіл
+Foreign language	Иностранный язык	Шет тілі
+Subject 1	Предмет 1	1-пән
+Subject 2	Предмет 2	2-пән
+Readiness	Готовность	Дайындық
+All subjects	Все направления	Барлық бағыт
+Software engineering	Разработка ПО	Бағдарламалық инженерия
+Data science	Наука о данных	Деректер ғылымы
+Artificial intelligence	Искусственный интеллект	Жасанды интеллект
+Cybersecurity	Кибербезопасность	Киберқауіпсіздік
+State grant competition	Конкурс на госгрант	Мемлекеттік грант конкурсы
+NU financial support	Финансирование NU	NU қаржылай қолдауы
+Excellence tuition waiver	Льгота на обучение Excellence	Excellence оқу ақысы жеңілдігі
+5 Jan 2027	5 янв. 2027	2027 ж. 5 қаңтар
+Deadline TBA	Срок уточняется	Мерзімі нақтылануда
+Annual CT windows	Периоды регистрации на КТ	КТ тіркелу кезеңдері
+{0} related subjects	Профильных предметов — {0}	Бейінді пәндер — {0}
+Preferred field	Направление интереса	Таңдаған бағыт
+Add a confirmed transcript for subject matches.	Для сравнения дисциплин подтвердите транскрипт.	Пәндерді салыстыру үшін транскриптті растаңыз.
+{0} scores below minimum	Ниже минимума — {0}	Шектен төмен — {0}
+Listed score checks met	Минимальные баллы набраны	Шекті балдар жиналды
+{0} scores to verify	Осталось проверить — {0}	Тексеру қажет — {0}
+Details	Подробнее	Толығырақ
+Saved	В избранном	Таңдаулы
+Save	Сохранить	Сақтау
+Edit profile	Изменить профиль	Профильді өзгерту
+Master’s preparation	Подготовка к магистратуре	Магистратураға дайындық
+2027 intake	Приём 2027 года	2027 жылғы қабылдау
+{0} programmes	Программ — {0}	{0} бағдарлама
+3 universities	3 университета	3 университет
+Bachelor credits left	Осталось кредитов	Қалған кредиттер
+Interest	Интересы	Қызығушылық
+Destination	Страна	Ел
+All countries	Все страны	Барлық ел
+Kazakhstan	Казахстан	Қазақстан
+Finland	Финляндия	Финляндия
+Explore	Программы	Бағдарламалар
+Deadlines	Сроки	Мерзімдер
+How matches work	Как работает подбор	Іріктеу тәсілі
+Save a programme from Explore to keep its checklist here.	Добавьте программу в избранное, чтобы сохранить список подготовки.	Дайындық тізімін сақтау үшін бағдарламаны таңдаулыға қосыңыз.
+Local catalogue. Verify deadlines and funding conditions with each university. Matches do not predict admission.	Локальный каталог. Сверяйте сроки и условия финансирования с вузом. Подбор не гарантирует поступление.	Жергілікті каталог. Мерзім мен қаржыландыру шарттарын университеттен нақтылаңыз. Іріктеу оқуға түсуге кепілдік бермейді.
+Forma compares each programme with up to five related courses in your confirmed Degree Audit. Each match contributes one point plus its grade divided by four. Your preferred field adds three points.	Forma сопоставляет программу с пятью профильными предметами из вашего плана. За совпадение начисляется один балл плюс четверть оценки. Выбранное направление добавляет три балла.	Forma әр бағдарламаны расталған жоспардағы беске дейінгі бейінді пәнмен салыстырады. Әр сәйкестікке бір балл және бағаның төрттен бірі қосылады. Таңдалған бағыт үш балл қосады.
+Closed programmes and known score gaps are ranked lower. Missing scores are marked unknown. These subject links are planning suggestions, not official prerequisites.	Программы с закрытым приёмом или недостаточными баллами показаны ниже. Пропуски отмечены отдельно. Связи с предметами рекомендательные.	Қабылдау аяқталған немесе балл жеткіліксіз бағдарламалар төмен көрсетіледі. Белгісіз балдар бөлек белгіленеді. Пәндер арасындағы байланыс ұсыныс ретінде берілген.
+Check admission rules, funding eligibility and dates directly before applying. The dates tab shows all three universities. The saved list is independent of the country filter.	Перед подачей уточните условия приёма, финансирования и сроки. Сроки показаны для всех трёх вузов. Фильтр стран не влияет на избранное.	Өтінім алдында қабылдау шарттарын, қаржыландыруды және мерзімдерді тексеріңіз. Мерзімдер үш университетке де көрсетілген. Ел сүзгісі таңдаулыларға әсер етпейді.
+Check the scores. The CT sections must add up to the total.	Проверьте баллы. Сумма разделов КТ должна совпадать с итогом.	Балдарды тексеріңіз. КТ бөлімдерінің қосындысы жалпы балға тең болуы керек.
+Application profile	Анкета поступающего	Талапкер сауалнамасы
+Scores are optional. Leave unknown results blank. Your GPA comes from confirmed grades.	Укажите только известные результаты. GPA рассчитан по подтверждённым оценкам.	Тек белгілі нәтижелерді енгізіңіз. GPA расталған бағалардан есептеледі.
+NU funding route	Категория для NU	NU санаты
+Not set	Не указано	Көрсетілмеген
+Kazakh citizen	Гражданин РК	ҚР азаматы
+International applicant	Иностранный кандидат	Шетелдік үміткер
+Aalto tuition status	Оплата в Aalto	Aalto оқу ақысы
+Not sure	Неизвестно	Белгісіз
+Fee-paying	Платное обучение	Ақылы оқу
+Fee-exempt	Освобождение от оплаты	Төлемнен босатылған
+Comprehensive testing	Комплексное тестирование	Кешенді тестілеу
+Profiles are saved only to your Forma account. No application is submitted.	Профиль хранится только в Forma. Заявка не отправляется.	Профиль тек Forma аккаунтында сақталады. Өтінім жіберілмейді.
+Save profile	Сохранить профиль	Профильді сақтау
+Profile updated	Профиль обновлён	Профиль жаңартылды
+Save programme	Сохранить программу	Бағдарламаны сақтау
+Edit scores	Изменить баллы	Балдарды өзгерту
+Why this match	Почему эта программа	Неліктен осы бағдарлама
+No related confirmed courses found.	Совпадений среди подтверждённых предметов нет.	Расталған пәндер арасында сәйкестік жоқ.
+Entry requirements	Условия поступления	Қабылдау талаптары
+Met	Выполнено	Орындалды
+Below	Ниже нормы	Жеткіліксіз
+Unknown	Нет данных	Дерек жоқ
+Numeric checks only. Verify alternative tests, exemptions and eligibility with admissions.	Проверены только числовые пороги. Уточните альтернативные экзамены, льготы и допуск в приёмной комиссии.	Тек шекті балдар тексеріледі. Балама емтихандарды, жеңілдіктерді және талаптарды қабылдау комиссиясынан нақтылаңыз.
+Preparation	Подготовка	Дайындық
+Starter checklist. Check all official documents for your route.	Предварительный список. Сверьте его с официальными требованиями.	Алдын ала тізім. Ресми талаптармен салыстырыңыз.
+Official sources	Официальные источники	Ресми дереккөздер
+Ask about this programme	Спросить о программе	Бағдарлама туралы сұрау
+Annual window	Ежегодный график	Жылдық кесте
+Open	Приём открыт	Қабылдау ашық
+Closed	Приём завершён	Қабылдау аяқталды
+Upcoming	Приём ещё не начался	Қабылдау әлі басталмады
+TBA	Срок уточняется	Мерзімі нақтылануда
+Application deadline not specified in the announcement. Check the admissions portal.	Срок подачи пока не объявлен. Проверьте портал приёма.	Өтінім мерзімі әлі жарияланбаған. Қабылдау порталын тексеріңіз.
+Summer CT registration 1 Jun–8 Jul, winter 28 Oct–10 Nov. Annual guidance only. Confirm 2027 dates.	Регистрация на КТ летом с 1 июня по 8 июля, зимой с 28 октября по 10 ноября. Это ежегодный ориентир. Уточните даты на 2027 год.	КТ-ға жазғы тіркелу 1 маусымнан 8 шілдеге дейін, қысқы тіркелу 28 қазаннан 10 қарашаға дейін. Бұл жыл сайынғы бағдар. 2027 жылғы күндерді нақтылаңыз.
+Application and waiver request by 5 Jan 2027, 23:59 UTC+2 (6 Jan, 02:59 Astana). Documents and language results by 12 Jan 2027, 23:59 UTC+2.	Заявка и запрос льготы до 5 января 2027, 23:59 UTC+2 (6 января, 02:59 в Астане). Документы и языковой сертификат до 12 января 2027, 23:59 UTC+2.	Өтінім мен жеңілдік сұрауы 2027 жылғы 5 қаңтар, 23:59 UTC+2 дейін (Астанада 6 қаңтар, 02:59). Құжаттар мен тіл сертификаты 2027 жылғы 12 қаңтар, 23:59 UTC+2 дейін.
+Document window closed.	Срок подачи документов истёк.	Құжат қабылдау аяқталды.
+Higher education diploma. Comprehensive testing (CT) includes algorithms and data structures, and databases. Check test exemptions separately.	Диплом о высшем образовании. В КТ входят алгоритмы и структуры данных, базы данных. Уточните условия освобождения от экзамена.	Жоғары білім дипломы. КТ алгоритмдер мен деректер құрылымдарын және дерекқорларды қамтиды. Тесттен босату шарттарын нақтылаңыз.
+State educational grant	Государственный образовательный грант	Мемлекеттік білім гранты
+CT-based competition. Meeting thresholds allows consideration, not an award. Confirm quotas and grant filing dates separately.	Конкурс по итогам КТ. Проходной балл даёт право участвовать без гарантии гранта. Уточните квоты и сроки отдельно.	КТ нәтижелері бойынша конкурс. Шекті балл конкурсқа қатысуға мүмкіндік береді. Грантқа кепілдік жоқ. Квота мен мерзімдерді нақтылаңыз.
+Bachelor’s degree or equivalent. Final-year applicants can submit a current official transcript. TOEFL equivalents or discretionary English exemptions may apply. GRE/GMAT optional.	Диплом бакалавра или эквивалент. Выпускники могут подать текущий официальный транскрипт. Возможен эквивалент TOEFL или освобождение от экзамена по английскому. GRE/GMAT необязателен.	Бакалавр дипломы немесе баламасы. Соңғы курс студенттері қазіргі ресми транскриптін ұсына алады. TOEFL баламасы немесе ағылшын емтиханынан босату қарастырылуы мүмкін. GRE/GMAT міндетті емес.
+Apply via the financial support competition. NU educational grant for eligible Kazakh citizens. International applicants should check separate scholarship routes. Selection is competitive.	Финансирование предоставляется по конкурсу. Подходящим гражданам РК доступен грант NU. Иностранным кандидатам стоит проверить отдельные стипендии.	Қаржыландыру конкурс арқылы беріледі. Талапқа сай ҚР азаматтарына NU гранты қарастырылған. Шетелдік үміткерлер бөлек стипендияларды тексере алады.
+Relevant bachelor’s degree awarded by 31 July 2027. Excellent academic results assessed in context. Check maths, programming, algorithms, databases, theory of computation, operating systems, networks, distributed systems and software engineering.	Профильный диплом бакалавра до 31 июля 2027 года. Высокая успеваемость оценивается с учётом программы. Проверьте математику, программирование, алгоритмы, базы данных, теорию вычислений, ОС, сети, распределённые системы и программную инженерию.	Тиісті бакалавр дипломы 2027 жылғы 31 шілдеге дейін берілуі тиіс. Жоғары үлгерім бағдарламаға сай бағаланады. Математика, бағдарламалау, алгоритмдер, дерекқорлар, есептеу теориясы, операциялық жүйелер, желілер, үлестірілген жүйелер мен бағдарламалық инженерияны тексеріңіз.
+limited competitive tuition waivers for eligible fee-paying applicants. Request on the programme application. Budget separately for living costs.	Ограниченное число льгот на оплату обучения по конкурсу. Запросите льготу при подаче заявки. Расходы на проживание оплачиваются отдельно.	Ақылы оқуға берілетін жеңілдіктер саны шектеулі. Конкурсқа қатысу үшін өтінімде көрсетіңіз. Тұру шығындарын бөлек жоспарлаңыз.
+Below a listed CT minimum. Check a retake or exemption.	Балл ниже порога КТ. Уточните возможность пересдачи или освобождения.	КТ балы шектен төмен. Қайта тапсыру немесе босату мүмкіндігін тексеріңіз.
+Complete the CT scores to check competition thresholds.	Введите недостающие результаты КТ для проверки порогов.	Шекті балдарды тексеру үшін жетіспейтін КТ нәтижелерін енгізіңіз.
+Listed CT thresholds met. Verify grant competition registration.	Пороги КТ выполнены. Уточните регистрацию на конкурс грантов.	КТ шектері орындалды. Грант конкурсына тіркелуді тексеріңіз.
+Check the competitive Abay Kunanbayev scholarship and citizenship-based awards.	Проверьте стипендию имени Абая Кунанбаева и программы для вашей страны.	Абай Құнанбайұлы атындағы стипендия мен азаматтыққа байланысты бағдарламаларды тексеріңіз.
+Check the NU educational grant through the financial support route.	Рассмотрите образовательный грант NU через конкурс финансирования.	Қаржыландыру конкурсы арқылы NU білім грантын қарастырыңыз.
+Select your applicant route to narrow the funding options.	Укажите категорию поступающего для подбора финансирования.	Қаржыландыруды іріктеу үшін үміткер санатын көрсетіңіз.
+The application period for this waiver has closed.	Срок подачи на льготу истёк.	Жеңілдікке өтінім қабылдау аяқталды.
+Fee-exempt applicants cannot apply for this tuition waiver.	При освобождении от оплаты эта льгота недоступна.	Төлемнен босатылғандар бұл жеңілдікке өтініш бере алмайды.
+Check the waiver option on the application before the deadline.	Проверьте пункт о льготе в заявке до окончания приёма.	Қабылдау аяқталғанға дейін өтінімдегі жеңілдікті тексеріңіз.
+First confirm whether tuition fees apply to you.	Сначала уточните, нужно ли вам платить за обучение.	Алдымен оқу ақысын төлеу қажет пе екенін нақтылаңыз.
+Admission & CT	Приём и КТ	Қабылдау және КТ
+Programme codes	Коды программ	Бағдарлама кодтары
+CT format	Формат КТ	КТ форматы
+SCAI requirements	Требования SCAI	SCAI талаптары
+2027 dates	Сроки 2027	2027 жылғы мерзімдер
+Financial support	Финансирование	Қаржыландыру
+Scholarships	Стипендии	Стипендиялар
+International awards	Международные стипендии	Халықаралық стипендиялар
+Programme	Программа	Бағдарлама
+Programme & funding	Программа и финансирование	Бағдарлама және қаржыландыру
+English	Английский язык	Ағылшын тілі
+Diploma with supplement and copies	Диплом с приложением и копии	Диплом, қосымшасы және көшірмелері
+ID, photos and medical form 075	Удостоверение, фотографии и справка 075	Жеке куәлік, фотосуреттер және 075 анықтамасы
+CT certificate or accepted alternative	Сертификат КТ или допустимая замена	КТ сертификаты немесе қабылданатын баламасы
+Upload in My DU and arrange original documents	Загрузить документы в My DU и подготовить оригиналы	My DU жүйесіне жүктеп, түпнұсқаларды дайындау
+Verify the full list and grant competition dates	Проверить полный список и даты конкурса грантов	Толық тізім мен грант конкурсының күндерін тексеру
+Official transcript and degree status	Официальный транскрипт и подтверждение статуса обучения	Ресми транскрипт және оқу мәртебесі
+English test report or exemption evidence	Сертификат по английскому или подтверждение освобождения	Ағылшын тілі сертификаты немесе емтиханнан босату құжаты
+Check referee requests and programme documents	Проверить рекомендации и документы программы	Ұсынымдар мен бағдарлама құжаттарын тексеру
+Select financial support route	Выбрать вариант финансовой поддержки	Қаржыландыру түрін таңдау
+Complete application and verify submission	Заполнить заявку и проверить отправку	Өтінімді толтырып, жіберілгенін тексеру
+Official transcript and degree documents	Официальный транскрипт и документы об образовании	Ресми транскрипт пен білім туралы құжаттар
+CV and motivation letter in English	Резюме и мотивационное письмо на английском	Ағылшын тілінде түйіндеме және уәждемелік хат
+AI-use declaration	Декларация об использовании ИИ	ЖИ қолдану туралы декларация
+English evidence sent by deadline	Подтверждение знания английского до дедлайна	Ағылшын тілі сертификатын мерзімінде жіберу
+Check tuition liability and request waiver on application	Проверить платность обучения и запросить льготу	Оқу ақысының шарттарын тексеріп, жеңілдік сұрау
+Check general and country-specific attachments	Проверить общие требования и приложения по стране	Жалпы және елге қатысты қосымшаларды тексеру
+Check failed	Ошибка проверки	Тексеру орындалмады
+Confirm the grade and credits of each course before calculating GPA.	Для GPA нужны оценки и кредиты по каждому предмету.	GPA есептеу үшін әр пәннің бағасы мен кредитін растаңыз.
+Add grades and credits.	Добавьте оценки и кредиты.	Бағалар мен кредиттерді қосыңыз.
+No graded courses yet.	Нет оценок.	Бағалар әлі жоқ.
+graded credits.	кредитов с оценками.	бағаланған кредит.
+Check failed attempts and the repeat policy for	Уточните правила пересдачи для	Қайта тапсыру шарттарын тексеріңіз —
+credits	кр.	кредит
+Highest and lowest course points	Высший и низший баллы	Пәндер бойынша ең жоғары және ең төмен балдар
+Give a target GPA and future credits, e.g. “GPA 3.30 over 30 credits”.	Укажите целевой GPA и будущие кредиты.	Мақсатты GPA мен алдағы кредиттерді көрсетіңіз. Мысалы, «GPA 3.30, 30 кредит».
+Required average ≥	Требуемый средний балл ≥	Қажетті орташа балл ≥
+Maximum	Максимум	Ең жоғары балл
+without grade replacement.	без замены оценок.	бағаларды өзгертпегенде.
+Compare two future grade scenarios at the same credit load.	Сравните два сценария оценок с равными кредитами.	Кредит саны бірдей екі баға сценарийін салыстырыңыз.
+Entries not counted	Не зачтено записей	Есептелмеген жазбалар
+Review Not counted before scheduling, especially transferred subjects.	Проверьте незачтённые предметы, особенно перенесённые.	Алдымен есептелмеген пәндерді, әсіресе ауыстырылған пәндерді тексеріңіз.
+Outstanding	Осталось пройти	Қалған пәндер
+Verify the remaining requirements and alternatives against your intake curriculum.	Сверьте оставшиеся требования с учебным планом.	Қалған талаптар мен баламаларды өз жылыңыздың оқу жоспарымен салыстырыңыз.
+Confirm graduation eligibility with the university.	Уточните допуск к выпуску в вузе.	Оқуды аяқтау мүмкіндігін университеттен нақтылаңыз.
+Provisional audit	Предварительная проверка	Алдын ала тексеру
+The saved plan is outdated.	Сохранённый план устарел.	Сақталған жоспар ескірді.
+No plan saved yet.	Нет сохранённого плана.	Сақталған жоспар жоқ.
+Build a plan from the current audit and check course availability.	Составьте план и проверьте доступность дисциплин.	Тексеру нәтижесі бойынша жоспар құрып, пәндердің қолжетімділігін тексеріңіз.
+Conditions unverified by AITU. Term loads	Условия не подтверждены AITU. Нагрузка по триместрам	Шарттарды AITU растаған жоқ. Триместрлік жүктеме
+Review the course restrictions and move the blocked course or rebuild the plan.	Проверьте ограничения и перенесите предмет или пересоберите план.	Шектеулерді тексеріп, пәнді жылжытыңыз немесе жоспарды қайта құрыңыз.
+Check the requirements for	Уточните условия для	Талаптарын нақтылаңыз —
+No conflicts under the selected rules.	Конфликтов по выбранным правилам нет.	Таңдалған ережелер бойынша қайшылық жоқ.
+requires	требуется	алдымен қажет
+none	нет	жоқ
+offered	доступность	өтетін мерзімі
+Keep this sequence	Сохраните порядок	Ретін сақтаңыз
+Verify workload and dates with your advisor before registration.	Уточните нагрузку и сроки у эдвайзера до регистрации.	Тіркелмес бұрын жүктеме мен күндерді эдвайзерден нақтылаңыз.
+Enter the coursework score, final weight and target in Grade calculator. Transcript GPA does not specify assessment weights.	Введите балл, вес экзамена и цель в калькуляторе оценок.	Баға калькуляторына триместр балын, емтихан үлесін және мақсатты бағаны енгізіңіз. Транскрипттегі GPA бағалау үлестерін көрсетпейді.
+Open the minimum final score calculator.	Откройте калькулятор оценок.	Емтиханға қажетті ең төменгі балл калькуляторын ашыңыз.
+No verified policy for this intake. Ask the registrar. GPA alone cannot establish scholarship eligibility or repeat rules.	Уточните правила в офисе регистратора.	Бұл қабылдау жылына расталған ереже жоқ. Тіркеуші кеңсесінен нақтылаңыз. Тек GPA бойынша шәкіртақы немесе қайта тапсыру шарттарын анықтау мүмкін емес.
+Ask about GPA, remaining subjects or a trimester plan.	Спросите про GPA, оставшиеся предметы или план.	GPA, қалған пәндер немесе триместрлік жоспар туралы сұраңыз.
+Unconfirmed edits are excluded.	Изменения из черновика не учтены.	Расталмаған өзгерістер есепке алынбады.
+2027 shortlist by subjects and interests. Admission and funding are competitive.	Подбор на 2027 год по предметам и интересам.	2027 жылға пәндер мен қызығушылықтар бойынша іріктеу. Қабылдау мен қаржыландыру конкурстық негізде өтеді.
+No field match here. These are alternatives.	Нет совпадений по направлению. Ниже альтернативы.	Бұл бағытта сәйкестік жоқ. Төменде баламалар берілген.
+No subject matches yet. Confirm your transcript and set your interests.	Подтвердите транскрипт и укажите интересы.	Пәндер бойынша сәйкестік жоқ. Транскриптті растап, қызығушылықтарыңызды көрсетіңіз.
+Remaining bachelor credits in the audit	Осталось кредитов бакалавриата	Бакалавриатта қалған кредиттер
+Check	Проверьте	Тексеріңіз
+Listed score checks met. Verify remaining conditions.	Баллы достаточны. Проверьте остальные требования.	Шекті балдар орындалды. Қалған шарттарды тексеріңіз.
+Applications closed.	Приём завершён.	Қабылдау аяқталды.
+Next item	Следующий шаг	Келесі қадам
+Checklist complete. Confirm submission.	Список выполнен. Проверьте отправку заявки.	Тізім орындалды. Өтінімнің жіберілгенін тексеріңіз.
+Profile	Профиль	Профиль
+Recommendations	Рекомендации	Ұсыныстар
+{0} ms	{0} мс	{0} мс
+ok	выполнено	орындалды
+failed	ошибка	қате
+grades	оценки	бағалар
+masters	магистратура	магистратура
+degree	проверка плана	жоспарды тексеру
+schedule	расписание	кесте
+policy	правила	ережелер
+final_exam	экзамен	емтихан
+{0} credits × {1}	{0} кр. × {1}	{0} кредит × {1}
+revision {0}	версия {0}	{0}-нұсқа

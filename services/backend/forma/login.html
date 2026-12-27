@@ -1,0 +1,40 @@
+<style>
+#gate{position:fixed;inset:0;overflow:auto;background:linear-gradient(130deg,#e7e3ef,#f7f7fb 62%,#e2eef5);display:grid;place-items:center;padding:24px;z-index:1000;color:#202027}
+#gate[hidden]{display:none}
+#signin{display:grid;grid-template-columns:1fr 1fr;max-width:920px;width:100%;background:white;padding:12px;border-radius:26px;box-shadow:0 18px 70px #35224e12}
+#signin article{padding:42px 46px;display:grid;gap:17px;align-content:center}
+#signin h1{font-size:32px;letter-spacing:-1.2px;margin:12px 0 5px}
+#signin label{display:grid;gap:7px;font-weight:550;font-size:14px}
+#signin input,#signin .btn{height:46px;border-radius:12px;width:100%;justify-content:center}
+#signin input{padding:0 14px;border:1px solid #dddce5;background:white}
+#signin p{line-height:1.55;font-size:14px;color:#646371}
+#signin .badgeF{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.8px}
+#signin section{background:linear-gradient(160deg,#eeebf6,#e3e3f9 45%,#f6f4fa);border-radius:18px;padding:44px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#signin section div{background:white;padding:12px;border-radius:15px;display:flex;align-items:center;gap:14px;font-weight:600;box-shadow:0 6px 22px #4c41750a}
+#signin section div:nth-of-type(2){margin-left:22px;margin-right:-10px}
+#signin section small{display:block;font-size:12px;margin-top:5px;font-weight:400;color:#616170}
+#signin section b{border-radius:10px;padding:15px;display:flex}
+#signin section h2{font-size:25px;margin-bottom:10px;letter-spacing:-.7px}
+#switcher{font-weight:600;text-align:center;justify-content:center}
+#loginError{color:#9f3442;font-size:14px}
+#loginError:empty,#sync:empty{display:none}
+#sync{position:fixed;bottom:16px;right:16px;padding:12px 16px;background:#202027;color:white;border-radius:14px;z-index:950}
+@media(max-width:760px){#signin{grid-template-columns:1fr;max-width:440px}#signin article{padding:24px 14px}#signin section{display:none}#gate{padding:14px}}
+</style>
+<div id="gate">
+<form id="signin">
+<article>
+<div class="badgeF"><span id="brandmark"></span>Forma</div>
+<div><h1 id="authTitle">Welcome back</h1><p id="subline">Sign in to your academic workspace.</p></div>
+<label>Username<input required autocomplete="username" autocapitalize="none" id="username" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" placeholder="Student username"></label>
+<label>Password<input type="password" required maxlength="128" autocomplete="current-password" id="pass" placeholder="Your password"></label>
+<div role="alert" id="loginError"></div>
+<button class="btn dark" id="submitLogin" disabled>Sign in</button>
+<button type="button" id="switcher">Create an account</button>
+</article>
+<section><small>SOFTWARE ENGINEERING &nbsp; / &nbsp; SAMPLE</small><h2>Your semester at a glance</h2>
+<div><b style="background:#cfcbfc"></b><span>Database Systems<small>CS 212 · 5 credits</small></span></div>
+<div><b style="background:#c8f5e5"></b><span>Data Structures<small>CS 203 · 5 credits</small></span></div>
+<div><b style="background:#ffedc5"></b><span>Interface Design<small>UX 205 · 5 credits</small></span></div>
+<p>Local learning environment. Use fictional records and a unique demo password.</p></section>
+</form></div><div id="sync" role="status"></div>

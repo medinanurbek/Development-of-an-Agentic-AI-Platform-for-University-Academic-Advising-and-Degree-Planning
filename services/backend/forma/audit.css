@@ -1,0 +1,11 @@
+.da .box{background:var(--tone);gap:12px}
+.da .box .bar{background:#ffffffa8}
+.da .box .bar span{background:#383550}
+.da .box small{color:#454356;font-weight:500}
+.da .box .big small{font-size:18px}
+.da .row .grow{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.da .row .right{min-width:84px}
+.da .note p{margin-top:5px}
+.da .tools{flex-wrap:wrap}
+.da .row .pill{white-space:normal}
+@media(max-width:550px){.da .row .disc{display:none}.da .row .pill{max-width:108px}.da .row small{font-size:12px}.da .box{gap:6px}}

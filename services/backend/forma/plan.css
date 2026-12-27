@@ -1,0 +1,15 @@
+.plColumns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(435px,100%),1fr));gap:18px}
+.plColumns section{border:1px solid #e6e6ec;border-radius:18px;padding:19px;min-width:0}
+.plColumns section>.bar{margin:11px 0 16px;height:6px}
+.plColumns section>.bar span{background:#575772}
+.plRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:12px}
+.plCard{background:var(--tone);text-align:left;border-radius:15px;padding:12px;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;transition:transform .15s}
+.plCard:hover{transform:translateY(-2px)}
+.plCard strong{flex:1;background:#ffffffdf;border-radius:9px;padding:12px;font-size:14px;line-height:1.4}
+.plCard small,.plCard b{font-size:12px;color:#39394a;overflow-wrap:anywhere;white-space:normal}
+.plCard .between{flex-wrap:wrap}
+.plStart{max-width:680px;margin:36px auto;padding:30px}
+.plStart p,.plTools p{line-height:1.55}
+.plTools,.plStart .chips{flex-wrap:wrap;gap:12px}
+#placement summary{cursor:pointer}
+@media(max-width:570px){.plColumns section{padding:12px}.plStart{padding:16px}.plRows{grid-template-columns:1fr}}
