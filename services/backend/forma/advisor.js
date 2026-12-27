@@ -6,6 +6,11 @@ const adviceSamples=[
  ['Graduation','Что осталось закрыть для выпуска?'],
  ['Prerequisites','Проверь пререквизиты и нагрузку по триместрам.']
 ]
+const translatedSamples={
+ en:['Recommend master’s programmes for my profile. What funding, deadlines and requirements apply?', 'Review my progress, remaining credits and plan. What should I focus on?', 'What is my GPA and are there conflicts in my plan?', 'Which graduation requirements remain?', 'Check prerequisites and the trimester workload.'],
+ kk:['Профилім бойынша магистратура бағдарламаларын ұсын. Гранттар, талаптар мен мерзімдер қандай?', 'Үлгерімімді, қалған кредиттерім мен жоспарымды талда. Неге назар аударуым керек?', 'Менің GPA көрсеткішім қандай? Жоспарымда қайшылықтар бар ма?', 'Оқуды аяқтау үшін қандай пәндер қалды?', 'Пререквизиттер мен триместрлік жүктемені тексер.']
+}
+function sampleQuestion(n){return translatedSamples[locale]?.[n]??adviceSamples[n][1]}
 function staleAnswer(turn){
  if(turn.mastersVersion!==undefined&&(turn.mastersVersion!==user.masters.version||turn.snapshot!==user.masters.snapshot||turn.asOf!==user.masters.asOf))return true
  return turn.revision!==s.rev||turn.catalogue!==user.audit.version||turn.planVersion!==(user.planner?.savedVersion??null)
@@ -40,11 +45,11 @@ function chat(){
  <div class="adStats">${[['Current GPA',stats.gpa==null?'—':fix(stats.gpa),'violet','record'],['Credits matched',user.audit.earned+' / '+user.audit.target,'mint','audit'],['Planned credits',plan?plan.credits:'—','yellow','plan']].map(([l,v,color,k])=>`<button class="${color}" onclick="go('${k}')"><small>${l}</small><strong>${v}</strong></button>`).join('')}</div>
  <div class="box adChat">
  <div id="messages" class="stack" aria-live="polite">
- ${user.conversation.length?user.conversation.map(advisorTurn).join(''):`<div class="adWelcome"><span class="disc violet">${i('chat')}</span><h2>Where should we start, ${esc(user.name)}?</h2><p>Ask in English or Russian. I can check your confirmed grades, degree requirements and proposed schedule.</p></div>`}
+ ${user.conversation.length?user.conversation.map(advisorTurn).join(''):`<div class="adWelcome"><span class="disc violet">${i('chat')}</span><h2>Where should we start, ${esc(user.name)}?</h2><p>Ask in English, Russian or Kazakh. I can check your confirmed grades, degree requirements and proposed schedule.</p></div>`}
  ${asking?'<div class="adWait">Checking your confirmed record…</div>':''}
  ${advisorNotice?'<div class="note bad">'+esc(advisorNotice)+'</div>':''}
  </div>
- <div class="chips">${adviceSamples.map(([label],n)=>btn(label,'ask(adviceSamples['+n+'][1])','','chip')).join('')}</div>
+ <div class="chips">${adviceSamples.map(([label],n)=>btn(label,'ask(sampleQuestion('+n+'))','','chip')).join('')}</div>
  <form onsubmit="event.preventDefault();ask(val('question'))" class="flex">
  <input id="question" aria-label="Question" placeholder="Ask a question about your studies…" maxlength="480" autocomplete="off" required value="${esc(advisorText)}" ${asking?'disabled':''}>
  <button class="btn dark" ${asking?'disabled':''}>${i('arrow')} Send</button></form>
@@ -58,7 +63,7 @@ async function ask(q){
  try{
   await chain
   if(failed)throw Error('Reload the saved record first.')
-  user.conversation=await api('students/'+user.id+'/advisor','POST',{question:q,version:user.version})
+  user.conversation=await api('students/'+user.id+'/advisor','POST',{question:q,version:user.version,language:locale})
   advisorText=''
  }catch(e){
   if([401,403].includes(e.status))return location.reload()

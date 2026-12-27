@@ -199,6 +199,7 @@ def profile(db, uid):
 
 class Question(Input):
     version: int
+    language: Literal["en","ru","kk"] | None = None
     question: str = Field(min_length=1,max_length=480)
 
 
@@ -218,7 +219,7 @@ def ask_advisor(uid: UUID,body: Question,request: Request):
         plan_version=db.execute("SELECT max(version) FROM degree_plans WHERE owner=%s",(uid,)).fetchone()[0]
         previous=db.execute("SELECT result FROM advisor_turns WHERE owner=%s AND id=%s",(uid,last)).fetchone()
         report=masters_view(db,uid,state)
-    result=advise(question,state,plan,previous=previous[0] if previous else None,report=report)
+    result=advise(question,state,plan,previous=previous[0] if previous else None,report=report,language=body.language)
     if any(t["tool"]=="masters" for t in result['trace']):
         result.update(mastersVersion=report['version'],snapshot=report['snapshot'],asOf=report['asOf'])
     result.update(planVersion=plan_version,catalogue=audit([],0)["version"])

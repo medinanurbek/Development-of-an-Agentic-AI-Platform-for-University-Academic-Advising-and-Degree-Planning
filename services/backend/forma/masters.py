@@ -5,6 +5,7 @@ from typing import Literal, Annotated
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from degree import audit
 from transcript import totals
+from languages import kk, translate
 
 SNAPSHOT = '2026-12-27'
 KZ = timezone(timedelta(hours=5))
@@ -172,8 +173,17 @@ def catalogue(state,prefs,now=None):
                 gpa=gpa,remaining=a['left'],cards=cards,prefs=prefs)
 
 
-def recommend(question,report,ru,previous_ids=()):
+def recommend(question,report,ru,previous_ids=(),language=None):
+    language=language or ('ru' if ru else 'en')
     q=question.lower()
+    if 'қазақстан' in q:
+        q+=' kazakhstan'
+    if 'деректер' in q:
+        q+=' data'
+    if 'бағдарламалық' in q:
+        q+=' software'
+    if 'қауіпсіз' in q:
+        q+=' security'
     schools=[k for k,pat in [('AITU',r'aitu|аиту'),('NU',r'\bnu\b|назарбаев|nazarbayev|\bв ну\b'),('Aalto',r'aalto|аалто|финлянд|finland')] if re.search(pat,q)]
     country='Kazakhstan' if re.search('казахстан|kazakhstan',q) else report['prefs']['country']
     cards=[c for c in report['cards'] if (c['school'] in schools if schools else country in ('any',c['country']))]
@@ -182,7 +192,7 @@ def recommend(question,report,ru,previous_ids=()):
         cards.sort(key=lambda c:(c['phase']=='Closed',c['focus']!=focus))
     exact=[c for c in report['cards'] if c['name'].lower() in q or (c['code'] and c['code'].lower() in q)]
     # Show a range of funding routes when the question requests grants.
-    if re.search('грант|grant|funding|scholar|дедлайн|deadline',q) and not focus and len(schools)!=1:
+    if re.search('грант|grant|funding|scholar|дедлайн|deadline|мерзім|қаржыландыр',q) and not focus and len(schools)!=1:
         first={}
         for card in cards:
             first.setdefault(card['school'],card)
@@ -195,18 +205,18 @@ def recommend(question,report,ru,previous_ids=()):
     if focus and not exact and any(c['focus']==focus for c in cards):
         selected=[c for c in cards if c['focus']==focus][:3]
     def tr(r,e):
-        return r if ru else e
+        return r if ru else kk(e) if language=='kk' else e
     head=tr('Ориентиры на 2027 год. Подбор по предметам и интересам, без прогноза зачисления.', '2027 shortlist by subjects and interests. Admission and funding are competitive.')
     if focus and not exact and not any(c['focus']==focus for c in selected):
-        head+=tr(' По этому направлению совпадений нет. Ниже альтернативы.', 'No field match here. These are alternatives.')
+        head+=' '+tr('По этому направлению совпадений нет. Ниже альтернативы.', 'No field match here. These are alternatives.')
     if not any(c['evidence'] for c in selected):
-        head+=tr(' Нет совпадений по предметам. Подтверди транскрипт и укажи интересы.', 'No subject matches yet. Confirm your transcript and set your interests.')
+        head+=' '+tr('Нет совпадений по предметам. Подтверди транскрипт и укажи интересы.', 'No subject matches yet. Confirm your transcript and set your interests.')
     lines=[head]
     if report['gpa'] is not None:
         lines.append(f"GPA {report['gpa']:.2f} · "+tr('До завершения бакалавриата по аудиту осталось кредитов','Remaining bachelor credits in the audit')+f" — {report['remaining']}.")
     for c in selected:
         evidence=', '.join(x['name'] for x in c['evidence'][:2])
-        gaps=[f"{x['label']} {x['value'] if x['value'] is not None else '?'} / ≥ {x['min']}" for x in c['checks'] if x['status']!='Met']
+        gaps=[f"{translate(x['label'],language)} {x['value'] if x['value'] is not None else '?'} / ≥ {x['min']}" for x in c['checks'] if x['status']!='Met']
         hint=tr('Проверь','Check')+' · '+', '.join(gaps) if gaps else tr('Числовые пороги выполнены. Проверь остальные условия.', 'Listed score checks met. Verify remaining conditions.')
         if c['school']=='NU' and c['checks'][0]['status']=='Met':
             hint='CGPA ≥ 2.50 ✓ · '+hint
@@ -217,5 +227,14 @@ def recommend(question,report,ru,previous_ids=()):
             funding='Aalto Excellence Scholarship.'
         pending=[d for i,d in enumerate(c['docs_ru' if ru else 'documents']) if i not in report['prefs']['done'].get(c['id'],[])]
         step=(tr('Следующий пункт','Next item')+' · '+pending[0] if pending else tr('Список отмечен. Проверь отправку заявки.','Checklist complete. Confirm submission.'))
-        lines.append(c['school']+' · '+c['name']+'\n'+(tr('В профиле','Profile')+' · '+evidence+'\n' if evidence else '')+hint+'\n'+c['dates_ru' if ru else 'dates']+'\n'+funding+' '+c['note_ru' if ru else 'funding_note']+'\n'+step)
+        dates=c['dates_ru' if ru else 'dates']
+        note=c['note_ru' if ru else 'funding_note']
+        if language=='kk':
+            dates=kk(dates.removesuffix('Document window closed.').strip())
+            if c['dates'].endswith('Document window closed.'):
+                dates+=' '+kk('Document window closed.')
+            funding,note=kk(funding),kk(note)
+            if pending:
+                step=kk('Next item')+' · '+kk(pending[0])
+        lines.append(c['school']+' · '+c['name']+'\n'+(tr('В профиле','Profile')+' · '+evidence+'\n' if evidence else '')+hint+'\n'+dates+'\n'+funding+' '+note+'\n'+step)
     return '\n\n'.join(lines),selected

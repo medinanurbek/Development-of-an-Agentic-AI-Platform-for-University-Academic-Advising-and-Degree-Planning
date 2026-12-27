@@ -1,0 +1,42 @@
+.language{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:white;border:1px solid #dedee9;border-radius:12px;height:34px;padding:0 10px;color:#343343;font:600 12px/1.2 "Segoe UI",sans-serif;letter-spacing:.02em;flex:none}
+#signin .language{display:flex;gap:6px;font-size:12px;margin-left:auto}
+.language{flex-direction:row}
+.language svg{flex:none}
+#top .language select,#signin .language select{height:100%;padding:0;min-width:0}
+.msCheck small{width:auto;min-width:82px}
+.msScores label{justify-content:space-between}
+html:not(:lang(en)) .msScores{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+html:not(:lang(en)) .msCard .btn{padding-inline:10px}
+html:not(:lang(en)) .tabs{overflow-x:auto}
+.language:hover,.language:focus-within{background:#f5f3ff;border-color:#aca6d6}
+.language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}
+.language span:last-child{font-size:15px;line-height:1;margin-bottom:5px}
+html:not(:lang(en)) nav button{font-size:13px;gap:9px;padding:11px 10px}
+nav button svg{flex:none}
+html:not(:lang(en)) .btn{white-space:normal;line-height:1.35}
+.msCard,.msDetail,.msProfile,.box,.adStats,.plCard,.line,.grow,.heading{min-width:0;overflow-wrap:anywhere}
+.msDetail .msCheck{gap:6px}
+.msCard .between,.msBar,.msHero .chips,.adChat .chips,.heading .chips,.line,.tools{flex-wrap:wrap}
+#signin article,#signin section,.fields>*,.msScores>*,.msScores input,.fields input,.fields select{min-width:0}
+#signin .badgeF{width:100%}
+@media(max-width:760px){
+ #top .demo{display:none}
+ .crumb{min-width:0}
+ .crumb strong{font-size:12px;line-height:1.2}
+ .language{padding:0 7px;gap:4px}
+ .msProfile b{font-size:14px}
+ .msProfile>div{padding-inline:8px}
+ .msBar .tabs{max-width:100%}
+ .msCheck{flex-wrap:wrap}
+ .between:not(#top):not(.crumb){flex-wrap:wrap}
+ .adChat .flex input{min-width:0}
+ #signin{grid-template-columns:minmax(0,1fr)}
+ #signin article{padding:20px 16px}
+ .grid,.grid.three{grid-template-columns:minmax(0,1fr)}
+ .msScores{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ #top .language svg,.crumb>svg{display:none}
+ #gate{padding:10px}
+ #signin h1{font-size:25px}
+}

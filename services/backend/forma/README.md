@@ -2,6 +2,12 @@
 
 On Windows x64 with Python 3.14, double-click **Start Forma.cmd**. The first start requires internet for packages and the checksum-pinned PostgreSQL distribution. Keep the terminal open. Use [Forma](http://127.0.0.1:18785/) on this computer. The launcher uses the original [PA2 design](../../../apps/pa2-ux/index.html) as a template. Opening the prototype file directly runs the old simulation.
 
+## Interface languages
+
+Choose English, Русский or Қазақша from the globe menu on the sign-in page or in the workspace header. The choice is saved for this browser in `forma.language`. Switching languages keeps form inputs and numerical scores intact. New Advisor replies use the selected language. Saved conversations and official programme names retain their original wording.
+
+The UTF-8 file `translations.tsv` contains English source labels, Russian and Kazakh in that order. Keep numbered placeholders in each language. Catalogue aliases provide course labels for display. Use `python -m unittest test_languages` to check catalogue coverage, numerical consistency and advisor responses.
+
 ## Demonstration
 
 Open `%LOCALAPPDATA%\FormaPA2\demo-accounts.txt` privately. The two passwords are random, written once for the demo and kept outside Git. New registrations start with empty records. Use fictional data only.

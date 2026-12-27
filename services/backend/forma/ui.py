@@ -1,8 +1,12 @@
 """Reuse the PA2 visual design while keeping the submitted prototype unchanged."""
 from pathlib import Path
+import json
+from languages import LABELS
 
 folder = Path(__file__).resolve().parent
-script = (folder/'auth.js').read_text('utf8') + '\n' + (folder/'import.js').read_text('utf8')
+script = 'const labels = new Map('+json.dumps(list(LABELS.items()),ensure_ascii=False)+')\n'
+script += (folder/'languages.js').read_text('utf8')+'\n'
+script += (folder/'auth.js').read_text('utf8') + '\n' + (folder/'import.js').read_text('utf8')
 prototype = folder.parents[2]/'apps/pa2-ux/index.html'
 script += '\n' + (folder/'audit.js').read_text('utf8')
 script += '\n' + (folder/'plan.js').read_text('utf8') + '\n' + (folder/'placement.js').read_text('utf8')
@@ -89,5 +93,8 @@ def page():
     before=before.replace("chat:'Academic advisor'","chat:'AI Advisor'")
     before=before.replace("'home','calc','compare','audit'", "'home','calc','compare','audit','chat','masters'")
     before=before.replace('Advisor responses use local rules.', 'AI Advisor uses a local model and verified calculations. Check unverified assumptions with your advisor.')
+    before=before.replace('</head>','<style>'+(folder/'languages.css').read_text('utf8')+'</style></head>')
+    before=before.replace('<div class="flex">${btn([\'record\'', '<div class="flex">${languageMenu()}${btn([\'record\'')
+    before=before.replace("l+' · revision '+rev+' · '+c+' credits × '+g+' · GPA '+fix((p+c*g)/(w+c))","localText(l)+' · '+localText('revision '+rev)+' · '+localText(c+' credits × '+g)+' · GPA '+fix((p+c*g)/(w+c))")
     return before+'\n</script><script src="/auth.js"></script>'+end
 

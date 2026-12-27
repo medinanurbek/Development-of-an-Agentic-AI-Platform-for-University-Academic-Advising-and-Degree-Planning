@@ -21,7 +21,7 @@ function mastersHome(){
  const m=user.masters,p=m.prefs
  const all=m.cards.filter(c=>p.country==='any'||p.country===c.country)
  const kept=m.cards.filter(c=>p.saved.includes(c.id))
- const buttons=btn('Edit profile','editMasters()','design')+btn('Ask advisor',"msAsk(adviceSamples[0][1])",'chat','btn dark')
+ const buttons=btn('Edit profile','editMasters()','design')+btn('Ask advisor',"msAsk(sampleQuestion(0))",'chat','btn dark')
  const intro=heading('Master’s preparation','2027 intake · '+m.cards.length+' programmes · 3 universities',buttons)
  const list=tab===1?kept:all
  const deadline=m.cards.find(c=>c.school==='Aalto')
@@ -97,8 +97,12 @@ function showProgramme(id){
  <small>Starter checklist. Check all official documents for your route.</small>
  <h3>Official sources</h3><div class="chips">${Object.entries(c.links).map(([label,url])=>`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(url)}">${label} ↗</a>`).join('')}</div>
  <div id="msError" class="danger" role="alert"></div>
- ${btn('Ask about this programme',"msAsk('Какие требования, дедлайны и гранты для магистратуры "+c.school+" "+(c.code||c.name)+"?')",'chat','btn dark')}</div>`)
+ ${btn('Ask about this programme',"askProgramme('"+id+"')",'chat','btn dark')}</div>`)
  dlg.scrollTop=y
+}
+function askProgramme(id){
+ const c=msGet(id),name=c.school+' '+(c.code||c.name)
+ msAsk({en:'What are the requirements, deadlines and grants for the master’s programme '+name+'?',ru:'Какие требования, дедлайны и гранты для магистратуры '+name+'?',kk:name+' магистратурасына қандай талаптар, мерзімдер мен гранттар бар?'}[locale])
 }
 function msCheckTask(id,j,on){
  const p=structuredClone(user.masters.prefs)

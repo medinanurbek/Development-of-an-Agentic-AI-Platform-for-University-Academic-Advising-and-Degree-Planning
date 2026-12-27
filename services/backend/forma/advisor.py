@@ -7,6 +7,7 @@ from transcript import totals
 from planner import validate
 from inference import model
 from masters import recommend
+from languages import kk, translate
 
 ROUTES = {
     'masters':['masters'],
@@ -33,6 +34,20 @@ def redact(question,identifiers=()):
 
 def route(question, predicted):
     q=question.lower()
+    if re.search(r'оқуға түсу|магистрлік|грант.*түсу',q):
+        return ['masters']
+    if re.search(r'шәкіртақы|қайта тапсыру|ресми ереже',q) and not re.search('магистр|master|aalto|назарбаев',q):
+        return ['policy']
+    if re.search(r'емтихан|финалға',q):
+        return ['final_exam']
+    if re.search(r'назар аудар|үлгерімімді.*талда|кеңес бер',q):
+        return ROUTES['review']
+    if re.search(r'үлгерім|бағалар|орташа бал|бағам|көтер|жетем',q):
+        q+=' grades'
+    if re.search(r'бітіру|аяқтау|қалды|қалған|қажет пән|бітір|жетіспей|диплом алу',q):
+        q+=' audit'
+    if re.search(r'жоспар|сабақ кестесі|жүктеме|қайшылық|пәнді қашан|алғышарт',q):
+        q+=' plan'
     if re.search(r"магистр|поступлен|master['’]?s?|postgrad|msc\b|aalto|аалто|назарбаев|nazarbayev|ielts|при[её]мная|graduate school|graduate program|graduate admission|7m0610|\bnu\b|\bкт\b",q):
         return ['masters']
     if re.search(r'стипен|scholarship|grant\b|грант|приказ|правил[ао]|official|пересдач|retake|repeat policy',q):
@@ -55,12 +70,13 @@ def route(question, predicted):
     return tools or ROUTES[predicted]
 
 
-def advise(question,state,plan,choose=None,previous=None,report=None):
+def advise(question,state,plan,choose=None,previous=None,report=None,language=None):
     choose=choose or model.choose
     started=time.monotonic()
-    ru=bool(re.search('[а-яё]',question,re.I))
+    language=language or ('kk' if re.search('[әіңғүұқөһ]',question,re.I) else 'ru' if re.search('[а-яё]',question,re.I) else 'en')
+    ru=language=='ru'
     def tr(r,e):
-        return r if ru else e
+        return r if ru else kk(e) if language=='kk' else e
     q=question.lower().replace(',','.')
     trace=[]
     parts=[]
@@ -124,7 +140,7 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
             add(f'{title(r)} · T{r[1]} · {r[2]} '+tr('кред.','credits')+f' · {r[3]:.2f}/4.00')
         if not matching and len(graded)>1:
             add(tr('Максимум и минимум по предметам','Highest and lowest course points')+f' · {title(high)} ({high[3]:.2f}), {title(low)} ({low[3]:.2f}).')
-        if target_value or re.search(r'повыс|поднять|достиж|improve|raise|target|reach',q):
+        if target_value or re.search(r'повыс|поднять|достиж|improve|raise|target|reach|көтер|арттыр',q):
             if not target_value or not future_value:
                 add(tr('Укажи целевой GPA и число будущих кредитов, например «GPA 3.30 за 30 кредитов».','Give a target GPA and future credits, e.g. “GPA 3.30 over 30 credits”.'))
             else:
@@ -144,10 +160,10 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
                f"{a['earned']} of {a['target']} credits matched. {a['left']} remaining, including {a['groups']['Electives']['left']} elective credits."))
         if a['review']:
             add(tr('Не засчитано записей','Entries not counted')+f" — {len(a['review'])}.")
-            option('review_matches',tr('Сначала проверь раздел Not counted, особенно перенесённые дисциплины.','Review Not counted before scheduling, especially transferred subjects.'),'audit')
+            option('review_matches',tr('Сначала проверь раздел «Не зачтено», особенно перенесённые дисциплины.','Review Not counted before scheduling, especially transferred subjects.'),'audit')
         if missing:
             if len(routes)==1:
-                names=[(' / '.join(r['choices'])+f" ({r['credits']})") for r in missing[:8]]
+                names=[(' / '.join(translate(x,language) for x in r['choices'])+f" ({r['credits']})") for r in missing[:8]]
                 add(tr('Осталось закрыть','Outstanding')+' · '+'; '.join(names)+(' …' if len(missing)>8 else '.'))
             option('review_degree',tr('Сверь оставшиеся требования и выбор дисциплин с планом своего набора.','Verify the remaining requirements and alternatives against your intake curriculum.'),'audit')
         else:
@@ -175,6 +191,8 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
             for e in errors[:4]:
                 name=cs[e['id']]['title'] if e['id'] else ''
                 reason=e['reason']
+                if language=='kk':
+                    reason=kk(reason)
                 if ru:
                     reason=reason.replace('Requires an earlier pass in ','Сначала нужно закрыть ').replace('Not offered this trimester','Нет в этом триместре').replace('Credit limit unknown','Лимит неизвестен').replace('Prerequisites unknown','Пререквизиты неизвестны').replace('Offering calendar unknown','Нет календаря').replace(' credits exceed the ',' кредитов при лимите ').replace('-credit limit','')
                 add(f"T{e['term']} {name} · {reason}.")
@@ -188,11 +206,11 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
             add(tr('По заданным правилам конфликтов нет.','No conflicts under the selected rules.'))
         named=[k for k,c in cs.items() if normalize(c['title']) in normalize(q) or k.lower() in q]
         order=named or sorted(placed,key=placed.get)
-        if named or re.search(r'prereq|пререк|когда|when',q):
+        if named or re.search(r'prereq|пререк|когда|when|қашан|алғышарт',q):
             for k in order[:6]:
                 c=cs[k]
-                requirements=' + '.join(' / '.join(next(s['choices'][0] for s in a['slots'] if s['id']==x) for x in group) for group in (c['needs'] or []))
-                add(c['title']+' · '+tr('сначала','requires')+' '+(requirements or ('?' if c['needs'] is None else tr('нет','none')))+' · '+tr('доступность','offered')+' '+(', '.join('T'+str(n) for n in (c['offered'] or [])) or '—')+'.')
+                requirements=' + '.join(' / '.join(translate(next(s['choices'][0] for s in a['slots'] if s['id']==x),language) for x in group) for group in (c['needs'] or []))
+                add(translate(c['title'],language)+' · '+tr('сначала','requires')+' '+(requirements or ('?' if c['needs'] is None else tr('нет','none')))+' · '+tr('доступность','offered')+' '+(', '.join('T'+str(n) for n in (c['offered'] or [])) or '—')+'.')
         if placed and not errors:
             full=[t for t,keys in terms.items() if keys and sum(cs[k]['credits'] for k in keys)==caps[t]]
             if full:
@@ -207,7 +225,7 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
             option('review_load',tr('Сверь нагрузку и даты с эдвайзером до регистрации.','Verify workload and dates with your advisor before registration.'),'plan')
 
     def final_exam():
-        add(tr('Укажи текущий балл за курс, вес финала и целевую оценку в Grade calculator. GPA по транскрипту не содержит этих весов.',
+        add(tr('Укажи текущий балл за курс, вес финала и целевую оценку в калькуляторе оценок. GPA по транскрипту не содержит этих весов.',
                'Enter the coursework score, final weight and target in Grade calculator. Transcript GPA does not specify assessment weights.'))
         option('calculator',tr('Открой расчёт минимального балла на финале.','Open the minimum final score calculator.'),'calc')
 
@@ -218,7 +236,7 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
         else:
             current=report
         previous_ids=[a['slot'] for a in previous['actions'] if a['page']=='masters'] if follow_masters else []
-        message,selected=recommend(question,current,ru,previous_ids)
+        message,selected=recommend(question,current,ru,previous_ids,language)
         add(message)
         for c in selected:
             option(c['id'],c['school']+' · '+c['name'],'masters',c['id'])
@@ -238,7 +256,7 @@ def advise(question,state,plan,choose=None,previous=None,report=None):
     if any(len(r)>4 and normalize(title(r)) in normalize(q) for r in grades) and 'grades' not in routes and not any(x in routes for x in ('policy','final_exam')):
         routes=['grades']+routes
     follow_masters=(previous and 'mastersVersion' in previous and
-                    re.search(r'грант|дедлайн|финансирован|стипенди|документ|funding|scholarship|grant|deadline|document|требован|requirements?|^а в аиту|^what about aitu',q)
+                    re.search(r'грант|дедлайн|финансирован|стипенди|документ|funding|scholarship|grant|deadline|document|требован|requirements?|^а в аиту|^what about aitu|құжат|талап|мерзім|қаржыландыр',q)
                     and not re.search(r'бакалавр|undergraduate|сохранить|retain|keep|подбер|recommend',q))
     if 'masters' in routes or follow_masters:
         routes=['masters']
