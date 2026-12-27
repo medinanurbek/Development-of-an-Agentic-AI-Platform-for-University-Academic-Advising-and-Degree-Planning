@@ -1,11 +1,13 @@
 let asking=false,advisorNotice='',advisorText=''
 const adviceSamples=[
+ ['Master’s & grants','Подбери магистратуры по моему профилю. Какие есть гранты, требования и дедлайны?'],
  ['Personal review','Проанализируй мою успеваемость, остаток кредитов и план. На чём сосредоточиться?'],
  ['GPA & plan','Какой у меня GPA и есть ли конфликты в плане?'],
  ['Graduation','Что осталось закрыть для выпуска?'],
  ['Prerequisites','Проверь пререквизиты и нагрузку по триместрам.']
 ]
 function staleAnswer(turn){
+ if(turn.mastersVersion!==undefined&&(turn.mastersVersion!==user.masters.version||turn.snapshot!==user.masters.snapshot||turn.asOf!==user.masters.asOf))return true
  return turn.revision!==s.rev||turn.catalogue!==user.audit.version||turn.planVersion!==(user.planner?.savedVersion??null)
 }
 function followAdvice(id,j){
@@ -13,6 +15,7 @@ function followAdvice(id,j){
  if(!turn||staleAnswer(turn))return toast('Update the review before using this recommendation.')
  const {page:to,slot}=turn.actions[j]
  go(to)
+ if(to==='masters')return showProgramme(slot)
  if(slot&&activePlan()?.courses[slot])planCourse(slot)
 }
 function advisorTurn(t){
@@ -22,6 +25,7 @@ function advisorTurn(t){
  <div class="between"><b class="flex">${i('chat')} Forma</b><small>${t.mode==='local'?'Qwen 2.5 · Local':'Model offline · calculations only'} · Rev ${t.revision}</small></div>
  ${outdated?'<div class="note bad">Earlier snapshot · Ask again for updated advice.</div>':''}
  <div class="adBody">${esc(t.answer)}</div>
+ ${t.snapshot?'<small>Sources checked '+esc(t.snapshot)+' · Open a programme below for official links.</small>':''}
  ${outdated?'':t.actions.map((action,j)=>`<button class="adAction" onclick="followAdvice(${t.id},${j})"><span>${esc(action.text)}<small>${esc(nav[action.page])}</small></span>${i('arrow')}</button>`).join('')}
  <details><summary>${t.trace.length} checks · ${(t.ms/1000).toFixed(1)} s · View details</summary>
  <div class="adDetails"><small>Request #${t.id} · ${esc(t.model||'Local model')} · ${esc(t.rules||'Forma')} · ${esc(t.route)} / ${esc(t.catalogue)}</small>

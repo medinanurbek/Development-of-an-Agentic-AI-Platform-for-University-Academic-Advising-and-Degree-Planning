@@ -16,7 +16,7 @@ Open `%LOCALAPPDATA%\FormaPA2\demo-accounts.txt` privately. The two passwords ar
 While the app is running, open PowerShell in this directory and run
 
 ```powershell
-& "$env:LOCALAPPDATA\FormaPA2\venv\Scripts\python.exe" test_accounts.py -v
+& "$env:LOCALAPPDATA\FormaPA2\venv\Scripts\python.exe" -m unittest -v
 ```
 
 Tests create and remove disposable users. FastAPI uses Argon2id password hashes and expiring, revocable HttpOnly sessions. PostgreSQL listens on loopback port 55438. Its data and credentials stay under the local Windows profile. Stop the API with Ctrl+C. PostgreSQL stays available for relaunch. To stop just the Forma database after the API exits, run
@@ -26,6 +26,16 @@ Tests create and remove disposable users. FastAPI uses Argon2id password hashes 
 ```
 
 This local demonstration uses HTTP, one browser session per browser profile and no university identity verification. No LMS or external inference service is connected.
+
+## Master’s preparation · ACP-10
+
+1. Confirm an academic record and open **Master’s → Edit profile**. Select an interest, destination and optional funding categories. Leave unavailable test scores blank.
+2. Open a programme under **Explore**. Compare its entry checks with your GPA, IELTS Academic or Kazakhstan CT results. Check the original university links. Save programmes and tick document tasks. Reopen **Saved** after signing in again.
+3. Open **Deadlines** to distinguish an application deadline from a document deadline, annual test registration or an unannounced date. Choose **Ask about this programme** and follow the result back to its details.
+
+The local 2027 catalogue in `masters.py` contains four AITU programmes, two NU SCAI programmes and one Aalto programme. A maintainer must recheck the linked admissions pages, update rules, dates, funding and snapshot together, and rerun the tests before each cycle. Keep programme identifiers and checklist indices stable across edits. No scheduled web refresh or application submission occurs.
+
+The matcher uses completed AITU SE audit slots. Each relevant course adds 1 + grade points / 4, and a preferred field adds 3. Closed cycles and known score gaps rank lower. These weights are project assumptions. The matcher does not determine formal equivalence, predict admission, or estimate the probability of a grant. Missing scores remain unknown. Numeric checks cover standard routes only. Each profile, shortlist and checklist is stored per student in PostgreSQL. PUT /api/students/{uid}/masters uses the current workspace version for conflict detection.
 
 ## AI Advisor · ACP-10
 
@@ -37,7 +47,7 @@ The current computer already has the local model. On a fresh Windows machine, st
 
 The installer retrieves a [Qwen2.5 1.5B Instruct Q4_K_M model](https://huggingface.co/bartowski/Qwen2.5-1.5B-Instruct-GGUF) and [llama.cpp Windows CPU runtime](https://github.com/ggml-org/llama.cpp/releases/tag/b13723) under the current user's local profile. Both downloads have pinned digests. Allow about 2.1 GB of temporary space. The model starts on demand. The inference process listens on a random loopback port with a per-process key. No API subscription is required.
 
-Open **AI Advisor → Personal review** after importing a transcript and saving a planner scenario. Open **View details** to inspect the route, rule version, record revision and actual tool outcomes. Try a combined GPA and plan question, then ask whether GPA 3.50 is reachable over 45 credits. A follow-up such as “What if 3.30?” reuses that credit count for the same revision. Follow-up context is limited to the previous target calculation.
+Open **AI Advisor → Personal review** after importing a transcript and saving a planner scenario. Open **View details** to inspect the route, rule version, record revision and actual tool outcomes. Try a combined GPA and plan question, then ask whether GPA 3.50 is reachable over 45 credits. A follow-up such as “What if 3.30?” reuses that credit count for the same revision. Follow-up questions about documents or funding can refer to the programmes in the preceding advisor answer.
 
 Qwen selects an intent and ranks available actions when multiple choices remain. Explicit requests and urgent conflicts take precedence. The server constructs bilingual answers from read-only tools, using the confirmed record, degree catalogue and the most recent matching planner snapshot. Unknown policies require a university check. A model outage falls back to direct checks for recognized questions. A tool failure suppresses its result. The planner still uses unverified assumptions.
 

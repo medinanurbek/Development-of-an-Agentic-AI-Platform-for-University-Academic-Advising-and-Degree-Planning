@@ -17,7 +17,8 @@ function save(){
   user.version=saved.version
   user.summary=saved.summary
   user.audit=saved.audit
-  if(!failed && pending===1 && ['record','audit','plan','home'].includes(page) && !s.draft && !$('modal').open)render()
+  user.masters=saved.masters
+  if(!failed && pending===1 && ['record','audit','plan','home','masters'].includes(page) && !s.draft && !$('modal').open)render()
   if(!--pending)$('sync').textContent=''
  }).catch(e=>{
   failed=true

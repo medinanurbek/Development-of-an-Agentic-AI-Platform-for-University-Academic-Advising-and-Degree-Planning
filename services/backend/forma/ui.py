@@ -7,6 +7,7 @@ prototype = folder.parents[2]/'apps/pa2-ux/index.html'
 script += '\n' + (folder/'audit.js').read_text('utf8')
 script += '\n' + (folder/'plan.js').read_text('utf8') + '\n' + (folder/'placement.js').read_text('utf8')
 script += '\n' + (folder/'advisor.js').read_text('utf8')
+script += '\n' + (folder/'masters.js').read_text('utf8')
 
 
 def planner_view(html):
@@ -79,9 +80,14 @@ def page():
  if(j<0)''')
     before, end = planner_view(degree_view(html)).rsplit('\nrender()\n</script>',1)
     before=before[:before.index('function chat(){')]
+    before=before.replace('</head>','<style>'+(folder/'masters.css').read_text('utf8')+'</style></head>')
+    before=before.replace("const paths={","const paths={masters:'M2 9 12 4l10 5-10 5L2 9m4 2v6q6 5 12 0v-6m4-2v8',")
+    before=before.replace("book:'Academic rules'","book:'Academic rules',masters:'Master’s'")
+    before=before.replace("'record','audit'])","'record','audit','masters'])")
+    before=before.replace('chat:chat})[page]', 'chat:chat,masters:mastersHome})[page]')
     before=before.replace('</head>','<style>'+(folder/'advisor.css').read_text('utf8')+'</style></head>')
     before=before.replace("chat:'Academic advisor'","chat:'AI Advisor'")
-    before=before.replace("'home','calc','compare','audit'", "'home','calc','compare','audit','chat'")
+    before=before.replace("'home','calc','compare','audit'", "'home','calc','compare','audit','chat','masters'")
     before=before.replace('Advisor responses use local rules.', 'AI Advisor uses a local model and verified calculations. Check unverified assumptions with your advisor.')
     return before+'\n</script><script src="/auth.js"></script>'+end
 
