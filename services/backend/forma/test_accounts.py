@@ -98,6 +98,20 @@ class Accounts(unittest.TestCase):
         self.assertEqual(self.a.delete(path).json(),[])
         self.assertEqual(self.a.get("me").json(),student)
 
+    def test_masters_profile_is_private_and_versioned(self):
+        student,_=self.register(self.a)
+        other,_=self.register(self.b)
+        path="students/"+student["id"]+"/masters"
+        prefs=dict(focus="data",saved=["nu-ds"],done={"nu-ds":[0]},writing=6.5)
+        body=dict(version=student["version"],prefs=prefs)
+        self.assertEqual(self.b.put(path,json=body).status_code,403)
+        self.assertEqual(self.a.put(path,json=body).status_code,200)
+        self.assertEqual(self.a.put(path,json=body).status_code,409)
+        saved=self.a.get("me").json()["masters"]["prefs"]
+        for k,v in prefs.items():
+            self.assertEqual(saved[k],v)
+        self.assertEqual(self.b.get("me").json(),other)
+
     def test_transcript(self):
         student,credentials = self.register(self.a)
         other,_ = self.register(self.b)

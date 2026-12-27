@@ -28,6 +28,8 @@ CREATE TABLE IF NOT EXISTS advisor_turns (
     created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS advisor_owner ON advisor_turns(owner,id DESC);
+ALTER TABLE students ADD COLUMN IF NOT EXISTS masters_profile jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE students ADD COLUMN IF NOT EXISTS masters_version bigint NOT NULL DEFAULT 0;
 ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS summary jsonb;
 ALTER TABLE record_revisions ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'manual';
 CREATE TABLE IF NOT EXISTS degree_plans (

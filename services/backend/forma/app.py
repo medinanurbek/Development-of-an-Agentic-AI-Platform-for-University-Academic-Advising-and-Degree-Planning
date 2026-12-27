@@ -19,6 +19,7 @@ from ui import page, script
 from degree import audit
 from planner import RequestPlan, build
 from advisor import advise, redact
+import masters
 from fastapi.concurrency import run_in_threadpool
 from transcript import LIMIT, ImportProblem, parse, totals
 
@@ -166,12 +167,34 @@ def conversation(db,uid):
     return [dict(id=n,question=q,**r) for n,q,r in reversed(rows)]
 
 
+def masters_view(db,uid,state):
+    raw,version=db.execute("SELECT masters_profile, masters_version FROM students WHERE id=%s",(uid,)).fetchone()
+    return dict(**masters.catalogue(state,masters.Preferences(**raw).model_dump()),version=version)
+
+
+class MastersUpdate(Input):
+    version:int
+    prefs:masters.Preferences
+
+
+@app.put("/api/students/{uid}/masters")
+def save_masters(uid:UUID,body:MastersUpdate,request:Request):
+    with connect() as db:
+        owner(db,request,uid)
+        row=db.execute("""UPDATE students SET masters_profile=%s,masters_version=masters_version+1,
+                          version=version+1 WHERE id=%s AND version=%s RETURNING version,workspace""",
+                       (Jsonb(body.prefs.model_dump()),uid,body.version)).fetchone()
+        if not row:
+            raise HTTPException(409,"Your profile changed. Reload before saving.")
+        return dict(version=row[0],masters=masters_view(db,uid,row[1]))
+
+
 def profile(db, uid):
     login,name,version,state = db.execute(
         "SELECT login,display_name,version,workspace FROM students WHERE id=%s",(uid,)).fetchone()
     return dict(id=uid,login=login,name=name,version=version,state=state,summary=totals(state["grades"]),
                 audit=audit(state["grades"],state["rev"]),planner=latest_plan(db,uid),
-                conversation=conversation(db,uid))
+                conversation=conversation(db,uid),masters=masters_view(db,uid,state))
 
 
 class Question(Input):
@@ -194,7 +217,10 @@ def ask_advisor(uid: UUID,body: Question,request: Request):
         last=db.execute("SELECT max(id) FROM advisor_turns WHERE owner=%s",(uid,)).fetchone()[0]
         plan_version=db.execute("SELECT max(version) FROM degree_plans WHERE owner=%s",(uid,)).fetchone()[0]
         previous=db.execute("SELECT result FROM advisor_turns WHERE owner=%s AND id=%s",(uid,last)).fetchone()
-    result=advise(question,state,plan,previous=previous[0] if previous else None)
+        report=masters_view(db,uid,state)
+    result=advise(question,state,plan,previous=previous[0] if previous else None,report=report)
+    if any(t["tool"]=="masters" for t in result['trace']):
+        result.update(mastersVersion=report['version'],snapshot=report['snapshot'],asOf=report['asOf'])
     result.update(planVersion=plan_version,catalogue=audit([],0)["version"])
     with connect() as db:
         owner(db,request,uid)
@@ -292,7 +318,8 @@ def update(uid: UUID, body: Update, request: Request):
         elif state["rev"]!=old["rev"] or grades!=old["grades"]:
             raise HTTPException(422,"Save a draft first.")
         db.execute("UPDATE students SET workspace=%s,version=version+1 WHERE id=%s",(Jsonb(state),uid))
-        return {"version":version+1,"summary":totals(grades),"audit":audit(grades,state["rev"])}
+        return {"version":version+1,"summary":totals(grades),"audit":audit(grades,state["rev"]),
+                "masters":masters_view(db,uid,state)}
 
 
 @app.post("/api/students/{uid}/transcript/preview")

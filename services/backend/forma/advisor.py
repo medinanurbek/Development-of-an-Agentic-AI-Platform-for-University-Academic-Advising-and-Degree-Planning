@@ -6,13 +6,16 @@ from degree import audit, normalize
 from transcript import totals
 from planner import validate
 from inference import model
+from masters import recommend
 
 ROUTES = {
+    'masters':['masters'],
     'grades': ['grades'], 'degree':['degree'], 'schedule':['schedule'],
     'grades_and_plan':['grades','schedule'], 'review':['grades','degree','schedule'],
     'final_exam':['final_exam'], 'policy':['policy'], 'other':[]
 }
-SYSTEM = """Classify this student question. grades = marks, GPA, academic performance or trends.
+SYSTEM = """Classify this student question. masters = postgraduate applications, MSc and graduate funding.
+grades = marks, GPA, academic performance or trends.
 degree = remaining credits, graduation or missing subjects. schedule = trimester plan or prerequisites.
 grades_and_plan = both GPA and plan. review = personalized study advice, what to focus on or priorities.
 final_exam = final score calculation. policy = institutional rules. other = unrelated or unclear.
@@ -30,6 +33,8 @@ def redact(question,identifiers=()):
 
 def route(question, predicted):
     q=question.lower()
+    if re.search(r"магистр|поступлен|master['’]?s?|postgrad|msc\b|aalto|аалто|назарбаев|nazarbayev|ielts|при[её]мная|graduate school|graduate program|graduate admission|7m0610|\bnu\b|\bкт\b",q):
+        return ['masters']
     if re.search(r'стипен|scholarship|grant\b|грант|приказ|правил[ао]|official|пересдач|retake|repeat policy',q):
         return ['policy']
     if re.search(r'экзамен|на финал|final (?:score|exam)',q) and not re.search('выпуск|graduat',q):
@@ -50,7 +55,7 @@ def route(question, predicted):
     return tools or ROUTES[predicted]
 
 
-def advise(question,state,plan,choose=None,previous=None):
+def advise(question,state,plan,choose=None,previous=None,report=None):
     choose=choose or model.choose
     started=time.monotonic()
     ru=bool(re.search('[а-яё]',question,re.I))
@@ -206,6 +211,18 @@ def advise(question,state,plan,choose=None,previous=None):
                'Enter the coursework score, final weight and target in Grade calculator. Transcript GPA does not specify assessment weights.'))
         option('calculator',tr('Открой расчёт минимального балла на финале.','Open the minimum final score calculator.'),'calc')
 
+    def graduate():
+        if report is None:
+            from masters import Preferences, catalogue
+            current=catalogue(state,Preferences().model_dump())
+        else:
+            current=report
+        previous_ids=[a['slot'] for a in previous['actions'] if a['page']=='masters'] if follow_masters else []
+        message,selected=recommend(question,current,ru,previous_ids)
+        add(message)
+        for c in selected:
+            option(c['id'],c['school']+' · '+c['name'],'masters',c['id'])
+
     def policy():
         add(tr('Нет подтверждённого регламента для твоего набора. Уточни условия в офисе регистратора. По одному GPA нельзя подтвердить стипендию или правила пересдачи.',
                'No verified policy for this intake. Ask the registrar. GPA alone cannot establish scholarship eligibility or repeat rules.'))
@@ -220,7 +237,12 @@ def advise(question,state,plan,choose=None,previous=None):
         routes=['grades']+routes
     if any(len(r)>4 and normalize(title(r)) in normalize(q) for r in grades) and 'grades' not in routes and not any(x in routes for x in ('policy','final_exam')):
         routes=['grades']+routes
-    tools=dict(grades=performance,degree=degree_check,schedule=schedule,final_exam=final_exam,policy=policy)
+    follow_masters=(previous and 'mastersVersion' in previous and
+                    re.search(r'грант|дедлайн|финансирован|стипенди|документ|funding|scholarship|grant|deadline|document|требован|requirements?|^а в аиту|^what about aitu',q)
+                    and not re.search(r'бакалавр|undergraduate|сохранить|retain|keep|подбер|recommend',q))
+    if 'masters' in routes or follow_masters:
+        routes=['masters']
+    tools=dict(grades=performance,degree=degree_check,schedule=schedule,final_exam=final_exam,policy=policy,masters=graduate)
     for name in routes:
         tool(name,tools[name])
     if not routes:
@@ -228,6 +250,8 @@ def advise(question,state,plan,choose=None,previous=None):
     if state.get('draft') is not None:
         add(tr('Черновик исключён из расчётов.','Unconfirmed edits are excluded.'))
     priority=next((k for k in ['confirm_record','fix_conflict','check_failed','check_unscheduled','review_matches'] if k in actions),None)
+    if 'masters' in routes and actions:
+        priority=next(iter(actions))
     if actions and not priority:
         priority=next(iter(actions))
         if mode=='local' and len(actions)>1:
